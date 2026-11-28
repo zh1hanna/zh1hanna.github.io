@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
-<link rel="preload" as="image" href="images/name-gems-1000.webp" imagesrcset="images/name-gems-1000.webp 1000w, images/name-gems.webp 2000w" imagesizes="(min-width: 780px) 680px, 88vw">
+<link rel="preload" as="image" fetchpriority="high" href="images/name-gems-1000.webp" imagesrcset="images/name-gems-1000.webp 1000w, images/name-gems.webp 2000w" imagesizes="(min-width: 780px) 680px, 88vw">
 <link rel="stylesheet" href="css/style.css">
 <style id="tab-rules">
 #cat-making:checked ~ .tabpanels #panel-making,
@@ -36,15 +36,30 @@
 <body>
 <div class="wrap">
   <header class="masthead">
-    <a class="site-title" href="#top"><img src="images/name-gems-1000.webp" srcset="images/name-gems-1000.webp 1000w, images/name-gems.webp 2000w" sizes="(min-width: 780px) 680px, 88vw" width="2000" height="553" alt="Zhihanna Liu"></a>
-    <span class="site-tag">⋆˚꩜｡ 何志可</span>
+    <a class="site-title" href="#top">Zhihanna Liu <span class="site-tag">⋆˚꩜｡ 何志可</span></a>
     <nav aria-label="Main"><a href="#projects">Projects</a><a href="#hobbies" id="nav-hobbies">Outside of work</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main id="top">
-    <div class="hero">
-      <div>
-        <div class="spec" aria-hidden="true">
+    <!-- Scroll story: the automaton stays pinned while the intro text arrives one frame at a time.
+         Without JavaScript, or with reduced motion, it is an ordinary stacked layout. -->
+    <div class="story" id="story">
+      <div class="story-stage">
+        <div class="story-frame frame-name" data-side="center">
+          <p class="label">[ welcome! my name is ]</p>
+          <p class="story-gem"><img src="images/name-gems-1000.webp" srcset="images/name-gems-1000.webp 1000w, images/name-gems.webp 2000w" sizes="(min-width: 780px) 680px, 88vw" width="2000" height="553" alt="Zhihanna Liu"></p>
+        </div>
+        <div class="story-frame" data-side="left">
+          <h1>I care about <mark class="hl">fairness and policy</mark>, and I’m learning to build things that put them first.</h1>
+        </div>
+        <div class="story-frame" data-side="right">
+          <p>Hi, I'm Zhihanna! I'm a Stanford sophomore studying mechanical engineering and philosophy, and I researched how AI systems moderate content.</p>
+        </div>
+        <div class="story-frame" data-side="left">
+          <p>I want to design physical products that are built around fairness from the start. Rules usually arrive after a product is already made, policy decides who a product has to serve, and design and engineering decide whether it does.</p>
+        </div>
+        <div class="story-frame" data-side="right">
+          <div class="spec" aria-hidden="true">
           <span class="spec-head">[ fresh portfolio ]</span>
           <span class="dash">------------------------------------------</span>
           <dl>
@@ -53,13 +68,10 @@
             <dt>Learning:</dt><dd>Product design &amp; LLM evaluation</dd>
           </dl>
         </div>
-        <h1>I care about <mark class="hl">fairness and policy</mark>, and I’m learning to build things that put them first.</h1>
-        <p>Hi, I'm Zhihanna! I'm a Stanford sophomore studying mechanical engineering and philosophy, and I researched how AI systems moderate content.</p>
-        <p>I want to design physical products that are built around fairness from the start. Rules usually arrive after a product is already made, policy decides who a product has to serve, and design and engineering decide whether it does.</p>
-        <p>So I want to work in between: making devices that are accessible, honest about what they do, and enjoyable for everyone. To get there, I'm learning product design and LLM evaluation.</p>
-      </div>
-      <div class="scene-wrap">
-        <div class="poster">
+          <p>So I want to work in between: making devices that are accessible, honest about what they do, and enjoyable for everyone. To get there, I'm learning product design and LLM evaluation.</p>
+        </div>
+        <div class="story-visual">
+          <div class="poster">
 <svg id="scene" viewBox="0 0 430 390" role="img" aria-label="Cartoon of my gardenscape automaton. A girl waters flowers beside a greenhouse while a rabbit pops up and a bee bobs. Underground, roots sway while cams, shakers, friction wheels, and a crankshaft turn. A hand crank on the right moves the whole scene.">
   <!-- backdrop, sun, clouds -->
   <rect x="24" y="12" width="290" height="198" fill="#C7E1F4"></rect>
@@ -282,18 +294,24 @@
     <g><polyline class="leader" points="352,300 375,262 398,262"></polyline><circle class="dot" cx="352" cy="300" r="2.6"></circle><rect class="tag" x="386" y="255" width="24" height="13" rx="2"></rect><text x="398" y="265" text-anchor="middle">[5]</text></g>
   </g>
 </svg>
+          </div>
+          <div class="scene-controls">
+            <button class="chip" id="pause" type="button" aria-pressed="false">Pause the animation</button>
+            <button class="chip" id="mech-toggle" type="button" aria-pressed="false" aria-controls="mech-legend">Show the mechanisms</button>
+          </div>
         </div>
-        <div class="scene-controls">
-          <button class="chip" id="pause" type="button" aria-pressed="false">Pause the animation</button>
-          <button class="chip" id="mech-toggle" type="button" aria-pressed="false" aria-controls="mech-legend">Show the mechanisms</button>
-        </div>
-        <ol class="mech-legend" id="mech-legend" hidden="">
+        <div class="story-frame frame-legend" data-side="left" data-mech>
+          <ol class="mech-legend" id="mech-legend" hidden="">
           <li><strong>Crankshaft:</strong> a crank on the shaft pushes a connecting rod and slider, which pops the rabbit up.</li>
           <li><strong>Cam and follower:</strong> an off-center disc lifts a rod, which sways the flowers.</li>
           <li><strong>Cam and shaker:</strong> a second cam jiggles a plate under the roots. The rocking funnels are shakers too.</li>
           <li><strong>Friction wheels:</strong> one wheel turns the other just by touching it.</li>
           <li><strong>Hand crank:</strong> turning it drives the shaft and everything on it.</li>
         </ol>
+        </div>
+        <div class="story-frame frame-more" data-side="bottom">
+          <a class="more-link" href="#projects">more of my work <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </div>
     <section id="projects">

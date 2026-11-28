@@ -1,7 +1,7 @@
 /* ==========================================================================
    Zhihanna Liu — portfolio styles
    Mobile-first. Light "matcha poster" palette with a dark override.
-   Sections: tokens · base · masthead · intro · automaton · sections ·
+   Sections: tokens · base · top bar · scroll story · automaton · sections ·
    projects · pop-ups · hobbies + scrapbook · contact/footer ·
    editor · motion + print
    ========================================================================== */
@@ -92,14 +92,13 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 }
 .label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
-/* ---------- masthead ---------- */
-.masthead { padding: clamp(2rem, 6vw, 3.5rem) 0 0; text-align: center; }
-.site-title { display: inline-block; text-decoration: none; border-radius: 12px; }
-.site-title img { display: block; width: min(680px, 88vw); height: auto; margin: 0 auto; }
-.site-tag { display: block; margin-top: 0.35rem; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--muted); }
-.masthead nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 0.75rem; margin: 1.75rem 0 0; }
+/* ---------- top bar ---------- */
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 1.25rem 0; }
+.site-title { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--ink); }
+.site-tag { margin-left: 0.4rem; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; }
 .masthead nav a {
-  display: inline-block; padding: 0.35rem 0.8rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  display: inline-block; padding: 0.3rem 0.7rem; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase;
   text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 4px;
   transition: transform .25s cubic-bezier(.3, 1.5, .5, 1), background-color .2s;
 }
@@ -113,21 +112,78 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
   .masthead nav a:hover { transform: rotate(0) translateY(-2px); }
 }
 
-/* ---------- intro ---------- */
-.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding: calc(var(--space) * 0.75) 0 0; }
-.hero::before {           /* soft, out-of-focus colour field */
-  content: ""; position: absolute; z-index: -1; inset: 8% 0 auto auto; width: min(560px, 85vw); aspect-ratio: 1;
+/* ---------- intro: scroll story ----------
+   Base styles are an ordinary stacked layout (no JavaScript, reduced motion,
+   print). js/main.js adds html.story-on, which pins the stage and lets
+   scrolling bring each .story-frame in and out around the automaton. */
+.story { position: relative; }
+.story-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; padding: clamp(2rem, 6vw, 4rem) 0 0; }
+.story-stage::before {    /* soft, out-of-focus colour field behind the automaton */
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 40%; width: min(620px, 90vw); aspect-ratio: 1; transform: translate(-50%, -50%);
   background: radial-gradient(closest-side, var(--blob-a), transparent 70%), radial-gradient(closest-side at 30% 70%, var(--blob-b), transparent 70%);
-  filter: blur(40px); opacity: 0.7; pointer-events: none;
+  filter: blur(40px); opacity: 0.6; pointer-events: none;
 }
+.story-frame { width: 100%; max-width: var(--measure); }
+.story-frame p { color: var(--muted); font-size: 1.1rem; }
+.story-frame p:last-child { margin-bottom: 0; }
+.frame-name { max-width: none; text-align: center; }
+.frame-name .label { margin: 0 0 0.75rem; color: var(--muted); }
+.story-gem { margin: 0 auto; max-width: none; }
+.story-gem img { display: block; width: min(720px, 90vw); height: auto; margin: 0 auto; }
+.story-visual { width: min(520px, 100%); }
+.frame-more { text-align: center; }
+.more-link { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+.more-link span { display: inline-block; animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(4px); } }
+
+/* pinned mode */
+html.story-on .story { height: calc(var(--frames, 7) * 75svh + 100svh); }
+html.story-on .story-stage { position: sticky; top: 0; height: 100svh; display: block; padding: 0; overflow: visible; }
+html.story-on .story-visual {
+  --vw: min(40vw, 58svh, 500px);
+  position: absolute; left: 50%; top: 50%; width: var(--vw); margin: 0;
+  transform: translate(-50%, -50%) scale(var(--vs, 1)); filter: blur(var(--vb, 0px)); opacity: var(--vo, 1);
+  will-change: transform, filter, opacity;
+}
+html.story-on .story-frame {
+  position: absolute; top: 50%; width: calc((100% - min(40vw, 58svh, 500px)) / 2 - 2.5rem); max-width: 24rem;
+  opacity: var(--o, 0); transform: translateY(calc(-50% + var(--y, 0px))); filter: blur(var(--b, 0px));
+  will-change: transform, filter, opacity;
+}
+html.story-on .story-frame.is-off { visibility: hidden; }
+html.story-on .story-frame[data-side="left"] { left: 0; }
+html.story-on .story-frame[data-side="right"] { right: 0; }
+html.story-on .story-frame[data-side="center"] { left: 0; right: 0; width: auto; max-width: none; z-index: 2; }
+html.story-on .story-frame[data-side="bottom"] { left: 0; right: 0; top: auto; bottom: 5svh; width: auto; max-width: none; transform: translateY(var(--y, 0px)); }
+html.story-on .story-frame h1 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); margin: 0; }
+html.story-on .frame-legend .mech-legend { margin: 0; }
+html.story-on .frame-legend .mech-legend[hidden] { display: block; }   /* always shown in its own frame */
+html.story-on .story-frame .spec { margin-bottom: 1.25rem; }
+/* the crumpling paper canvas covers the stage; the real name card stays in the page for screen readers */
+.story-paper { display: none; }
+html.story-on .story-paper { display: block; position: absolute; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); z-index: 3; pointer-events: none; }
+html.story-on .paper-on .frame-name { opacity: 0 !important; }
+
+@media (max-width: 1099px) { html.story-on .story-frame .spec { display: none; } }
+@media (max-width: 959px) {
+  html.story-on .story-visual { --vw: min(78vw, 40svh); top: 34%; }
+  html.story-on .story-frame[data-side="left"], html.story-on .story-frame[data-side="right"] {
+    left: 0; right: 0; top: auto; bottom: 4svh; width: auto; max-width: none; transform: translateY(var(--y, 0px));
+  }
+  html.story-on .story-frame[data-side="center"] { top: 34%; }
+  html.story-on .story-frame p { font-size: 1rem; line-height: 1.6; }
+  html.story-on .story-frame h1 { font-size: clamp(1.4rem, 6vw, 1.8rem); }
+  html.story-on .story-frame .spec { display: none; }
+  html.story-on .scene-controls { justify-content: center; margin-top: 0.75rem; }
+  html.story-on .scene-controls .chip { font-size: 0.68rem; padding: 0.35rem 0.75rem; }
+}
+
 .spec { margin: 0 0 2rem; font-size: 0.72rem; letter-spacing: 0.08em; line-height: 1.75; text-transform: uppercase; color: var(--muted); }
 .spec .spec-head { color: var(--ink); }
 .spec .spec-head::after { content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-left: 0.6em; border: 1px solid var(--muted); border-radius: 50%; vertical-align: -0.1em; }
 .spec .dash { display: block; overflow: hidden; white-space: nowrap; max-width: 22rem; }
 .spec dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 1.5rem; margin: 0; }
 .spec dt, .spec dd { margin: 0; color: inherit; font-size: inherit; letter-spacing: inherit; }
-.hero p { color: var(--muted); font-size: 1.1rem; }
-.hero p + p { margin-top: 1rem; }
 mark.hl {
   color: inherit; padding: 0 0.1em; margin: 0 -0.1em;
   background: linear-gradient(transparent 58%, var(--tint-butter) 58%);
@@ -141,8 +197,8 @@ mark.hl {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply;
   background-image: radial-gradient(rgba(46, 53, 36, 0.12) 0.6px, transparent 0.7px); background-size: 4px 4px;
 }
-.scene-wrap svg { width: 100%; height: auto; display: block; }
-.scene-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+.story-visual svg { width: 100%; height: auto; display: block; }
+.scene-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.25rem; }
 .chip, .btn {
   font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
   color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 999px; padding: 0.5rem 1rem;
@@ -154,7 +210,7 @@ mark.hl {
 #pause { background: var(--tint-pink); }
 #mech-toggle { background: var(--tint-sky); }
 #pause:hover, #mech-toggle:hover { background: var(--tint-matcha); }
-#mech-toggle[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#pause[aria-pressed="true"], #mech-toggle[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .mech-legend { list-style: none; margin: 1.5rem 0 0; padding: 0; font-size: 0.8rem; line-height: 1.6; color: var(--muted); max-width: 30rem; }
 .mech-legend::before { content: "Care instructions:"; display: block; margin-bottom: 0.5rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
 .mech-legend li { counter-increment: mech; position: relative; padding-left: 2.6rem; margin-bottom: 0.45rem; }
@@ -168,10 +224,6 @@ mark.hl {
 #markers .dot { fill: #2E3524; }
 #markers .tag { fill: #FBFAF4; stroke: #2E3524; stroke-width: 0.9; }
 #markers text { fill: #2E3524; font-family: "DM Mono", ui-monospace, monospace; font-size: 9px; font-weight: 500; }
-
-@media (min-width: 960px) {
-  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 4.5rem; }
-}
 
 /* ---------- sections ---------- */
 section { padding: var(--space) 0 0; }
@@ -380,5 +432,5 @@ body.editing .edit-bar .structure { display: inline-flex; }
 @media print {
   .tablist, .scene-controls, .masthead nav, .media-actions { display: none !important; }
   .tabpanel { display: block !important; }
-  .hero::before, .poster::after { display: none; }
+  .story-stage::before, .poster::after { display: none; }
 }

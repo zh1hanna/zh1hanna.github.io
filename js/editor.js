@@ -11,7 +11,7 @@
     editing = on;
     document.body.classList.toggle('editing', on);
     Array.prototype.forEach.call(document.querySelectorAll(EDITABLE), function (el) {
-      if (el.closest('.edit-bar') || el.closest('#book') || el.closest('[aria-hidden="true"]')) return;
+      if (el.closest('.edit-bar') || el.closest('#book') || el.closest('[aria-hidden="true"]') || el.closest('.story-gem')) return;
       if (on) el.setAttribute('contenteditable', 'true'); else el.removeAttribute('contenteditable');
     });
     bar.querySelector('.toggle').textContent = on ? 'Stop editing' : 'Edit page';
@@ -50,6 +50,12 @@
     var titleCopy = copy.querySelector('title'); if (titleCopy) titleCopy.textContent = 'Zhihanna Liu: mechanical engineering, philosophy, and design';
     // drop the editor script itself; the live page loads it again on #edit
     Array.prototype.forEach.call(copy.querySelectorAll('script[data-editor]'), function (n) { n.remove(); });
+    // the scroll story's live state (pinned mode, per-frame styles) is rebuilt on load
+    copy.classList.remove('story-on'); if (!copy.getAttribute('class')) copy.removeAttribute('class');
+    Array.prototype.forEach.call(copy.querySelectorAll('.story, .story-frame, .story-visual'), function (n) { n.removeAttribute('style'); n.classList.remove('is-off'); });
+    Array.prototype.forEach.call(copy.querySelectorAll('canvas.story-paper'), function (n) { n.remove(); });
+    var storyLive = copy.querySelector('.story'); if (storyLive) storyLive.classList.remove('paper-on');
+    var sceneLive = copy.querySelector('#scene'); if (sceneLive) sceneLive.classList.remove('show-mech');
     var sceneCopy = copy.querySelector('#scene'), keyCopy = copy.querySelector('#mech-legend'), mechCopy = copy.querySelector('#mech-toggle');
     if (sceneCopy) sceneCopy.classList.remove('show-mech');
     if (keyCopy) keyCopy.setAttribute('hidden', '');
@@ -135,7 +141,7 @@
     var nodes = qsa(EDITABLE, root);
     if (root.matches && root.matches(EDITABLE)) nodes.push(root);
     nodes.forEach(function (n) {
-      if (n.closest('.edit-bar') || n.closest('.edit-tools') || n.closest('#book') || n.closest('[aria-hidden="true"]')) return;
+      if (n.closest('.edit-bar') || n.closest('.edit-tools') || n.closest('#book') || n.closest('[aria-hidden="true"]') || n.closest('.story-gem')) return;
       n.setAttribute('contenteditable', 'true');
     });
     qsa('.links a', root).forEach(function (a) { a.setAttribute('contenteditable', 'true'); });
