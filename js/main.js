@@ -1,6 +1,6 @@
 /* Zhihanna Liu — site scripts (plain JavaScript, no build step).
-   1. hand-crank automaton   2. ASCII photos   3. home <-> scrapbook views
-   4. pop-ups               5. page editor loader                          */
+   1. hand-crank automaton   2. home <-> scrapbook views
+   3. pop-ups               4. page editor loader                          */
 (function () {
   'use strict';
 
@@ -139,143 +139,6 @@
     });
   })();
 
-  /* ---------- ASCII photos ----------
-     Every <img data-ascii> is redrawn as characters in a <pre> laid over it.
-     The image itself stays in place (it keeps its alt text and its size), and
-     fades back in on hover, on focus, or with the "view photo" button. */
-  (function () {
-    var RAMP = ' .:-=+*#%@';          // light to dark
-    var CHAR_ASPECT = 0.6;            // width / height of one DM Mono cell at line-height 1
-    var imgs = Array.prototype.slice.call(document.querySelectorAll('img[data-ascii]'));
-    if (!imgs.length || !window.HTMLCanvasElement) return;
-    document.documentElement.classList.add('ascii-on');
-
-    // separable box blur over a cols x rows grid (edges clamp)
-    function boxBlur(src, w, h, r) {
-      var tmp = new Float32Array(src.length), dst = new Float32Array(src.length), x, y, k, acc, n;
-      for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
-        acc = 0; n = 0;
-        for (k = -r; k <= r; k++) { var xx = x + k; if (xx >= 0 && xx < w) { acc += src[y * w + xx]; n++; } }
-        tmp[y * w + x] = acc / n;
-      }
-      for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
-        acc = 0; n = 0;
-        for (k = -r; k <= r; k++) { var yy = y + k; if (yy >= 0 && yy < h) { acc += tmp[yy * w + x]; n++; } }
-        dst[y * w + x] = acc / n;
-      }
-      return dst;
-    }
-
-    function sample(img, cols) {
-      var w = img.naturalWidth, h = img.naturalHeight;
-      var rows = Math.max(1, Math.round(cols * (h / w) * CHAR_ASPECT));
-      var c = document.createElement('canvas'); c.width = cols; c.height = rows;
-      var ctx = c.getContext('2d', { willReadFrequently: true });
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cols, rows);      // transparent pixels read as paper
-      ctx.drawImage(img, 0, 0, cols, rows);
-      var px = ctx.getImageData(0, 0, cols, rows).data;          // throws on file:// in some browsers
-      var lum = new Float32Array(cols * rows), lo = 1, hi = 0;
-      for (var i = 0; i < lum.length; i++) {
-        var l = (0.2126 * px[i * 4] + 0.7152 * px[i * 4 + 1] + 0.0722 * px[i * 4 + 2]) / 255;
-        lum[i] = l; if (l < lo) lo = l; if (l > hi) hi = l;
-      }
-      // normalise, then mix overall darkness with local detail (darker than its
-      // neighbourhood) so outlines and lines read even on busy or dark photos
-      var span = Math.max(hi - lo, 0.2), n = new Float32Array(lum.length);
-      for (var k = 0; k < lum.length; k++) n[k] = (lum[k] - lo) / span;
-      var local = boxBlur(n, cols, rows, 4), out = '';
-      for (var y = 0; y < rows; y++) {
-        for (var x = 0; x < cols; x++) {
-          var q = y * cols + x;
-          var t = 0.45 * (1 - n[q]) + 0.9 * Math.max(0, local[q] - n[q]) * 3;
-          t = Math.max(0, Math.min(1, t));
-          out += RAMP[Math.round(Math.pow(t, 0.85) * (RAMP.length - 1))];
-        }
-        out += '\n';
-      }
-      return { text: out, rows: rows };
-    }
-
-    function colsFor(width, img) {
-      var base = +img.getAttribute('data-ascii-cols') || 0;
-      if (base) return base;
-      return Math.max(36, Math.min(120, Math.round(width / 7)));
-    }
-
-    function render(img) {
-      var frame = img.parentNode, pre = frame.querySelector(':scope > .ascii');
-      var width = frame.clientWidth; if (!width || !img.naturalWidth) return;
-      var cols = colsFor(width, img), res;
-      try { res = sample(img, cols); } catch (e) { teardown(frame); return; }
-      if (!pre) {
-        pre = document.createElement('pre'); pre.className = 'ascii'; pre.setAttribute('aria-hidden', 'true');
-        var tint = img.getAttribute('data-ascii'); if (tint) pre.setAttribute('data-tint', tint);
-        frame.appendChild(pre);
-      }
-      pre.textContent = res.text;
-      // fit the grid to the frame: font size from width, then squeeze rows if needed
-      var h = frame.clientHeight || img.clientHeight;
-      var fs = Math.min(width / (cols * CHAR_ASPECT), h / res.rows);
-      pre.style.fontSize = fs.toFixed(2) + 'px';
-      frame.classList.add('has-ascii');
-    }
-
-    function teardown(frame) {
-      frame.classList.remove('has-ascii', 'show-photo');
-      Array.prototype.forEach.call(frame.querySelectorAll(':scope > .ascii, :scope > .ascii-toggle'), function (n) { n.remove(); });
-    }
-
-    function addToggle(frame) {
-      if (frame.closest('a') || frame.querySelector(':scope > .ascii-toggle')) return;   // no buttons inside links
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'ascii-toggle'; b.setAttribute('aria-pressed', 'false');
-      b.textContent = '[ view photo ]';
-      b.setAttribute('aria-label', 'Show the photo instead of the text drawing');
-      b.addEventListener('click', function () {
-        var on = frame.classList.toggle('show-photo');
-        b.setAttribute('aria-pressed', String(on));
-        b.textContent = on ? '[ view ascii ]' : '[ view photo ]';
-      });
-      frame.appendChild(b);
-    }
-
-    function setup(img) {
-      var frame = img.parentNode;
-      if (!frame.classList.contains('ascii-frame')) {
-        frame = document.createElement('span'); frame.className = 'ascii-frame';
-        img.parentNode.insertBefore(frame, img); frame.appendChild(img);
-      }
-      function go() { render(img); if (frame.classList.contains('has-ascii')) addToggle(frame); }
-      if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
-    }
-
-    // render when a photo comes near the screen (images are lazy-loaded)
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          io.unobserve(en.target);
-          var img = en.target; img.loading = 'eager'; setup(img);
-        });
-      }, { rootMargin: '400px 0px' });
-      imgs.forEach(function (img) { io.observe(img); });
-    } else imgs.forEach(setup);
-
-    var t = null;
-    window.addEventListener('resize', function () {
-      clearTimeout(t);
-      t = setTimeout(function () {
-        imgs.forEach(function (img) { if (img.parentNode.classList.contains('has-ascii')) render(img); });
-      }, 150);
-    });
-    // tabs and the scrapbook view change what is visible, so re-measure when they do
-    document.addEventListener('change', function (e) {
-      if (!e.target.classList || !e.target.classList.contains('tab-radio')) return;
-      imgs.forEach(function (img) { if (img.offsetParent && img.parentNode.classList.contains('ascii-frame')) render(img); });
-    });
-    window.asciiRefresh = function () { imgs.forEach(function (img) { if (img.offsetParent && img.complete) render(img); }); };
-  })();
-
   (function () {
     var portfolio = document.getElementById('top');
     var scrapbook = document.getElementById('scrapbook-view');
@@ -403,7 +266,6 @@
           catch (err) { bookFailed = true; showList(true, 'The flip book could not start in this browser, so all the spreads are shown below.'); }
         } else if (flip) { bookUpdate(); setTimeout(bookUpdate, 150); }
       } else {
-        if (window.asciiRefresh) window.asciiRefresh();
         var el = id && id !== 'edit' && id !== 'top' ? document.getElementById(id) : null;
         if (el) { revealTab(el); el.scrollIntoView(); } else if (!id || id === 'top') window.scrollTo(0, 0);
       }

@@ -48,12 +48,8 @@
     var scrapCopy = copy.querySelector('#scrapbook-view'); if (scrapCopy) scrapCopy.setAttribute('hidden', '');
     Array.prototype.forEach.call(copy.querySelectorAll('nav a[aria-current]'), function (n) { n.removeAttribute('aria-current'); });
     var titleCopy = copy.querySelector('title'); if (titleCopy) titleCopy.textContent = 'Zhihanna Liu: mechanical engineering, philosophy, and design';
-    // drop the generated ASCII drawings and the editor script itself; the live page rebuilds them
-    Array.prototype.forEach.call(copy.querySelectorAll('.ascii, .ascii-toggle, script[data-editor]'), function (n) { n.remove(); });
-    Array.prototype.forEach.call(copy.querySelectorAll('.has-ascii, .show-photo'), function (n) { n.classList.remove('has-ascii', 'show-photo'); });
-    Array.prototype.forEach.call(copy.querySelectorAll('img[data-ascii]'), function (n) { n.setAttribute('loading', 'lazy'); });
-    copy.classList.remove('ascii-on');
-    if (!copy.getAttribute('class')) copy.removeAttribute('class');
+    // drop the editor script itself; the live page loads it again on #edit
+    Array.prototype.forEach.call(copy.querySelectorAll('script[data-editor]'), function (n) { n.remove(); });
     var sceneCopy = copy.querySelector('#scene'), keyCopy = copy.querySelector('#mech-legend'), mechCopy = copy.querySelector('#mech-toggle');
     if (sceneCopy) sceneCopy.classList.remove('show-mech');
     if (keyCopy) keyCopy.setAttribute('hidden', '');

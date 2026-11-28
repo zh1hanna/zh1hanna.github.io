@@ -2,7 +2,7 @@
    Zhihanna Liu — portfolio styles
    Mobile-first. Light "matcha poster" palette with a dark override.
    Sections: tokens · base · masthead · intro · automaton · sections ·
-   projects · ascii photos · pop-ups · hobbies + scrapbook · contact/footer ·
+   projects · pop-ups · hobbies + scrapbook · contact/footer ·
    editor · motion + print
    ========================================================================== */
 
@@ -257,31 +257,6 @@ figcaption::before { content: "fig. "; color: var(--matcha); }
   .project > div:first-of-type:not(.edit-tools) { position: sticky; top: 2rem; align-self: start; }
 }
 
-/* ---------- ASCII photos ----------
-   JS draws each photo as characters into a <pre> laid over it; the real
-   <img> (with its alt text) stays underneath and fades in on hover, focus,
-   or the "view photo" button. Without JS the photo shows normally. */
-.ascii-frame { position: relative; display: block; }
-.has-ascii > img { opacity: 0; transition: opacity .35s ease; }
-.ascii {
-  position: absolute; inset: 0; margin: 0; overflow: hidden; pointer-events: none;
-  font-family: var(--font-mono); line-height: 1; letter-spacing: 0; white-space: pre;
-  color: var(--ascii, var(--sky)); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px;
-  display: flex; align-items: center; justify-content: center;
-  transition: opacity .35s ease;
-}
-.ascii[data-tint="matcha"] { --ascii: var(--matcha); }
-.ascii[data-tint="pink"] { --ascii: #B4507A; }
-@media (prefers-color-scheme: dark) { .ascii[data-tint="pink"] { --ascii: #F0A8C0; } }
-.has-ascii:hover > img, .has-ascii.show-photo > img, .scrap-preview:focus-visible .has-ascii > img, .scrap-preview:hover .has-ascii > img { opacity: 1; }
-.has-ascii:hover > .ascii, .has-ascii.show-photo > .ascii, .scrap-preview:focus-visible .ascii, .scrap-preview:hover .ascii { opacity: 0; }
-.ascii-toggle {
-  position: absolute; right: 0.6rem; bottom: 0.6rem; z-index: 1;
-  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
-  color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; padding: 0.3rem 0.55rem;
-}
-.ascii-toggle:hover { background: var(--tint-butter); }
-
 /* ---------- pop-ups (photos and video float over a blurred page) ---------- */
 html:has(dialog.popup[open]) { overflow: hidden; }
 dialog.popup { border: 0; padding: 0; margin: 0; background: transparent; color: var(--ink); max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; overflow: auto; }
@@ -317,11 +292,10 @@ dialog.videopop[open] video { animation: video-pop .6s cubic-bezier(.2, .9, .3, 
 .hobby-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 .hobby-text p { max-width: 36rem; }
 .scrap-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; text-decoration: none; max-width: 34rem; border-radius: 6px; }
-.scrap-preview .ascii-frame:nth-child(1) { transform: rotate(-2deg); }
-.scrap-preview .ascii-frame:nth-child(2) { transform: translateY(0.75rem) rotate(1.5deg); }
-.scrap-preview .ascii-frame:nth-child(3) { transform: rotate(-1deg); }
+.scrap-preview img:nth-child(1) { transform: rotate(-2deg); }
+.scrap-preview img:nth-child(2) { transform: translateY(0.75rem) rotate(1.5deg); }
+.scrap-preview img:nth-child(3) { transform: rotate(-1deg); }
 .scrap-preview img { width: 100%; height: auto; display: block; border-radius: 3px; box-shadow: var(--shadow); }
-.scrap-preview .ascii { font-size: 4px; }
 @media (min-width: 960px) { .hobby-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; } }
 
 .back-link { display: inline-block; margin-top: 2.5rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -397,8 +371,6 @@ body.editing .edit-bar .structure { display: inline-flex; }
 .editing [contenteditable="true"] { outline: 1.5px dashed var(--matcha); outline-offset: 3px; cursor: text; }
 .editing [contenteditable="true"] a { cursor: text; }
 .editing [contenteditable="true"]:focus { outline-style: solid; background: color-mix(in srgb, var(--matcha) 10%, transparent); }
-body.editing .has-ascii > img { opacity: 1; }
-body.editing .ascii, body.editing .ascii-toggle { display: none; }
 
 /* ---------- motion + print ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -406,8 +378,7 @@ body.editing .ascii, body.editing .ascii-toggle { display: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
 }
 @media print {
-  .tablist, .scene-controls, .ascii, .ascii-toggle, .masthead nav, .media-actions { display: none !important; }
+  .tablist, .scene-controls, .masthead nav, .media-actions { display: none !important; }
   .tabpanel { display: block !important; }
-  .has-ascii > img { opacity: 1 !important; }
   .hero::before, .poster::after { display: none; }
 }
