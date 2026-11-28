@@ -9,7 +9,7 @@
 /* ---------- tokens ---------- */
 :root {
   --paper: #F8F6EF;
-  --surface: #FFFFFF;
+  --surface: #FFFEF8;
   --ink: #2E3524;
   --muted: #5E6650;
   --matcha: #4F6B2A;
@@ -24,6 +24,10 @@
   --poster: #FBFAF4;
   --shadow: 0 1px 0 rgba(46, 53, 36, 0.06), 0 10px 30px -12px rgba(46, 53, 36, 0.18);
   --danger: #8E2B2B;
+  /* paper: speckled grain, long fibres and soft mottling, tiled over the whole page */
+  --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.9 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.6 -0.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.22 -0.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --paper-lift: 0 1px 1px rgba(46, 53, 36, 0.08), 0 6px 14px -8px rgba(46, 53, 36, 0.25);
+  --tape-a: rgba(221, 232, 196, 0.82); --tape-b: rgba(247, 214, 224, 0.82); --tape-c: rgba(207, 227, 243, 0.82);
 
   --font-body: "Figtree", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -51,6 +55,9 @@
     --poster: #EEEBDD;
     --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
     --danger: #F2A3A3;
+    --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 -0.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 -0.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    --paper-lift: 0 6px 14px -8px rgba(0, 0, 0, 0.7);
+    --tape-a: rgba(181, 209, 126, 0.35); --tape-b: rgba(240, 168, 192, 0.35); --tape-c: rgba(156, 200, 236, 0.35);
   }
 }
 
@@ -300,7 +307,7 @@ dd { margin: 0.15rem 0 0; color: var(--ink); }
 #cutouts-open:hover, #video-open:hover { background: var(--tint-matcha); }
 
 figure { margin: 2rem 0 0.75rem; }
-figure img { width: 100%; height: auto; display: block; border-radius: 4px; background: #fff; }
+figure img { width: 100%; height: auto; display: block; border-radius: 2px; background: #fff; box-shadow: var(--paper-lift); }
 figcaption { font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); margin-top: 0.7rem; max-width: var(--measure); }
 figcaption::before { content: "fig. "; color: var(--matcha); }
 
@@ -386,6 +393,35 @@ footer::before { content: "[!]"; color: var(--matcha); }
 .daisy { flex: none; fill: var(--surface); stroke: var(--matcha); stroke-width: 1.2; }
 .daisy circle { fill: #F2C98A; stroke: var(--matcha); }
 
+/* ---------- paper feel ----------
+   One fixed, click-through layer of grain, fibres and mottling over the
+   whole site (including the crumpling sheet), plus washi tape on figures and
+   a torn edge above the footer. Pure CSS: nothing is added to the page. */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  background-image: var(--paper-texture); background-size: 220px 220px, 360px 360px, 640px 640px; opacity: 0.45;
+}
+@media (prefers-color-scheme: dark) { body::after { opacity: 0.18; } }
+
+/* washi tape holding photos and the automaton card in place */
+.project figure, .custom-section figure { position: relative; }
+.project figure::before, .project figure::after, .custom-section figure::before, .poster::before {
+  content: ""; position: absolute; z-index: 1; top: -0.7rem; width: 5.5rem; height: 1.45rem; pointer-events: none;
+  background: var(--tape-a); box-shadow: 0 1px 2px rgba(46, 53, 36, 0.12);
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 9%, 94% 0, 100% 10%, 100% 90%, 94% 100%, 88% 91%, 82% 100%, 18% 100%, 12% 92%, 6% 100%, 0 90%);
+}
+.project figure::before, .custom-section figure::before { left: 1.25rem; transform: rotate(-5deg); }
+.project figure::after { right: 1.25rem; transform: rotate(4deg); background: var(--tape-b); }
+.project:nth-child(even) figure::before { background: var(--tape-c); }
+.poster::before { left: 50%; transform: translateX(-50%) rotate(-2deg); background: var(--tape-b); width: 6.5rem; }
+
+/* a torn strip of paper along the top of the footer */
+footer { position: relative; border-top: 0; }
+footer::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 10px; background: var(--rule); opacity: 0.7;
+  clip-path: polygon(0 60%, 3% 20%, 6% 70%, 9% 30%, 12% 80%, 15% 40%, 18% 65%, 21% 15%, 24% 70%, 27% 35%, 30% 75%, 33% 25%, 36% 60%, 39% 10%, 42% 70%, 45% 30%, 48% 80%, 51% 40%, 54% 65%, 57% 20%, 60% 75%, 63% 35%, 66% 70%, 69% 15%, 72% 60%, 75% 30%, 78% 80%, 81% 40%, 84% 70%, 87% 20%, 90% 65%, 93% 35%, 96% 75%, 100% 30%, 100% 100%, 0 100%);
+}
+
 /* ---------- cursors: a small daisy over links and buttons, a pencil over the scrapbook ---------- */
 a[href], button:not(:disabled), .btn:not(:disabled), summary, [role="button"], .tablist label { cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cg%20fill='%23fff'%20stroke='%232E3524'%20stroke-width='1.2'%3E%3Cellipse%20cx='16'%20cy='8.4'%20rx='3.3'%20ry='5.6'%20transform='rotate(0%2016%2016)'/%3E%3Cellipse%20cx='16'%20cy='8.4'%20rx='3.3'%20ry='5.6'%20transform='rotate(45%2016%2016)'/%3E%3Cellipse%20cx='16'%20cy='8.4'%20rx='3.3'%20ry='5.6'%20transform='rotate(90%2016%2016)'/%3E%3Cellipse%20cx='16'%20cy='8.4'%20rx='3.3'%20ry='5.6'%20transform='rotate(135%2016%2016)'/%3E%3Cellipse%20cx='16'%20cy='8.4'%20rx='3.3'%20ry='5.6'%20transform='rotate(180%2016%2016)'/%3E%3Cellipse%20cx='16'%20cy='8.4'%20rx='3.3'%20ry='5.6'%20transform='rotate(225%2016%2016)'/%3E%3Cellipse%20cx='16'%20cy='8.4'%20rx='3.3'%20ry='5.6'%20transform='rotate(270%2016%2016)'/%3E%3Cellipse%20cx='16'%20cy='8.4'%20rx='3.3'%20ry='5.6'%20transform='rotate(315%2016%2016)'/%3E%3C/g%3E%3Ccircle%20cx='16'%20cy='16'%20r='4'%20fill='%23F2C98A'%20stroke='%232E3524'%20stroke-width='1.2'/%3E%3C/svg%3E") 16 16, pointer; }
 #scrapbook-view .book-wrap, #scrapbook-view .book-wrap *, #scrapbook-view .spread-list, #scrapbook-view .spread-list * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Cg%20transform='rotate(45%2016%2016)'%20stroke='%232E3524'%20stroke-width='1'%20stroke-linejoin='round'%3E%3Crect%20x='13'%20y='3'%20width='6'%20height='4.2'%20rx='1'%20fill='%23F4A9B8'/%3E%3Crect%20x='13'%20y='7.2'%20width='6'%20height='2'%20fill='%23C9CED6'/%3E%3Crect%20x='13'%20y='9.2'%20width='6'%20height='13'%20fill='%23F6C95A'/%3E%3Cpolygon%20points='13,22.2%2019,22.2%2016,29'%20fill='%23F3DDB8'/%3E%3Cpolygon%20points='14.9,26.7%2017.1,26.7%2016,29'%20fill='%232E3524'/%3E%3C/g%3E%3C/svg%3E") 7 25, grab !important; }
@@ -430,6 +466,7 @@ body.editing .edit-bar .structure { display: inline-flex; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
 }
 @media print {
+  body::after, .project figure::before, .project figure::after, .poster::before { display: none; }
   .tablist, .scene-controls, .masthead nav, .media-actions { display: none !important; }
   .tabpanel { display: block !important; }
   .story-stage::before, .poster::after { display: none; }
