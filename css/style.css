@@ -80,6 +80,7 @@ body {
   overflow-x: clip;
 }
 img, svg, video { max-width: 100%; }
+button, input, select, textarea { font-family: inherit; }   /* form controls use the site's fonts too */
 a {
   color: inherit;
   text-decoration: underline;
@@ -233,9 +234,9 @@ html:not(.story-on) .frame-name::before {
 .id-photo { overflow: hidden; border-style: solid; padding: 4px; background: var(--surface); }
 .id-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; border-radius: 5px; }
 .id-main .story-gem { margin: 0 0 0.9rem; }
-.id-card .id-cn {   /* the Chinese name, large in the card's top-right corner */
-  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif; font-size: clamp(1.15rem, 2.4vw, 1.6rem);
-  font-weight: 600; letter-spacing: 0.3em; line-height: 1; text-transform: none; color: var(--ink); margin-right: -0.3em;
+.id-card .id-cn {   /* the Chinese name in the card's top-right corner, in the site's body font (CJK falls back to the system sans) */
+  font-family: var(--font-body); font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 500; letter-spacing: 0.22em; line-height: 1; text-transform: none; color: var(--ink); margin-right: -0.22em;
 }
 .id-main .story-gem img { width: 100%; max-width: 520px; margin: 0; }
 .id-card .spec { display: block; margin: 0; font-size: 0.7rem; line-height: 1.6; }
@@ -341,7 +342,7 @@ mark.hl {
 .markers .leader { fill: none; stroke: #2E3524; stroke-width: 0.9; }
 .markers .dot { fill: #2E3524; }
 .markers .tag { fill: #FBFAF4; stroke: #2E3524; stroke-width: 0.9; }
-.markers text { fill: #2E3524; font-family: "DM Mono", ui-monospace, monospace; font-size: 9px; font-weight: 500; }
+.markers text { fill: #2E3524; font-family: var(--font-mono); font-size: 9px; font-weight: 500; }
 
 /* ---------- sections ---------- */
 section { position: relative; isolation: isolate; padding: var(--space) 0 calc(var(--space) * 0.7); }
