@@ -204,13 +204,11 @@ html:not(.story-on) .frame-name .label { display: inline-block; padding: 0.3rem 
   transform: translate3d(calc(var(--part, 0) * 38vw), calc(var(--part, 0) * -6vh), 0) scale(calc(1 + var(--part, 0) * 0.55)); transform-origin: 100% 50%; }
 /* four different stitched pieces, placed unevenly and at different strengths (--k) so they layer, not repeat */
 .stitch-flourish { top: 2%; left: 1%; width: min(30vw, 400px); --k: 1; }
-.stitch-crest { top: 1.5%; left: 50%; width: min(24vw, 300px); translate: -50% 0; --k: 1; }
-.stitch-vine { top: 6%; right: 0.5%; height: 88%; width: auto; transform: scaleX(-1); --k: 0.75; }
-.stitch-border { bottom: 4%; left: 2.5%; height: 52%; width: auto; --k: 0.6; }
+.stitch-vine { bottom: 7%; right: 0.5%; height: 86%; width: auto; transform: scaleX(-1); --k: 0.75; }
+.stitch-border { bottom: 7%; left: 2.5%; height: 52%;   /* same bottom line as the vine */ width: auto; --k: 0.6; }
 @media (max-width: 639px) {
   .stitch-flourish { width: 34vw; }
-  .stitch-crest { width: 40vw; top: 4%; }
-  .stitch-vine { height: 70%; top: 18%; }
+  .stitch-vine { height: 70%; }
   .stitch-border { display: none; }
   .cloud { width: 130%; }
   .cloud-l { left: -55%; } .cloud-r { right: -55%; }
