@@ -128,6 +128,7 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var frames = Array.prototype.slice.call(story.querySelectorAll('.story-frame'));
     var visual = story.querySelector('.story-visual');
+    var realLayer = story.querySelector('.real-layer');
     var N = frames.length, TURNS = 6, target = 0, current = 0, raf = null, on = false;
 
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -153,6 +154,13 @@
       // the name card crinkles as you scroll, then drifts up and fades (js: paper module)
       var paper = story.classList.contains('paper-on') && window.paperCrinkle;
       if (paper) window.paperCrinkle(ease((pos - 0.04) / 0.5), ease((pos - 0.5) / 0.32));
+      // the real-life layer: the sky drifts up a little, the stitched ornaments fade as the paper crinkles
+      story.style.setProperty('--sky-y', (-70 * p).toFixed(1) + 'px');
+      story.style.setProperty('--deco-o', (0.9 - 0.5 * ease(pos / 0.7)).toFixed(3));
+      // the real-life layer belongs to the opening name scene: it fades away with the paper
+      var realO = 1 - ease((pos - 0.42) / 0.4);
+      story.style.setProperty('--real-o', realO.toFixed(3));
+      if (realLayer) realLayer.classList.toggle('is-off', realO < 0.01);
       // the automaton sharpens and grows (behind the paper, it appears as the sheet lifts away)
       var wake = paper ? ease((pos - 0.35) / 0.55) : ease(pos / 1.1);
       visual.style.setProperty('--vs', (0.82 + 0.18 * wake).toFixed(3));
