@@ -128,7 +128,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .masthead nav::-webkit-scrollbar { display: none; }
 .masthead nav a {
   flex: none; display: inline-block; padding: 0.38rem 0.75rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
-  text-decoration: none; color: var(--ink); background: var(--tab, var(--surface)); border: 1px solid var(--ink); border-radius: 4px;
+  text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 4px;   /* plain; only the active tab takes its colour */
   box-shadow: 2px 2px 0 var(--ink); transition: transform .2s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s, background-color .2s;
 }
 .masthead nav a { --tab: var(--tint-matcha); --tab-on: #BCD88A; }   /* each tab wears its section's colour; --tab-on is the deeper shade when lit */
@@ -139,7 +139,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .masthead nav a[href="#education"] { --tab: var(--tint-lilac);  --tab-on: #C9B6EE; }
 .masthead nav a[href="#hobbies"]   { --tab: var(--tint-peach);  --tab-on: #F3BC92; }
 .masthead nav a[href="#contact"]   { --tab: var(--tint-mint);   --tab-on: #A6D9C4; }
-.masthead nav a:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); }
+.masthead nav a:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); background: color-mix(in srgb, var(--tab-on) 25%, var(--surface)); }
 .masthead nav a.is-active, .masthead nav a[aria-current="page"] {
   background: color-mix(in srgb, var(--tab-on) 58%, #FFFFFF); color: #2E3524; font-weight: 500;   /* a soft, pastel shade of the tab's colour */
   box-shadow: inset 0 0 0 1px var(--ink), 1px 1px 0 var(--ink); transform: translate(1px, 1px);
@@ -250,11 +250,9 @@ mark.hl {
   color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 999px; padding: 0.5rem 1rem;
   transition: background-color .2s, transform .2s;
 }
-.chip:hover, .btn:hover:not(:disabled) { background: var(--tint-matcha); }
+.chip:hover, .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); }   /* buttons stay plain; a faint grey on hover */
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .btn:disabled { opacity: 0.45; cursor: default; }
-#mech-toggle { background: var(--tint-sky); }
-#mech-toggle:hover { background: var(--tint-matcha); }
 .mech-legend { list-style: none; margin: 1.5rem 0 0; padding: 0; font-size: 0.8rem; line-height: 1.6; color: var(--muted); max-width: 30rem; }
 .mech-legend::before { content: "Care instructions:"; display: block; margin-bottom: 0.5rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
 .mech-legend li { counter-increment: mech; position: relative; padding-left: 2.6rem; margin-bottom: 0.45rem; }
@@ -349,9 +347,6 @@ dd { margin: 0.15rem 0 0; color: var(--ink); }
 .also li { margin-bottom: 0.75rem; max-width: var(--measure); }
 .also li::marker { content: "✿  "; color: var(--matcha); }
 .media-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-#cutouts-open { background: var(--tint-butter); }
-#video-open { background: var(--tint-sky); }
-#cutouts-open:hover, #video-open:hover { background: var(--tint-matcha); }
 
 figure { margin: 2rem 0 0.75rem; }
 figure img { width: 100%; height: auto; display: block; border-radius: 2px; background: #fff; box-shadow: var(--paper-lift); }
@@ -431,7 +426,6 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 .page-cover { background: var(--ink); }
 .controls { display: flex; justify-content: center; align-items: center; gap: 0.75rem 1rem; flex-wrap: wrap; padding: 1.5rem 0 3rem; }
 .book-status { color: var(--muted); min-width: 9.5rem; text-align: center; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
-#book-list-toggle { background: var(--tint-sky); }
 .spread-list { display: grid; gap: 2.5rem; padding-bottom: 3rem; }
 .spread { margin: 0; }
 .spread .pair { display: grid; grid-template-columns: 1fr; background: #EDE6C8; border-radius: 4px; overflow: hidden; box-shadow: var(--shadow); }
