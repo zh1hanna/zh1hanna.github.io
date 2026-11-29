@@ -269,7 +269,11 @@ html.story-on .frame-name .label { text-align: center; max-width: none; }
   html.story-on .story-frame[data-side="center"] { top: 34%; }
   html.story-on .story-frame p { font-size: 1rem; line-height: 1.6; }
   html.story-on .story-frame h1 { font-size: clamp(1.4rem, 6vw, 1.8rem); }
-  html.story-on .story-frame .spec { display: none; }
+  /* the name card keeps its portfolio details on small screens, just a little smaller */
+  html.story-on .frame-name .spec { font-size: 0.64rem; letter-spacing: 0.04em; margin-bottom: 1.25rem; max-width: 100%; }
+  html.story-on .story-frame.frame-name[data-side="center"] { padding: 1.25rem 1.1rem; }
+  html.story-on .frame-name .spec .dash { max-width: 100%; }
+  html.story-on .frame-name .spec dl { gap: 0 0.7rem; }
   html.story-on .scene-controls { justify-content: center; margin-top: 0.75rem; }
   html.story-on .scene-controls .chip { font-size: 0.68rem; padding: 0.35rem 0.75rem; }
 }
