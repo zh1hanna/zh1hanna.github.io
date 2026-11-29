@@ -353,7 +353,7 @@ figcaption::before { content: "fig. "; color: var(--matcha); }
 
 @media (min-width: 960px) {
   .project, .also { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
-  .project > div:first-of-type:not(.edit-tools) { position: sticky; top: 2rem; align-self: start; }
+  .project > div:first-of-type:not(.edit-tools) { position: sticky; top: calc(var(--bar-h, 0px) + 1.5rem); align-self: start; }   /* sticks just below the top bar */
 }
 
 /* ---------- pop-ups (photos and video float over a blurred page) ---------- */
