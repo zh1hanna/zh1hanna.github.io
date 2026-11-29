@@ -143,8 +143,9 @@
       var pos = p * (N - 0.5);                     // which frame we are on (fractional)
       frames.forEach(function (f, i) {
         var t = pos - i + 0.5;                     // 0..1 is this frame's turn
-        var inn = i === 0 ? 1 : ease(t / 0.35);
-        var out = i === N - 1 ? 0 : ease((t - 0.7) / 0.3);
+        // short fades at each hand-over, so the stage is only empty for a moment between frames
+        var inn = i === 0 ? 1 : ease(t / 0.2);
+        var out = i === N - 1 ? 0 : ease((t - 0.8) / 0.2);
         var o = inn * (1 - out);
         f.style.setProperty('--o', o.toFixed(3));
         f.style.setProperty('--y', ((1 - inn) * 36 - out * 36).toFixed(1) + 'px');

@@ -120,7 +120,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
   background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
 }
-.site-title { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.site-title { display: inline-block; padding: 0.3rem 0; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .site-tag { margin-left: 0.4rem; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); }
 .masthead nav {
   display: flex; gap: 0.55rem; padding: 0.2rem 0.3rem 0.45rem; margin: -0.2rem -0.3rem -0.45rem;
@@ -151,7 +151,8 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 @media (max-width: 639px) {
   .site-tag { display: none; }
   .masthead { flex-wrap: wrap; padding: 0.7rem 0 0.75rem; }
-  .masthead nav { flex: 1 0 100%; }
+  .masthead nav { flex: 1 0 100%; padding-right: 1.5rem;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
 }
 @media (min-width: 1100px) {
   .masthead nav a:nth-child(odd) { transform: rotate(-1.5deg); }
@@ -264,7 +265,7 @@ html:not(.story-on) .frame-name { text-align: initial; }
 .story-gem img { display: block; width: min(720px, 90vw); height: auto; margin: 0 auto; }
 .story-visual { width: min(520px, 100%); }
 .frame-more { text-align: center; }
-.more-link { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+.more-link { display: inline-block; padding: 0.45rem 0.2rem; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
 .more-link span { display: inline-block; animation: nudge 1.8s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(4px); } }
 
@@ -304,7 +305,7 @@ html.story-on .story-frame.frame-name[data-side="center"] {
   html.story-on .story-frame h1 { font-size: clamp(1.4rem, 6vw, 1.8rem); }
   html.story-on .story-frame .spec { margin-bottom: 0; }
   html.story-on .scene-controls { justify-content: center; margin-top: 0.75rem; }
-  html.story-on .scene-controls .chip { font-size: 0.68rem; padding: 0.35rem 0.75rem; }
+  html.story-on .scene-controls .chip { font-size: 0.75rem; padding: 0.45rem 0.9rem; }
 }
 
 .spec { margin: 0 0 2rem; font-size: 0.72rem; letter-spacing: 0.08em; line-height: 1.75; text-transform: uppercase; color: var(--muted); }
@@ -422,6 +423,7 @@ dd { margin: 0.15rem 0 0; color: var(--ink); }
 .plain-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; max-width: var(--measure); }
 .plain-links li { padding-left: 1.4rem; position: relative; }
 .plain-links li::before { content: "↗"; position: absolute; left: 0; color: var(--matcha); font-family: var(--font-mono); }
+.links a { display: inline-block; padding: 0.3rem 0; }   /* at least a 24px tap target */
 .links { margin-top: 1.25rem; display: flex; gap: 1.5rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.04em; }
 .links a::after { content: " ↗"; color: var(--matcha); text-decoration: none; display: inline-block; }
 .also { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: clamp(2.5rem, 7vw, 4.5rem); position: relative; }
@@ -495,7 +497,7 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 
 .back-link { display: inline-block; margin-top: 2.5rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .back-link::before { content: "← "; text-decoration: none; display: inline-block; margin-right: 0.3em; }
-.scrap-title { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 1.5rem 0 0.75rem; text-transform: lowercase; }
+.scrap-title { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 1.5rem 0 0.75rem; max-width: none; text-transform: lowercase; }
 .scrap-lede { color: var(--muted); max-width: var(--measure); margin: 0 0 2rem; }
 .book-wrap { width: 100%; height: clamp(420px, calc(100svh - 330px), 820px); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 @media (max-height: 560px) and (orientation: landscape) { .book-wrap { height: max(300px, calc(100svh - 120px)); } }
