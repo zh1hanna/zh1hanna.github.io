@@ -19,6 +19,9 @@
   --tint-sky: #CFE3F3;
   --tint-pink: #F7D6E0;
   --tint-butter: #FBEFC6;
+  --tint-lilac: #E7DDF6;
+  --tint-peach: #FBE1CC;
+  --tint-mint: #D5EDE3;
   --blob-a: #CFE3A0;
   --blob-b: #BFDDF2;
   --poster: #FBFAF4;
@@ -50,6 +53,9 @@
     --tint-sky: rgba(156, 200, 236, 0.16);
     --tint-pink: rgba(240, 168, 192, 0.18);
     --tint-butter: rgba(246, 222, 140, 0.16);
+    --tint-lilac: rgba(196, 176, 238, 0.18);
+    --tint-peach: rgba(244, 178, 128, 0.16);
+    --tint-mint: rgba(140, 214, 184, 0.16);
     --blob-a: #3E5228;
     --blob-b: #244259;
     --poster: #EEEBDD;
@@ -124,10 +130,14 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
   text-decoration: none; color: var(--ink); background: var(--tab, var(--surface)); border: 1px solid var(--ink); border-radius: 4px;
   box-shadow: 2px 2px 0 var(--ink); transition: transform .2s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s, background-color .2s;
 }
-.masthead nav a:nth-child(4n+1) { --tab: var(--tint-matcha); }
-.masthead nav a:nth-child(4n+2) { --tab: var(--tint-sky); }
-.masthead nav a:nth-child(4n+3) { --tab: var(--tint-pink); }
-.masthead nav a:nth-child(4n)   { --tab: var(--tint-butter); }
+.masthead nav a { --tab: var(--tint-matcha); }            /* each tab wears its section's colour */
+.masthead nav a[href="#making"]    { --tab: var(--tint-matcha); }
+.masthead nav a[href="#research"]  { --tab: var(--tint-sky); }
+.masthead nav a[href="#writing"]   { --tab: var(--tint-pink); }
+.masthead nav a[href="#code"]      { --tab: var(--tint-butter); }
+.masthead nav a[href="#education"] { --tab: var(--tint-lilac); }
+.masthead nav a[href="#hobbies"]   { --tab: var(--tint-peach); }
+.masthead nav a[href="#contact"]   { --tab: var(--tint-mint); }
 .masthead nav a:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); }
 .masthead nav a.is-active, .masthead nav a[aria-current="page"] { background: var(--ink); color: var(--paper); box-shadow: 1px 1px 0 var(--ink); transform: translate(1px, 1px); }
 @media (max-width: 639px) {
@@ -254,7 +264,24 @@ mark.hl {
 .markers text { fill: #2E3524; font-family: "DM Mono", ui-monospace, monospace; font-size: 9px; font-weight: 500; }
 
 /* ---------- sections ---------- */
-section { padding: var(--space) 0 0; }
+section { position: relative; isolation: isolate; padding: var(--space) 0 calc(var(--space) * 0.7); }
+/* Each section sits on a soft band of its tab's colour (fading in and out at the
+   edges so neighbours blend) with blurred colour blobs, like the one behind
+   the automaton. Both are full-width pseudo-elements behind the content. */
+section::before, section::after {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+}
+section::before {
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--sec, transparent) 70%, transparent) 14%, color-mix(in srgb, var(--sec, transparent) 70%, transparent) 86%, transparent);
+}
+section::after {
+  background:
+    radial-gradient(closest-side, var(--b1, transparent), transparent 72%) no-repeat 6% 14% / min(560px, 80vw) min(560px, 80vw),
+    radial-gradient(closest-side, var(--b2, transparent), transparent 72%) no-repeat 94% 72% / min(640px, 90vw) min(640px, 90vw),
+    radial-gradient(closest-side, var(--b1, transparent), transparent 72%) no-repeat 70% 4% / min(360px, 60vw) min(360px, 60vw);
+  filter: blur(30px); opacity: 0.55;
+}
+@media (prefers-color-scheme: dark) { section::after { opacity: 0.22; } }
 .section-head { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
 .section-head .label { display: block; margin-bottom: 0.6rem; }
 .section-head h2 { display: inline-block; position: relative; padding-bottom: 0.5rem; }
@@ -264,15 +291,18 @@ section { padding: var(--space) 0 0; }
     linear-gradient(90deg, var(--h2c, var(--tint-matcha)) 0 100%) 0 100% / 100% 3px no-repeat,
     repeating-linear-gradient(90deg, var(--h2c, var(--tint-matcha)) 0 6px, transparent 6px 12px) 0 0 / 100% 3px no-repeat;
 }
-#making { --h2c: var(--tint-matcha); }
-#research { --h2c: var(--tint-sky); }
-#writing { --h2c: var(--tint-pink); }
-#code { --h2c: var(--tint-butter); }
-#education { --h2c: var(--tint-matcha); }
-#hobbies { --h2c: #E7DDF6; }
-#contact { --h2c: var(--tint-sky); }
-.custom-section { --h2c: var(--tint-pink); }
-@media (prefers-color-scheme: dark) { #hobbies { --h2c: rgba(196, 176, 238, 0.3); } }
+/* --sec: band colour (matches the tab) · --b1/--b2: blob colours · --h2c: heading underline */
+#making    { --sec: var(--tint-matcha); --b1: #C9E29B; --b2: #BFDDF2; --h2c: #BCD88A; }
+#research  { --sec: var(--tint-sky);    --b1: #A9D0F0; --b2: #DCCFF4; --h2c: #9CC6EA; }
+#writing   { --sec: var(--tint-pink);   --b1: #F5BCD0; --b2: #FBE7B0; --h2c: #F0AFC6; }
+#code      { --sec: var(--tint-butter); --b1: #F6DD86; --b2: #D6E6B4; --h2c: #F0D370; }
+#education { --sec: var(--tint-lilac);  --b1: #D3C2F2; --b2: #C5DEF4; --h2c: #C9B6EE; }
+#hobbies   { --sec: var(--tint-peach);  --b1: #F8C9A4; --b2: #F5C6D6; --h2c: #F3BC92; }
+#contact   { --sec: var(--tint-mint);   --b1: #B5E2CF; --b2: #C6E0F4; --h2c: #A6D9C4; }
+.custom-section { --sec: var(--tint-pink); --b1: #F5BCD0; --b2: #E0D3F5; --h2c: #F0AFC6; }
+@media (prefers-color-scheme: dark) {
+  #making, #research, #writing, #code, #education, #hobbies, #contact, .custom-section { --h2c: color-mix(in srgb, var(--b1) 45%, transparent); }
+}
 .sub { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0; }
 .sub::before { content: "[*] "; color: var(--matcha); }
 .custom-section > p, .custom-section > figure { max-width: var(--measure); }
