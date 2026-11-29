@@ -31,9 +31,11 @@
          Without JavaScript, or with reduced motion, it is an ordinary stacked layout. -->
     <div class="story" id="story">
       <div class="story-stage">
-        <!-- real-life layer: a sky photo and white cross-stitch ornaments (decorative) -->
+        <!-- real-life layer: real clouds that part as you scroll, and white cross-stitch ornaments (decorative) -->
         <div class="real-layer" aria-hidden="true">
           <div class="real-sky"></div>
+          <div class="cloud cloud-l"></div>
+          <div class="cloud cloud-r"></div>
           <img class="stitch stitch-tl" src="images/real/stitch-scroll.svg" alt="" width="520" height="300">
           <img class="stitch stitch-tr" src="images/real/stitch-scroll.svg" alt="" width="520" height="300">
           <img class="stitch stitch-rose" src="images/real/stitch-rosette.svg" alt="" width="410" height="410">
@@ -50,6 +52,7 @@
           </div>
           <p class="label">[ welcome! my name is ]</p>
           <p class="story-gem"><img src="images/name-gems-1000.webp" srcset="images/name-gems-1000.webp 1000w, images/name-gems.webp 2000w" sizes="(min-width: 780px) 680px, 88vw" width="2000" height="553" alt="Zhihanna Liu"></p>
+          <p class="scroll-hint" aria-hidden="true">scroll to part the clouds <span>↓</span></p>
         </div>
         <div class="story-frame" data-side="left">
           <h1>I care about <mark class="hl">fairness and policy</mark>, and I’m learning to build things that put them first.</h1>

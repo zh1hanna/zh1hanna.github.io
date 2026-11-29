@@ -9,7 +9,7 @@ Personal portfolio, served by GitHub Pages from the root of `main`. Plain HTML, 
 | `index.html` | All page content and structure (home view, scrapbook view, pop-ups) |
 | `edit.html` | Redirects to `index.html#edit`, which turns on the page editor |
 | `css/style.css` | All styles: colour tokens (light + dark), layout, components |
-| `js/main.js` | Automaton animation, scroll story + crinkling-paper intro (WebGL), home/scrapbook switching, pop-ups, editor loader |
+| `js/main.js` | Automaton animation, scroll story with parting clouds, home/scrapbook switching, pop-ups, editor loader |
 | `js/editor.js` | Page editor; only loaded on `index.html#edit` |
 | `js/vendor/page-flip.min.js` | StPageFlip 2.0.7 (MIT) for the scrapbook flip book |
 | `images/` | Gem wordmark, automaton photos, project figures (`projects/`), scrapbook pages (`scrapbook/`) |
@@ -30,7 +30,7 @@ Photos added in the editor are embedded in `index.html`. For big photos, it's be
 
 | File | What it is | Source |
 | --- | --- | --- |
-| `sky.webp` | Blue sky with clouds | Unsplash photo `photo-1601297183305-6df142704ea2` |
+| `sky.webp`, `clouds.webp` | Blue sky with clouds; `clouds.webp` is the clouds cut out so they can part as you scroll | Unsplash photo `photo-1601297183305-6df142704ea2` |
 | `stitch-scroll.svg`, `stitch-rosette.svg` | Cross-stitch ornaments | Drawn for this site |
 
 Unsplash photos are free to use under the [Unsplash License](https://unsplash.com/license). Each one was cropped, recoloured and saved as WebP here, so the site never loads anything from Unsplash.

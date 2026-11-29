@@ -1,7 +1,7 @@
 /* Zhihanna Liu — site scripts (plain JavaScript, no build step).
-   1. hand-crank automaton   2. scroll story   3. crinkling paper (WebGL)
-   4. top bar (sticky tabs)  5. home <-> scrapbook views   6. pop-ups
-   7. page editor loader */
+   1. hand-crank automaton   2. scroll story (parting clouds)
+   3. top bar (sticky tabs)  4. home <-> scrapbook views   5. pop-ups
+   6. page editor loader */
 (function () {
   'use strict';
 
@@ -151,21 +151,20 @@
         f.style.setProperty('--b', ((1 - o) * 8).toFixed(2) + 'px');
         f.classList.toggle('is-off', o < 0.02);
       });
-      // the name card crinkles as you scroll, then drifts up and fades (js: paper module)
-      var paper = story.classList.contains('paper-on') && window.paperCrinkle;
-      if (paper) window.paperCrinkle(ease((pos - 0.04) / 0.5), ease((pos - 0.5) / 0.32));
-      // the real-life layer: the sky drifts up a little, the stitched ornaments fade as the paper crinkles
-      story.style.setProperty('--sky-y', (-70 * p).toFixed(1) + 'px');
-      story.style.setProperty('--deco-o', (0.9 - 0.5 * ease(pos / 0.7)).toFixed(3));
-      // the real-life layer belongs to the opening name scene: it fades away with the paper
-      var realO = 1 - ease((pos - 0.42) / 0.4);
+      // opening scene: the name card floats up and fades (frame loop above) while the real
+      // clouds part to either side and drift toward you; the stitches fade with them
+      var part = ease(pos / 0.8);
+      story.style.setProperty('--part', part.toFixed(4));
+      story.style.setProperty('--deco-o', (0.9 - 0.6 * part).toFixed(3));
+      // the whole real-life layer belongs to the name scene, so it fades once the clouds have parted
+      var realO = 1 - ease((pos - 0.5) / 0.4);
       story.style.setProperty('--real-o', realO.toFixed(3));
       if (realLayer) realLayer.classList.toggle('is-off', realO < 0.01);
-      // the automaton sharpens and grows (behind the paper, it appears as the sheet lifts away)
-      var wake = paper ? ease((pos - 0.35) / 0.55) : ease(pos / 1.1);
+      // the automaton appears through the gap in the clouds, sharpening and growing
+      var wake = ease((pos - 0.3) / 0.55);
       visual.style.setProperty('--vs', (0.82 + 0.18 * wake).toFixed(3));
       visual.style.setProperty('--vb', ((1 - wake) * 5).toFixed(2) + 'px');
-      visual.style.setProperty('--vo', ((paper ? 0 : 0.4) + (paper ? 1 : 0.6) * wake).toFixed(3));
+      visual.style.setProperty('--vo', wake.toFixed(3));
       // scrolling turns the crank: about one full turn per screen of scrolling,
       // forwards going down and backwards going up (eased along with the story)
       if (window.automatonSetAngle) window.automatonSetAngle(1.0 + p * TURNS * 2 * Math.PI);
@@ -212,236 +211,6 @@
       if (!on) return;
       var f = e.target.closest('.story-frame'); if (f) window.scrollTo(0, frameY(frames.indexOf(f)));
     });
-  })();
-
-  /* ---------- crinkling paper (WebGL, no libraries) ----------
-     Draws the intro name card as a sheet of paper on a <canvas>. The scroll
-     story calls window.paperCrinkle(c, exit): c = 0 is a flat sheet, c = 1 a
-     well-crinkled one; exit (0..1) lets it drift up and fade away. The sheet is
-     a fine grid of triangles bent along random straight creases. */
-  (function () {
-    var story = document.getElementById('story');
-    var card = story && story.querySelector('.frame-name');
-    var gem = card && card.querySelector('.story-gem img');
-    if (!card || !gem || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var canvas = document.createElement('canvas');
-    canvas.className = 'story-paper'; canvas.setAttribute('aria-hidden', 'true');
-    var gl = canvas.getContext('webgl2', { premultipliedAlpha: true, antialias: true, alpha: true });
-    if (!gl) return;                                   // no WebGL2: the name card just fades instead
-
-    // Real crumpled paper is (nearly) piecewise flat: it never stretches, it
-    // only bends along straight creases. So the sheet's height is a sum of
-    // "V" bends, a * |distance to a random line|, which gives flat facets with
-    // sharp ridges. Many tiny bends make the fine crinkles, a few big ones the
-    // main folds; each crease switches on at its own moment as you scroll.
-    var FOLDS = 160, folds = new Float32Array(FOLDS * 4), segs = new Float32Array(FOLDS * 4), when = new Float32Array(FOLDS);
-    var seed = 7;
-    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    for (var k = 0; k < FOLDS; k++) {
-      var big = k < 12, ang = rnd() * Math.PI;
-      folds[k * 4] = Math.cos(ang); folds[k * 4 + 1] = Math.sin(ang);
-      folds[k * 4 + 2] = (rnd() * 2 - 1) * (big ? 0.6 : 1.1);                          // where the line crosses
-      folds[k * 4 + 3] = (rnd() < 0.5 ? -1 : 1) * (big ? 0.1 + rnd() * 0.1 : 0.05 + rnd() * 0.07);
-      when[k] = big ? 0.3 + rnd() * 0.45 : rnd() * 0.65;                              // fine crinkles first, soft folds later
-      // each crease is a short segment: where along its line it sits, how long it is, and how far its bend reaches
-      segs[k * 4] = (rnd() * 2 - 1) * 0.8;
-      segs[k * 4 + 1] = big ? 0.35 + rnd() * 0.45 : 0.08 + rnd() * 0.25;
-      segs[k * 4 + 2] = big ? 0.12 + rnd() * 0.1 : 0.025 + rnd() * 0.04;
-    }
-
-    var VS = '#version 300 es\n' +
-      'in vec2 aUV;\n' +
-      'uniform float uC, uAspect, uView, uScale;\n' +
-      'uniform vec2 uShift;\n' +
-      'uniform mat4 uProj;\n' +
-      'uniform vec4 uFold[' + FOLDS + ']; uniform vec4 uSeg[' + FOLDS + ']; uniform float uWhen[' + FOLDS + '];\n' +
-      'out vec2 vUV; out vec3 vPos; out vec3 vN;\n' +
-      'float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }\n' +
-      'float noise(vec3 x) {\n' +
-      '  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);\n' +
-      '  return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),\n' +
-      '             mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);\n' +
-      '}\n' +
-      'mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }\n' +
-      'void main() {\n' +
-      '  vUV = aUV;\n' +
-      '  vec2 q = aUV * 2.0 - 1.0;\n' +
-      '  vec2 p = q * vec2(uAspect, 1.0) * 0.5;\n' +
-      '  float c = uC;\n' +
-      // creases: the height is a sum of short, local V-bends
-      '  float z = 0.0; vec2 grad = vec2(0.0);\n' +
-      '  for (int k = 0; k < ' + FOLDS + '; k++) {\n' +
-      '    vec4 f = uFold[k]; vec4 g = uSeg[k];\n' +
-      '    float d = dot(p, f.xy) - f.z;\n' +                                   // distance across the crease
-      '    float t = dot(p, vec2(-f.y, f.x)) - g.x;\n' +                        // position along it
-      '    float act = smoothstep(uWhen[k], uWhen[k] + 0.3, c) * smoothstep(g.y, g.y * 0.4, abs(t));\n' +
-      '    if (act <= 0.0) continue;\n' +
-      // a sharp V at the crease that levels off within g.z of it, so the bend stays local
-      '    float ad = sqrt(d * d + 0.00004);\n' +
-      '    float v = f.w * act * g.z * (1.0 - exp(-ad / g.z));\n' +
-      '    z += v;\n' +
-      '    grad += f.w * act * exp(-ad / g.z) * (d / ad) * f.xy;\n' +
-      '  }\n' +
-      '  vec3 sheet = vec3(p * mix(1.0, 0.95, c), 0.0);\n' +
-      // gentle large-scale warp so the outline goes ragged
-      '  sheet.xy += (vec2(noise(vec3(p * 2.3, 1.0)), noise(vec3(p * 2.3, 7.0))) - 0.5) * 0.05 * c;\n' +
-      '  sheet.z = z * 2.2;\n' +
-      '  vec3 pos = sheet;\n' +
-      '  mat3 tip = rotX(-0.18 * c);\n' +
-      '  pos = tip * pos;\n' +
-      '  vN = tip * normalize(vec3(-grad * 2.2 / mix(1.0, 0.95, c), 1.0));\n' +                             // tip back slightly as it crinkles
-      '  pos.xy = pos.xy * uScale + uShift;\n' +
-      '  vPos = pos;\n' +
-      '  gl_Position = uProj * vec4(pos - vec3(0.0, 0.0, uView), 1.0);\n' +
-      '}\n';
-    var FS = '#version 300 es\n' +
-      'precision highp float;\n' +
-      'in vec2 vUV; in vec3 vPos; in vec3 vN;\n' +
-      'uniform sampler2D uTex; uniform float uC, uAlpha;\n' +
-      'out vec4 o;\n' +
-      'void main() {\n' +
-      '  vec3 n = normalize(vN);\n' +                                 // exact surface direction from the crease maths
-      '  if (!gl_FrontFacing) n = -n;\n' +
-      // a low light from the upper left picks out every facet; dividing by how a flat
-      // sheet would be lit keeps the uncreased paper exactly white
-      '  vec3 key = normalize(vec3(-0.7, 0.55, 0.45)), fill = normalize(vec3(0.6, -0.3, 0.75));\n' +
-      '  float k = max(dot(n, key), 0.0), f = max(dot(n, fill), 0.0);\n' +
-      '  float lit = 0.32 + 0.78 * k + 0.18 * f + 0.06 * (0.5 + 0.5 * n.y);\n' +
-      '  float flat0 = 0.32 + 0.78 * key.z + 0.18 * fill.z + 0.03;\n' +
-      '  lit = min(lit / flat0, 1.06);\n' +
-      '  float light = mix(1.0, lit, smoothstep(0.0, 0.12, uC));\n' +
-      '  vec3 front = texture(uTex, vUV).rgb;\n' +
-      '  vec3 back = vec3(0.95, 0.945, 0.92);\n' +
-      '  vec3 col = (gl_FrontFacing ? front : back) * light;\n' +
-      '  o = vec4(col * uAlpha, uAlpha);\n' +
-      '}\n';
-
-    function sh(type, src) {
-      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-      return s;
-    }
-    var prog;
-    try {
-      prog = gl.createProgram();
-      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-    } catch (e) { return; }
-    gl.useProgram(prog);
-    var U = {}; ['uC', 'uAspect', 'uView', 'uShift', 'uScale', 'uProj', 'uTex', 'uAlpha', 'uFold', 'uSeg', 'uWhen'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
-    gl.uniform4fv(U.uFold, folds); gl.uniform4fv(U.uSeg, segs); gl.uniform1fv(U.uWhen, when);
-
-    // sheet: a grid of triangles
-    var ASPECT = 1.5, GX = 240, GY = 160, uv = [], idx = [];
-    for (var y = 0; y <= GY; y++) for (var x = 0; x <= GX; x++) uv.push(x / GX, y / GY);
-    for (y = 0; y < GY; y++) for (x = 0; x < GX; x++) {
-      var a = y * (GX + 1) + x, b = a + 1, c2 = a + GX + 1, d = c2 + 1;
-      idx.push(a, b, d, a, d, c2);
-    }
-    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
-    var loc = gl.getAttribLocation(prog, 'aUV'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(idx), gl.STATIC_DRAW);
-    gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    // the printed side of the sheet: paper, a poster-style label, and the gem name
-    // The sheet is landscape on wide screens and portrait on phones (so its
-    // small print stays readable); the printed side is drawn for whichever.
-    var tex = null;
-    function makeTexture() {
-      var portrait = ASPECT < 1;
-      var W = portrait ? 1400 : 2048, H = Math.round(W / ASPECT), k = portrait ? 1.45 : 1, m = portrait ? 90 : 110;
-      var t = document.createElement('canvas'); t.width = W; t.height = H;
-      var x = t.getContext('2d');
-      x.fillStyle = '#FBFAF4'; x.fillRect(0, 0, W, H);
-      for (var i = 0; i < 9000; i++) {                // paper grain
-        x.fillStyle = 'rgba(46,53,36,' + (Math.random() * 0.05).toFixed(3) + ')';
-        x.fillRect(Math.random() * W, Math.random() * H, 2, 2);
-      }
-      var mono = getComputedStyle(document.body).getPropertyValue('--font-mono') || 'monospace';
-      x.textBaseline = 'top';
-      // the poster-style spec sheet, read from the page so it always matches
-      var spec = card.querySelector('.spec');
-      if (spec) {
-        var head = spec.querySelector('.spec-head'), y = m - 10;
-        x.font = '500 ' + Math.round(32 * k) + 'px ' + mono; x.fillStyle = '#2E3524';
-        var headText = head ? head.textContent.trim().toUpperCase() : '';
-        x.fillText(headText, m, y);
-        x.strokeStyle = '#5E6650'; x.lineWidth = 2 * k;                   // the little circle after the heading
-        x.beginPath(); x.arc(m + x.measureText(headText).width + 30 * k, y + 16 * k, 12 * k, 0, Math.PI * 2); x.stroke();
-        y += 52 * k;
-        x.strokeStyle = 'rgba(94,102,80,0.6)'; x.setLineDash([10 * k, 10 * k]); x.lineWidth = 2;
-        x.beginPath(); x.moveTo(m, y); x.lineTo(Math.min(m + 710 * k, W - m), y); x.stroke(); x.setLineDash([]);
-        y += 26 * k; x.font = '400 ' + Math.round(30 * k) + 'px ' + mono; x.fillStyle = '#5E6650';
-        var dts = spec.querySelectorAll('dt'), dds = spec.querySelectorAll('dd');
-        for (var r = 0; r < dts.length; r++) {
-          x.fillText(dts[r].textContent.trim().toUpperCase(), m, y);
-          x.fillText((dds[r] ? dds[r].textContent.trim() : '').toUpperCase(), m + 250 * k, y);
-          y += 46 * k;
-        }
-      }
-      var gw = W * (portrait ? 0.86 : 0.78), gh = gw * gem.naturalHeight / gem.naturalWidth;
-      var gy = portrait ? H * 0.5 : (H - gh) / 2 + 90;
-      x.font = '500 ' + Math.round(34 * k) + 'px ' + mono; x.fillStyle = '#5E6650'; x.textAlign = 'center';
-      x.fillText('[ WELCOME! MY NAME IS ]', W / 2, gy - 40 * k);
-      x.drawImage(gem, (W - gw) / 2, gy, gw, gh);
-      x.textAlign = 'right'; x.fillText('SCROLL TO CRINKLE ↓', W - m, H - m - 20 * k);
-      if (tex) gl.deleteTexture(tex);
-      tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, t);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-      gl.uniform1i(U.uTex, 0);
-    }
-    function pickShape() {                              // portrait sheet on tall, narrow screens
-      var r = canvas.getBoundingClientRect(), want = r.width && r.width / r.height < 0.9 ? 0.72 : 1.5;
-      if (want !== ASPECT) { ASPECT = want; makeTexture(); }
-    }
-
-    var state = { c: 0, exit: 0 }, ready = false;
-    function persp(fovy, aspect, near, far) {
-      var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
-      return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
-    }
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.round(r.width * dpr)); canvas.height = Math.max(1, Math.round(r.height * dpr));
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    }
-    function draw() {
-      if (!ready) return;
-      var r = canvas.getBoundingClientRect(); if (!r.width) return;
-      var aspect = r.width / r.height, fov = 0.6;
-      // fit the flat sheet to ~88% of the canvas width (or height on tall screens)
-      var dist = Math.max((ASPECT * 0.5 / 0.88) / (Math.tan(fov / 2) * aspect), (0.5 / 0.8) / Math.tan(fov / 2));
-      var e = state.exit;
-      gl.uniform1f(U.uC, state.c);
-      gl.uniform1f(U.uAspect, ASPECT);
-      gl.uniform1f(U.uView, dist);
-      gl.uniform2f(U.uShift, 0, e * 0.35);                         // drifts up as it leaves
-      gl.uniform1f(U.uScale, 1 - e * 0.06);
-      gl.uniform1f(U.uAlpha, 1 - e);
-      gl.uniformMatrix4fv(U.uProj, false, persp(fov, aspect, 0.1, 20));
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0);
-    }
-
-    function start() {
-      card.parentNode.insertBefore(canvas, card);
-      try { pickShape(); if (!tex) makeTexture(); } catch (e) { canvas.remove(); return; }
-      story.classList.add('paper-on');
-      ready = true; resize(); draw();
-      window.addEventListener('resize', function () { pickShape(); resize(); draw(); });
-      window.paperCrinkle = function (c, exit) { state.c = c; state.exit = exit; draw(); };
-      if (window.storyRepaint) window.storyRepaint();
-    }
-    // wait for the gem image and the mono font so the printed sheet looks right
-    var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    var imgReady = gem.complete && gem.naturalWidth ? Promise.resolve() : new Promise(function (res) { gem.addEventListener('load', res, { once: true }); gem.addEventListener('error', res, { once: true }); });
-    Promise.all([fontsReady, imgReady]).then(function () { if (gem.naturalWidth) start(); });
   })();
 
   /* ---------- top bar ----------

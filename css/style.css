@@ -169,7 +169,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .story-stage { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; padding: clamp(2rem, 6vw, 4rem) 0 0; }
 /* ---------- real-life layer (intro) ----------
    A real sky photo and white cross-stitch ornaments, all full-width behind the intro. The sky drifts a
-   little and the stitches fade as the paper crinkles (--sky-y, --deco-o are
+   little and the stitches fade as the clouds part (--part, --deco-o are
    set by the scroll story; without it they keep their defaults). */
 .real-layer { position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none; opacity: var(--real-o, 1); }
 .real-layer.is-off { visibility: hidden; }
@@ -177,17 +177,31 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 html:not(.story-on) .real-layer { display: none; }
 html:not(.story-on) .frame-name { position: relative; isolation: isolate; padding: clamp(2rem, 6vw, 4rem) 1rem; overflow: hidden; }
 html:not(.story-on) .frame-name::before {
-  content: ""; position: absolute; z-index: -1; inset: 0; background: url("../images/real/sky.webp") center 40% / cover no-repeat;
+  content: ""; position: absolute; z-index: -1; inset: 0; background: url("../images/real/clouds.webp") center 40% / cover no-repeat, linear-gradient(to bottom, #3E6FBF, #8DB2E0);
 }
 html:not(.story-on) .frame-name .spec, html:not(.story-on) .frame-name .label { background: var(--surface); padding: 0.75rem 1rem; border-radius: 3px; }
 html:not(.story-on) .frame-name .label { display: inline-block; padding: 0.3rem 0.7rem; }
-.real-sky {
-  position: absolute; inset: -6% 0 0 0;
-  background: url("../images/real/sky.webp") center 35% / cover no-repeat;
-  transform: translateY(var(--sky-y, 0px));
+.real-sky {     /* the open blue behind the clouds */
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, #3E6FBF 0%, #5B8ACE 40%, #8DB2E0 72%, #C9DCEF 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%); mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
 }
 .stitch { position: absolute; height: auto; opacity: var(--deco-o, 0.9); }
+/* real clouds (cut out of a photo), in two halves that part as you scroll: --part goes 0 to 1 */
+.cloud {
+  position: absolute; top: -4%; bottom: 8%; width: 62%;
+  background: url("../images/real/clouds.webp") center / cover no-repeat;
+  will-change: transform;
+  /* feathered on the inner edge and the bottom, so neither half shows a hard edge */
+  -webkit-mask-image: linear-gradient(var(--feather), #000 55%, transparent 98%), linear-gradient(to bottom, #000 72%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(var(--feather), #000 55%, transparent 98%), linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-composite: intersect;
+}
+.cloud-l { --feather: to right; left: -6%; background-position: 0% 40%;
+  transform: translate3d(calc(var(--part, 0) * -38vw), calc(var(--part, 0) * -4vh), 0) scale(calc(1 + var(--part, 0) * 0.45)); transform-origin: 0% 50%; }
+.cloud-r { --feather: to left; right: -6%; background-position: 100% 40%;
+  transform: translate3d(calc(var(--part, 0) * 38vw), calc(var(--part, 0) * -6vh), 0) scale(calc(1 + var(--part, 0) * 0.55)); transform-origin: 100% 50%; }
 .stitch-tl { top: 5%; left: 2%; width: min(26vw, 340px); }
 .stitch-tr { top: 7%; right: 2%; width: min(22vw, 290px); transform: scaleX(-1); }
 .stitch-rose { right: 4%; bottom: 8%; width: min(15vw, 190px); }
@@ -195,9 +209,11 @@ html:not(.story-on) .frame-name .label { display: inline-block; padding: 0.3rem 
   .stitch-tr { display: none; }
   .stitch-tl { width: 46vw; top: 3%; }
   .stitch-rose { width: 26vw; bottom: 30%; }
+  .cloud { width: 130%; }
+  .cloud-l { left: -55%; } .cloud-r { right: -55%; }
 }
 @media (prefers-color-scheme: dark) {
-  .real-sky { filter: brightness(0.45) saturate(0.75); }
+  .real-sky, .cloud { filter: brightness(0.45) saturate(0.75); }
   .stitch { opacity: calc(var(--deco-o, 0.9) * 0.55); }
 }
 
@@ -208,6 +224,9 @@ html:not(.story-on) .frame-name .label { display: inline-block; padding: 0.3rem 
 .frame-name { max-width: none; text-align: center; }
 .frame-name .label { margin: 0 0 0.75rem; color: var(--muted); }
 .frame-name .spec { display: inline-block; text-align: left; margin: 0 auto 2rem; }
+.scroll-hint { margin: 1.5rem 0 0; max-width: none; text-align: right; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.scroll-hint span { display: inline-block; animation: nudge 1.8s ease-in-out infinite; }
+html:not(.story-on) .scroll-hint { display: none; }
 .story-gem { margin: 0 auto; max-width: none; }
 .story-gem img { display: block; width: min(720px, 90vw); height: auto; margin: 0 auto; }
 .story-visual { width: min(520px, 100%); }
@@ -237,9 +256,13 @@ html.story-on .story-frame[data-side="bottom"] { left: 0; right: 0; top: auto; b
 html.story-on .story-frame h1 { font-size: clamp(1.8rem, 3vw, 2.7rem); margin: 0; }
 html.story-on .story-frame .spec { margin-bottom: 1.25rem; }
 /* the crinkling paper canvas covers the stage; the real name card stays in the page for screen readers */
-.story-paper { display: none; }
-html.story-on .story-paper { display: block; position: absolute; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); z-index: 3; pointer-events: none; }
-html.story-on .paper-on .frame-name { opacity: 0 !important; }
+/* in the story the name card is a sheet of paper floating over the clouds */
+html.story-on .story-frame.frame-name[data-side="center"] {
+  top: 50%; left: 50%; right: auto; width: min(860px, calc(100% - 2rem)); max-width: none; translate: -50% 0;
+  background: var(--surface); padding: clamp(1.5rem, 4vw, 3rem); border-radius: 3px; text-align: left;
+  box-shadow: 0 2px 2px rgba(46, 53, 36, 0.06), 0 30px 60px -28px rgba(30, 50, 90, 0.55);
+}
+html.story-on .frame-name .label, html.story-on .frame-name .scroll-hint { text-align: center; }
 
 @media (max-width: 959px) {
   html.story-on .story-visual { --vw: min(78vw, 40svh); top: 34%; left: 50%; right: auto; transform: translate(-50%, -50%) scale(var(--vs, 1)); transform-origin: 50% 50%; }
@@ -552,5 +575,5 @@ body.editing .edit-bar .structure { display: inline-flex; }
   body::after, .project figure::before, .project figure::after, .poster::before { display: none; }
   .scene-controls, .masthead nav, .media-actions { display: none !important; }
   .masthead { position: static; }
-  .poster::after, .real-layer, .frame-name::before { display: none; }
+  .poster::after, .real-layer, .frame-name::before, .scroll-hint { display: none; }
 }
