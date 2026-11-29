@@ -435,6 +435,7 @@ dd { margin: 0.15rem 0 0; color: var(--ink); }
 
 figure { margin: 2rem 0 0.75rem; }
 figure img { width: 100%; height: auto; display: block; border-radius: 2px; background: #fff; box-shadow: var(--paper-lift); }
+figure.talk video { width: 100%; height: auto; display: block; border-radius: 4px; background: #000; box-shadow: var(--paper-lift); }
 figcaption { font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); margin-top: 0.7rem; max-width: var(--measure); }
 figcaption::before { content: "fig. "; color: var(--matcha); }
 

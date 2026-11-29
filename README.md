@@ -33,3 +33,7 @@ Photos added in the editor are embedded in `index.html`. For big photos, it's be
 | `sky.webp`, `clouds.webp` | Blue sky with clouds; `clouds.webp` is the clouds cut out so they can part as you scroll | Unsplash photo `photo-1601297183305-6df142704ea2` |
 
 Unsplash photos are free to use under the [Unsplash License](https://unsplash.com/license). Each one was cropped, recoloured and saved as WebP here, so the site never loads anything from Unsplash.
+
+## Research talk
+
+`video/cs195-research-talk.mp4` is the CS195 final presentation shown in the Research section, with English captions in `video/cs195-research-talk.en.vtt` (from the recording's auto-generated captions, with names and terms corrected) and `images/cs195-poster.webp` as its still frame. The player loads nothing until play is pressed.
