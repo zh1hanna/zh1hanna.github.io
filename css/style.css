@@ -238,12 +238,12 @@ html:not(.story-on) .frame-name::before {
 }
 .id-band-cn { letter-spacing: 0.3em; color: var(--muted); }
 .id-body { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: center; padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 1.75rem); }
-.id-photo {      /* the "photo" window, holding a stitched daisy */
+.id-photo {      /* the photo window */
   width: clamp(72px, 18vw, 168px); aspect-ratio: 4 / 5; display: grid; place-items: center; border-radius: 8px;
   background: color-mix(in srgb, var(--tint-pink) 70%, var(--surface)); border: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent);
 }
-.id-photo svg { width: 58%; height: auto; fill: var(--surface); stroke: var(--matcha); stroke-width: 1.1; }
-.id-photo svg circle { fill: #F2C98A; }
+.id-photo { overflow: hidden; border-style: solid; padding: 4px; background: var(--surface); }
+.id-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; border-radius: 5px; }
 .id-main .story-gem { margin: 0 0 0.9rem; }
 .id-main .story-gem img { width: 100%; max-width: 520px; margin: 0; }
 .id-card .spec { display: block; margin: 0; font-size: 0.7rem; line-height: 1.6; }
