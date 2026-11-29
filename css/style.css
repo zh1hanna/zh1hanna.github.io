@@ -203,12 +203,9 @@ html:not(.story-on) .frame-name::before {
 /* every stitched piece uses the same stitch size, line weight and strength: each SVG has
    8-unit cells and 2.1-unit stitches, and all are drawn at one shared scale (--sc per unit) */
 .real-layer { --sc: min(0.4px, 0.031vw); }
-.stitch-flourish { top: 2%; left: 1%; width: calc(984 * var(--sc)); }
 .stitch-vine { bottom: 7%; right: 0.5%; width: calc(784 * var(--sc)); transform: scaleX(-1); }
-.stitch-border { bottom: 7%; left: 2.5%; width: calc(256 * var(--sc)); }
 @media (max-width: 639px) {
   .real-layer { --sc: 0.19px; }
-  .stitch-border { display: none; }
   .cloud { width: 130%; }
   .cloud-l { left: -55%; } .cloud-r { right: -55%; }
 }
