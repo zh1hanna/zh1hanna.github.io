@@ -31,6 +31,6 @@ Photos added in the editor are embedded in `index.html`. For big photos, it's be
 | File | What it is | Source |
 | --- | --- | --- |
 | `sky.webp`, `clouds.webp` | Blue sky with clouds; `clouds.webp` is the clouds cut out so they can part as you scroll | Unsplash photo `photo-1601297183305-6df142704ea2` |
-| `stitch-scroll.svg`, `stitch-rosette.svg` | Cross-stitch ornaments | Drawn for this site |
+| `stitch-flourish.svg` | Cross-stitch corner flourish (one stitch per dot of the braille-art design) | Drawn for this site |
 
 Unsplash photos are free to use under the [Unsplash License](https://unsplash.com/license). Each one was cropped, recoloured and saved as WebP here, so the site never loads anything from Unsplash.

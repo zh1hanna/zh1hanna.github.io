@@ -202,13 +202,14 @@ html:not(.story-on) .frame-name .label { display: inline-block; padding: 0.3rem 
   transform: translate3d(calc(var(--part, 0) * -38vw), calc(var(--part, 0) * -4vh), 0) scale(calc(1 + var(--part, 0) * 0.45)); transform-origin: 0% 50%; }
 .cloud-r { --feather: to left; right: -6%; background-position: 100% 40%;
   transform: translate3d(calc(var(--part, 0) * 38vw), calc(var(--part, 0) * -6vh), 0) scale(calc(1 + var(--part, 0) * 0.55)); transform-origin: 100% 50%; }
-.stitch-tl { top: 5%; left: 2%; width: min(26vw, 340px); }
-.stitch-tr { top: 7%; right: 2%; width: min(22vw, 290px); transform: scaleX(-1); }
-.stitch-rose { right: 4%; bottom: 8%; width: min(15vw, 190px); }
+.stitch-tl, .stitch-tr, .stitch-bl, .stitch-br { width: min(34vw, 440px); }   /* one corner flourish, mirrored into each corner */
+.stitch-tl { top: 3%; left: 1.5%; }
+.stitch-tr { top: 3%; right: 1.5%; transform: scaleX(-1); }
+.stitch-bl { bottom: 6%; left: 1.5%; transform: scaleY(-1); }
+.stitch-br { bottom: 6%; right: 1.5%; transform: scale(-1, -1); }
 @media (max-width: 639px) {
-  .stitch-tr { display: none; }
-  .stitch-tl { width: 46vw; top: 3%; }
-  .stitch-rose { width: 26vw; bottom: 30%; }
+  .stitch-tl, .stitch-tr, .stitch-bl, .stitch-br { width: 44vw; }
+  .stitch-bl, .stitch-br { bottom: 14%; }
   .cloud { width: 130%; }
   .cloud-l { left: -55%; } .cloud-r { right: -55%; }
 }
