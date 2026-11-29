@@ -458,14 +458,31 @@
         if (left < nav.scrollLeft || right > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: left - 16, behavior: 'smooth' });
       }
     }
-    var seen = {};
+    var seen = {}, held = null, holdTimer = null;
+    function atBottom() { return window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4; }
+    function update() {
+      if (held) return;                                       // a tab was just clicked: keep it lit until the page settles
+      var hit = null;
+      if (atBottom()) hit = map[map.length - 1];              // the last section is short and never reaches the middle band
+      else map.forEach(function (x) { if (seen[x.el.id]) hit = hit || x; });
+      activate(hit ? hit.a : null);
+    }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
-      var hit = null;
-      map.forEach(function (x) { if (seen[x.el.id]) hit = hit || x; });
-      activate(hit ? hit.a : null);
+      update();
     }, { rootMargin: '-35% 0px -60% 0px' });
     map.forEach(function (x) { io.observe(x.el); });
+    // light the clicked tab straight away, and hold it while the page glides there
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || links.indexOf(a) < 0) return;
+      held = a; activate(a);
+      clearTimeout(holdTimer); holdTimer = setTimeout(release, 1500);
+    });
+    function release() { held = null; update(); }
+    window.addEventListener('scroll', function () {
+      if (held) { clearTimeout(holdTimer); holdTimer = setTimeout(release, 250); }   // release once scrolling stops
+      else if (atBottom()) update();
+    }, { passive: true });
   })();
 
   (function () {
