@@ -97,7 +97,7 @@ section ::selection { background: color-mix(in srgb, var(--h2c, var(--tint-match
 
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; text-wrap: balance; }
 h1 { font-size: clamp(1.9rem, 6.2vw, 3.1rem); line-height: 1.12; margin: 0 0 1.75rem; max-width: 20ch; }
-h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 0.75rem; text-transform: lowercase; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }   /* all caps, like the tabs in the top bar */
 h3 { font-size: 1.35rem; margin: 0 0 1rem; }
 p { margin: 0 0 1rem; max-width: var(--measure); }
 
