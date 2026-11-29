@@ -260,6 +260,7 @@ html.story-on .story-frame.frame-name[data-side="center"] {
   box-shadow: 0 2px 2px rgba(46, 53, 36, 0.06), 0 30px 60px -28px rgba(30, 50, 90, 0.55);
 }
 html.story-on .frame-name .label { text-align: center; max-width: none; }
+html.story-on .frame-name .story-gem { padding-bottom: clamp(1.5rem, 5vh, 3.25rem); }   /* breathing room under the name */
 
 @media (max-width: 959px) {
   html.story-on .story-visual { --vw: min(78vw, 40svh); top: 34%; left: 50%; right: auto; transform: translate(-50%, -50%) scale(var(--vs, 1)); transform-origin: 50% 50%; }
