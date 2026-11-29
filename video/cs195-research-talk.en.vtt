@@ -1,0 +1,574 @@
+WEBVTT
+
+1
+00:00:00.677 --> 00:00:02.797
+Hello, my name is Zhihanna Liu and I'm a
+
+2
+00:00:02.797 --> 00:00:04.317
+current freshman at Stanford.
+
+3
+00:00:04.797 --> 00:00:06.717
+Today I'll be walking through my research
+
+4
+00:00:06.717 --> 00:00:09.077
+progression with Dr. Jennifer Chien since
+
+5
+00:00:09.077 --> 00:00:09.677
+January.
+
+6
+00:00:11.757 --> 00:00:13.117
+Our work has moved throughout four
+
+7
+00:00:13.117 --> 00:00:15.837
+phases. First getting grounded in the LLM
+
+8
+00:00:15.837 --> 00:00:16.997
+moderation literature,
+
+9
+00:00:17.357 --> 00:00:19.117
+reading about how LLMs are used in
+
+10
+00:00:19.117 --> 00:00:20.957
+practice for content moderation,
+
+11
+00:00:21.277 --> 00:00:23.397
+exploring misinformation and most
+
+12
+00:00:23.397 --> 00:00:25.517
+recently thinking about representation
+
+13
+00:00:25.517 --> 00:00:26.717
+and misrepresentation.
+
+14
+00:00:28.597 --> 00:00:30.437
+The first question I came in with was
+
+15
+00:00:30.437 --> 00:00:32.197
+whether LLMs could be used to make
+
+16
+00:00:32.197 --> 00:00:34.477
+content moderation more transparent and
+
+17
+00:00:34.477 --> 00:00:35.437
+more consistent.
+
+18
+00:00:36.117 --> 00:00:37.597
+Two readings shaped how I thought about
+
+19
+00:00:37.597 --> 00:00:37.997
+this.
+
+20
+00:00:38.277 --> 00:00:40.357
+So on the technical side, ToxiLab showed
+
+21
+00:00:40.357 --> 00:00:42.317
+that fine-tuned open source models
+
+22
+00:00:42.477 --> 00:00:44.397
+significantly outperform zero-shot
+
+23
+00:00:44.397 --> 00:00:46.077
+prompting for labeling tasks.
+
+24
+00:00:46.877 --> 00:00:48.757
+The broader review of LLM moderation
+
+25
+00:00:48.757 --> 00:00:50.717
+showed that each generation introduced a
+
+26
+00:00:50.717 --> 00:00:52.877
+new failure mode like algospeak,
+
+27
+00:00:52.917 --> 00:00:55.277
+language gaps and model drift over time.
+
+28
+00:00:56.477 --> 00:00:58.277
+On the social side, two papers pushed
+
+29
+00:00:58.277 --> 00:01:00.517
+back on the idea that harmfulness is a
+
+30
+00:01:00.517 --> 00:01:01.917
+fixed property of content.
+
+31
+00:01:02.677 --> 00:01:04.597
+The paper Accounting for Speech argues
+
+32
+00:01:04.597 --> 00:01:06.637
+that offensiveness is a social practice
+
+33
+00:01:06.837 --> 00:01:09.197
+that depends on context, consent and who
+
+34
+00:01:09.197 --> 00:01:09.797
+is speaking.
+
+35
+00:01:10.517 --> 00:01:12.397
+The paper Queer Revolution distinguishes
+
+36
+00:01:12.397 --> 00:01:14.357
+between words that have been reclaimed
+
+37
+00:01:14.357 --> 00:01:16.557
+through value reversal, neutralization or
+
+38
+00:01:16.557 --> 00:01:17.877
+stigma exploitation.
+
+39
+00:01:18.677 --> 00:01:20.197
+These distinctions matter because they
+
+40
+00:01:20.197 --> 00:01:22.477
+show that moderation decisions can't just
+
+41
+00:01:22.477 --> 00:01:24.277
+be made at the word level, but they
+
+42
+00:01:24.277 --> 00:01:25.797
+require cultural nuance.
+
+43
+00:01:27.797 --> 00:01:29.397
+And all together, I was able to
+
+44
+00:01:29.397 --> 00:01:31.477
+conclude that LLMs are really good at
+
+45
+00:01:31.477 --> 00:01:32.677
+contextual nuance
+
+46
+00:01:32.957 --> 00:01:34.357
+and can generate human readable
+
+47
+00:01:34.357 --> 00:01:36.077
+explanations for decisions.
+
+48
+00:01:36.597 --> 00:01:38.397
+However, they also inherit pre-training
+
+49
+00:01:38.397 --> 00:01:40.517
+biases that tend to amplify on
+
+50
+00:01:40.517 --> 00:01:41.797
+marginalized content
+
+51
+00:01:42.157 --> 00:01:43.957
+and they can also produce inconsistent
+
+52
+00:01:43.957 --> 00:01:45.717
+outcomes when prompts are varied.
+
+53
+00:01:48.117 --> 00:01:50.157
+All of this made me wonder, if moderation
+
+54
+00:01:50.157 --> 00:01:52.517
+decisions are so inconsistent, what
+
+55
+00:01:52.517 --> 00:01:54.277
+recourse do users really have when they
+
+56
+00:01:54.277 --> 00:01:55.277
+disagree with them?
+
+57
+00:01:55.997 --> 00:01:57.597
+I read about a framework that applies
+
+58
+00:01:57.597 --> 00:01:59.397
+this question and specifically to gray
+
+59
+00:01:59.397 --> 00:02:01.197
+area misinformation cases.
+
+60
+00:02:01.957 --> 00:02:03.677
+The framework starts by distinguishing
+
+61
+00:02:03.677 --> 00:02:05.677
+among misinformation, which is false
+
+62
+00:02:05.677 --> 00:02:07.677
+content shared without harmful intent.
+
+63
+00:02:08.117 --> 00:02:09.797
+Disinformation, which is false and
+
+64
+00:02:09.797 --> 00:02:11.517
+deliberately deceptive, and
+
+65
+00:02:11.517 --> 00:02:13.717
+malinformation, which is true information
+
+66
+00:02:13.717 --> 00:02:15.917
+shared out of context to cause harm.
+
+67
+00:02:16.717 --> 00:02:18.397
+These categories matter because each one
+
+68
+00:02:18.397 --> 00:02:20.277
+calls for a different kind of moderation
+
+69
+00:02:20.277 --> 00:02:20.997
+response.
+
+70
+00:02:22.277 --> 00:02:24.437
+Our proposed experimental design samples
+
+71
+00:02:24.437 --> 00:02:26.557
+moderation rules from real platforms
+
+72
+00:02:26.837 --> 00:02:28.437
+finds contradictions within those
+
+73
+00:02:28.437 --> 00:02:31.237
+rule sets, generates borderline cases and
+
+74
+00:02:31.237 --> 00:02:33.277
+evaluates whether users feel the process
+
+75
+00:02:33.277 --> 00:02:36.237
+is fair when LLM generated explanations
+
+76
+00:02:36.237 --> 00:02:38.157
+are provided versus when they are not
+
+77
+00:02:38.157 --> 00:02:38.597
+provided.
+
+78
+00:02:41.557 --> 00:02:43.477
+The representation phase asks what
+
+79
+00:02:43.477 --> 00:02:45.557
+recourse looks like when the harm is not
+
+80
+00:02:45.557 --> 00:02:47.357
+in whether someone appears in generated
+
+81
+00:02:47.357 --> 00:02:49.757
+content, but in how they are depicted in
+
+82
+00:02:49.757 --> 00:02:50.837
+the generated content.
+
+83
+00:02:51.797 --> 00:02:53.237
+The paper More of the Same makes the
+
+84
+00:02:53.237 --> 00:02:55.677
+central argument that bias mitigation
+
+85
+00:02:55.757 --> 00:02:57.957
+has focused on who shows up in AI outputs
+
+86
+00:02:58.357 --> 00:02:59.757
+rather than how they are depicted.
+
+87
+00:03:00.397 --> 00:03:02.237
+And that fixing representation counts
+
+88
+00:03:02.237 --> 00:03:04.757
+without fixing portrayal can reinforce
+
+89
+00:03:04.757 --> 00:03:05.877
+different stereotypes.
+
+90
+00:03:07.357 --> 00:03:09.477
+Vipera is an interactive auditing system
+
+91
+00:03:09.477 --> 00:03:11.637
+for text-to-image models that uses scene
+
+92
+00:03:11.637 --> 00:03:14.237
+graphs and LLM suggestions to help users
+
+93
+00:03:14.237 --> 00:03:16.477
+systematically explore exactly that
+
+94
+00:03:16.477 --> 00:03:16.957
+problem.
+
+95
+00:03:18.357 --> 00:03:20.357
+The LLM self correction literature shows
+
+96
+00:03:20.357 --> 00:03:22.557
+that models require external feedback or
+
+97
+00:03:22.557 --> 00:03:24.437
+fine-tuning to fix these issues.
+
+98
+00:03:26.797 --> 00:03:28.317
+All of our empirical findings
+
+99
+00:03:28.317 --> 00:03:30.077
+reinforce those arguments in concrete
+
+100
+00:03:30.077 --> 00:03:30.477
+ways.
+
+101
+00:03:30.957 --> 00:03:32.677
+Unspecified prompts still produce
+
+102
+00:03:32.677 --> 00:03:33.957
+stereotyped outputs.
+
+103
+00:03:34.237 --> 00:03:35.757
+Text-to-image models cannot remove
+
+104
+00:03:35.757 --> 00:03:37.437
+wheelchairs from prompts about disabled
+
+105
+00:03:37.437 --> 00:03:39.677
+people even with explicit negation
+
+106
+00:03:40.037 --> 00:03:41.917
+and multicultural prompts tend to produce
+
+107
+00:03:41.917 --> 00:03:43.557
+singular stereotype results.
+
+108
+00:03:44.157 --> 00:03:46.557
+In some cases, generative systems erase
+
+109
+00:03:46.557 --> 00:03:48.117
+certain identities entirely.
+
+110
+00:03:49.197 --> 00:03:51.077
+The taxonomy we're building is a direct
+
+111
+00:03:51.077 --> 00:03:52.477
+response to these findings.
+
+112
+00:03:52.797 --> 00:03:54.677
+Each dimension names a specific way that
+
+113
+00:03:54.677 --> 00:03:56.637
+visibility can fail to become real
+
+114
+00:03:56.637 --> 00:03:57.637
+representation.
+
+115
+00:03:59.837 --> 00:04:01.837
+To think more precisely about what kinds
+
+116
+00:04:01.837 --> 00:04:04.397
+of representational harms exist, I read
+
+117
+00:04:04.397 --> 00:04:06.997
+about the Iconic taxonomy, which proposes
+
+118
+00:04:06.997 --> 00:04:09.077
+five dimensions for evaluating cultural
+
+119
+00:04:09.077 --> 00:04:10.037
+representation.
+
+120
+00:04:10.677 --> 00:04:13.317
+Incorrectness, missingness, specificity,
+
+121
+00:04:13.317 --> 00:04:14.957
+coherence and connotation.
+
+122
+00:04:15.517 --> 00:04:17.077
+We're now extending this by bringing in
+
+123
+00:04:17.077 --> 00:04:19.597
+axes from icon and pictograph studies as
+
+124
+00:04:19.597 --> 00:04:21.037
+well as from modality theory.
+
+125
+00:04:21.637 --> 00:04:23.677
+This would add dimensions like whether a
+
+126
+00:04:23.677 --> 00:04:25.237
+representation reflects what is
+
+127
+00:04:25.237 --> 00:04:27.237
+historically accurate, what is socially
+
+128
+00:04:27.237 --> 00:04:29.317
+permitted or what is aspirationally
+
+129
+00:04:29.317 --> 00:04:29.837
+possible.
+
+130
+00:04:32.157 --> 00:04:33.277
+So our next steps.
+
+131
+00:04:33.597 --> 00:04:35.557
+The next step is designing a study that
+
+132
+00:04:35.557 --> 00:04:37.677
+activates users to engage more critically
+
+133
+00:04:37.677 --> 00:04:39.757
+with generated outputs and maps the
+
+134
+00:04:39.757 --> 00:04:41.637
+categories along which someone might try
+
+135
+00:04:41.637 --> 00:04:43.317
+to redirect a representation.
+
+136
+00:04:44.197 --> 00:04:45.677
+Concretely that means drafting and
+
+137
+00:04:45.677 --> 00:04:47.717
+piloting experiments and also writing an
+
+138
+00:04:47.717 --> 00:04:48.237
+IRB.
+
+139
+00:04:49.117 --> 00:04:50.797
+I also plan to read more literature on
+
+140
+00:04:50.797 --> 00:04:52.597
+what activates critical thinking so that
+
+141
+00:04:52.597 --> 00:04:54.397
+we can build these mechanisms into the
+
+142
+00:04:54.397 --> 00:04:55.917
+experimental design itself.
+
+143
+00:04:56.957 --> 00:04:57.837
+Thank you so much.
+
