@@ -179,14 +179,12 @@ html:not(.story-on) .frame-name { position: relative; isolation: isolate; paddin
 html:not(.story-on) .frame-name::before {
   content: ""; position: absolute; z-index: -1; inset: 0; background: url("../images/real/clouds.webp") center 40% / cover no-repeat, linear-gradient(to bottom, #3E6FBF, #8DB2E0);
 }
-html:not(.story-on) .frame-name .spec, html:not(.story-on) .frame-name .label { background: var(--surface); padding: 0.75rem 1rem; border-radius: 3px; }
-html:not(.story-on) .frame-name .label { display: inline-block; padding: 0.3rem 0.7rem; }
 .real-sky {     /* the open blue behind the clouds */
   position: absolute; inset: 0;
   background: linear-gradient(to bottom, #3E6FBF 0%, #5B8ACE 40%, #8DB2E0 72%, #C9DCEF 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%); mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
 }
-.stitch { position: absolute; height: auto; opacity: calc(var(--deco-o, 0.9) * var(--k, 1)); }
+.stitch { position: absolute; height: auto; opacity: var(--deco-o, 0.9); }
 /* real clouds (cut out of a photo), in two halves that part as you scroll: --part goes 0 to 1 */
 .cloud {
   position: absolute; top: -4%; bottom: 8%; width: 62%;
@@ -202,13 +200,14 @@ html:not(.story-on) .frame-name .label { display: inline-block; padding: 0.3rem 
   transform: translate3d(calc(var(--part, 0) * -38vw), calc(var(--part, 0) * -4vh), 0) scale(calc(1 + var(--part, 0) * 0.45)); transform-origin: 0% 50%; }
 .cloud-r { --feather: to left; right: -6%; background-position: 100% 40%;
   transform: translate3d(calc(var(--part, 0) * 38vw), calc(var(--part, 0) * -6vh), 0) scale(calc(1 + var(--part, 0) * 0.55)); transform-origin: 100% 50%; }
-/* four different stitched pieces, placed unevenly and at different strengths (--k) so they layer, not repeat */
-.stitch-flourish { top: 2%; left: 1%; width: min(30vw, 400px); --k: 1; }
-.stitch-vine { bottom: 7%; right: 0.5%; height: 86%; width: auto; transform: scaleX(-1); --k: 0.75; }
-.stitch-border { bottom: 7%; left: 2.5%; height: 52%;   /* same bottom line as the vine */ width: auto; --k: 0.6; }
+/* every stitched piece uses the same stitch size, line weight and strength: each SVG has
+   8-unit cells and 2.1-unit stitches, and all are drawn at one shared scale (--sc per unit) */
+.real-layer { --sc: min(0.4px, 0.031vw); }
+.stitch-flourish { top: 2%; left: 1%; width: calc(984 * var(--sc)); }
+.stitch-vine { bottom: 7%; right: 0.5%; width: calc(784 * var(--sc)); transform: scaleX(-1); }
+.stitch-border { bottom: 7%; left: 2.5%; width: calc(256 * var(--sc)); }
 @media (max-width: 639px) {
-  .stitch-flourish { width: 34vw; }
-  .stitch-vine { height: 70%; }
+  .real-layer { --sc: 0.19px; }
   .stitch-border { display: none; }
   .cloud { width: 130%; }
   .cloud-l { left: -55%; } .cloud-r { right: -55%; }
@@ -223,8 +222,49 @@ html:not(.story-on) .frame-name .label { display: inline-block; padding: 0.3rem 
 .story-frame p { color: var(--muted); font-size: 1.1rem; }
 .story-frame p:last-child { margin-bottom: 0; }
 .frame-name { max-width: none; text-align: center; }
-.frame-name .label { margin: 0 auto 0.75rem; max-width: none; text-align: center; color: var(--muted); }
-.frame-name .spec { display: inline-block; text-align: left; margin: 0 auto 2rem; }
+.frame-name .label { margin: 0 0 0.4rem; max-width: none; color: var(--muted); }
+
+/* ---------- the name card: a horizontal ID card ---------- */
+.id-card {
+  position: relative; width: min(820px, 100%); margin: 0 auto; text-align: left; overflow: hidden;
+  background: var(--surface); border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(46, 53, 36, 0.08), 0 2px 2px rgba(46, 53, 36, 0.06), 0 30px 60px -28px rgba(30, 50, 90, 0.55);
+}
+@media (min-width: 640px) { .id-card { aspect-ratio: 1.586; display: flex; flex-direction: column; } }   /* the shape of a real ID card */
+.id-band {
+  display: flex; justify-content: space-between; align-items: center; padding: 0.7rem clamp(1rem, 3vw, 1.75rem);
+  background: color-mix(in srgb, var(--tint-sky) 80%, var(--surface)); border-bottom: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent);
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
+}
+.id-band-cn { letter-spacing: 0.3em; color: var(--muted); }
+.id-body { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: center; padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 1.75rem); }
+.id-photo {      /* the "photo" window, holding a stitched daisy */
+  width: clamp(72px, 18vw, 168px); aspect-ratio: 4 / 5; display: grid; place-items: center; border-radius: 8px;
+  background: color-mix(in srgb, var(--tint-pink) 70%, var(--surface)); border: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.id-photo svg { width: 58%; height: auto; fill: var(--surface); stroke: var(--matcha); stroke-width: 1.1; }
+.id-photo svg circle { fill: #F2C98A; }
+.id-main .story-gem { margin: 0 0 0.9rem; }
+.id-main .story-gem img { width: 100%; max-width: 520px; margin: 0; }
+.id-card .spec { display: block; margin: 0; font-size: 0.7rem; line-height: 1.6; }
+.id-card .spec dl { grid-template-columns: max-content 1fr; gap: 0.15rem 1.25rem; }
+.id-card .spec dt { color: var(--muted); }
+.id-card .spec dd { color: var(--ink); }
+.id-mrz {        /* machine-readable strip along the bottom, like a passport */
+  margin: 0; max-width: none; padding: 0.55rem clamp(1rem, 3vw, 1.75rem); overflow: hidden; white-space: nowrap; text-overflow: clip;
+  font-family: var(--font-mono); font-size: clamp(0.6rem, 1.4vw, 0.8rem); letter-spacing: 0.22em; color: color-mix(in srgb, var(--ink) 55%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+html:not(.story-on) .frame-name { text-align: initial; }
+@media (max-width: 639px) {
+  .id-body { grid-template-columns: 60px minmax(0, 1fr); gap: 0.6rem 0.9rem; }
+  .id-main { display: contents; }
+  .id-photo { width: 60px; grid-row: 1; }
+  .id-main .label { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
+  .id-main .story-gem, .id-card .spec { grid-column: 1 / -1; }
+  .id-main .story-gem { margin: 0.25rem 0 0.4rem; }
+  .id-card .spec dl { gap: 0.1rem 0.9rem; }
+}
 .story-gem { margin: 0 auto; max-width: none; }
 .story-gem img { display: block; width: min(720px, 90vw); height: auto; margin: 0 auto; }
 .story-visual { width: min(520px, 100%); }
@@ -252,16 +292,12 @@ html.story-on .story-frame[data-side="left"] { left: 0; }
 html.story-on .story-frame[data-side="center"] { left: 0; right: 0; width: auto; max-width: none; z-index: 2; }
 html.story-on .story-frame[data-side="bottom"] { left: 0; right: 0; top: auto; bottom: 5svh; width: auto; max-width: none; transform: translateY(var(--y, 0px)); }
 html.story-on .story-frame h1 { font-size: clamp(1.8rem, 3vw, 2.7rem); margin: 0; }
-html.story-on .story-frame .spec { margin-bottom: 1.25rem; }
+html.story-on .story-frame .spec { margin-bottom: 0; }
 /* the crinkling paper canvas covers the stage; the real name card stays in the page for screen readers */
 /* in the story the name card is a sheet of paper floating over the clouds */
 html.story-on .story-frame.frame-name[data-side="center"] {
-  top: 50%; left: 50%; right: auto; width: min(860px, calc(100% - 2rem)); max-width: none; translate: -50% 0;
-  background: var(--surface); padding: clamp(1.5rem, 4vw, 3rem); border-radius: 3px; text-align: left;
-  box-shadow: 0 2px 2px rgba(46, 53, 36, 0.06), 0 30px 60px -28px rgba(30, 50, 90, 0.55);
+  top: 50%; left: 50%; right: auto; width: min(820px, calc(100% - 2rem)); max-width: none; translate: -50% 0; text-align: left;
 }
-html.story-on .frame-name .label { text-align: center; max-width: none; }
-html.story-on .frame-name .story-gem { padding-bottom: clamp(1.5rem, 5vh, 3.25rem); }   /* breathing room under the name */
 
 @media (max-width: 959px) {
   html.story-on .story-visual { --vw: min(78vw, 40svh); top: 34%; left: 50%; right: auto; transform: translate(-50%, -50%) scale(var(--vs, 1)); transform-origin: 50% 50%; }
@@ -271,11 +307,7 @@ html.story-on .frame-name .story-gem { padding-bottom: clamp(1.5rem, 5vh, 3.25re
   html.story-on .story-frame[data-side="center"] { top: 34%; }
   html.story-on .story-frame p { font-size: 1rem; line-height: 1.6; }
   html.story-on .story-frame h1 { font-size: clamp(1.4rem, 6vw, 1.8rem); }
-  /* the name card keeps its portfolio details on small screens, just a little smaller */
-  html.story-on .frame-name .spec { font-size: 0.64rem; letter-spacing: 0.04em; margin-bottom: 1.25rem; max-width: 100%; }
-  html.story-on .story-frame.frame-name[data-side="center"] { padding: 1.25rem 1.1rem; }
-  html.story-on .frame-name .spec .dash { max-width: 100%; }
-  html.story-on .frame-name .spec dl { gap: 0 0.7rem; }
+  html.story-on .story-frame .spec { margin-bottom: 0; }
   html.story-on .scene-controls { justify-content: center; margin-top: 0.75rem; }
   html.story-on .scene-controls .chip { font-size: 0.68rem; padding: 0.35rem 0.75rem; }
 }
