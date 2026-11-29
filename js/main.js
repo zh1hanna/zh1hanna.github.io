@@ -1,5 +1,5 @@
 /* Zhihanna Liu — site scripts (plain JavaScript, no build step).
-   1. hand-crank automaton   2. scroll story   3. crumpling paper (WebGL)
+   1. hand-crank automaton   2. scroll story   3. crinkling paper (WebGL)
    4. home <-> scrapbook views   5. pop-ups   6. page editor loader                          */
 (function () {
   'use strict';
@@ -175,10 +175,10 @@
         f.style.setProperty('--b', ((1 - o) * 8).toFixed(2) + 'px');
         f.classList.toggle('is-off', o < 0.02);
       });
-      // the name card crumples into a paper ball and rolls away (js: paper module)
-      var paper = story.classList.contains('paper-on') && window.paperCrumple;
-      if (paper) window.paperCrumple(ease((pos - 0.06) / 0.5), ease((pos - 0.5) / 0.35));
-      // the automaton sharpens and grows (behind the paper, it appears as the sheet balls up)
+      // the name card crinkles as you scroll, then drifts up and fades (js: paper module)
+      var paper = story.classList.contains('paper-on') && window.paperCrinkle;
+      if (paper) window.paperCrinkle(ease((pos - 0.04) / 0.5), ease((pos - 0.5) / 0.32));
+      // the automaton sharpens and grows (behind the paper, it appears as the sheet lifts away)
       var wake = paper ? ease((pos - 0.35) / 0.55) : ease(pos / 1.1);
       visual.style.setProperty('--vs', (0.82 + 0.18 * wake).toFixed(3));
       visual.style.setProperty('--vb', ((1 - wake) * 5).toFixed(2) + 'px');
@@ -239,12 +239,11 @@
     });
   })();
 
-  /* ---------- crumpling paper (WebGL, no libraries) ----------
+  /* ---------- crinkling paper (WebGL, no libraries) ----------
      Draws the intro name card as a sheet of paper on a <canvas>. The scroll
-     story calls window.paperCrumple(c, exit): c = 0 is a flat sheet, c = 1 a
-     wadded paper ball; exit (0..1) tosses the ball away. The sheet is a fine
-     grid of triangles bent along random straight creases, then wrapped onto a
-     lumpy ball (octahedral mapping, so the edges tuck behind). */
+     story calls window.paperCrinkle(c, exit): c = 0 is a flat sheet, c = 1 a
+     well-crinkled one; exit (0..1) lets it drift up and fade away. The sheet is
+     a fine grid of triangles bent along random straight creases. */
   (function () {
     var story = document.getElementById('story');
     var card = story && story.querySelector('.frame-name');
@@ -261,111 +260,81 @@
     // "V" bends, a * |distance to a random line|, which gives flat facets with
     // sharp ridges. Many tiny bends make the fine crinkles, a few big ones the
     // main folds; each crease switches on at its own moment as you scroll.
-    var FOLDS = 72, folds = new Float32Array(FOLDS * 4), when = new Float32Array(FOLDS);
+    var FOLDS = 160, folds = new Float32Array(FOLDS * 4), segs = new Float32Array(FOLDS * 4), when = new Float32Array(FOLDS);
     var seed = 7;
     function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     for (var k = 0; k < FOLDS; k++) {
       var big = k < 12, ang = rnd() * Math.PI;
       folds[k * 4] = Math.cos(ang); folds[k * 4 + 1] = Math.sin(ang);
       folds[k * 4 + 2] = (rnd() * 2 - 1) * (big ? 0.6 : 1.1);                          // where the line crosses
-      folds[k * 4 + 3] = (rnd() < 0.5 ? -1 : 1) * (big ? 0.22 + rnd() * 0.18 : 0.035 + rnd() * 0.045);
-      when[k] = big ? 0.12 + rnd() * 0.4 : rnd() * 0.25;                              // fine crinkles come first
-    }
-    // the ball: an irregular polyhedron (big flat faces, sharp edges) ...
-    var PLANES = 22, planes = new Float32Array(PLANES * 4);
-    for (k = 0; k < PLANES; k++) {
-      var u0 = rnd() * 2 - 1, t0 = rnd() * Math.PI * 2, r0 = Math.sqrt(1 - u0 * u0);
-      planes[k * 4] = r0 * Math.cos(t0); planes[k * 4 + 1] = r0 * Math.sin(t0); planes[k * 4 + 2] = u0;
-      planes[k * 4 + 3] = 0.22 + rnd() * 0.08;                                          // distance of the face from the centre
-    }
-    // ... with creases cut into it along random planes through it
-    var FACETS = 96, facets = new Float32Array(FACETS * 4);
-    for (k = 0; k < FACETS; k++) {
-      var u = rnd() * 2 - 1, t = rnd() * Math.PI * 2, rr = Math.sqrt(1 - u * u);
-      facets[k * 4] = rr * Math.cos(t); facets[k * 4 + 1] = rr * Math.sin(t); facets[k * 4 + 2] = u;
-      facets[k * 4 + 3] = (rnd() < 0.5 ? -1 : 1) * (k < 12 ? 0.03 + rnd() * 0.04 : 0.008 + rnd() * 0.016);
+      folds[k * 4 + 3] = (rnd() < 0.5 ? -1 : 1) * (big ? 0.1 + rnd() * 0.1 : 0.05 + rnd() * 0.07);
+      when[k] = big ? 0.3 + rnd() * 0.45 : rnd() * 0.65;                              // fine crinkles first, soft folds later
+      // each crease is a short segment: where along its line it sits, how long it is, and how far its bend reaches
+      segs[k * 4] = (rnd() * 2 - 1) * 0.8;
+      segs[k * 4 + 1] = big ? 0.35 + rnd() * 0.45 : 0.08 + rnd() * 0.25;
+      segs[k * 4 + 2] = big ? 0.12 + rnd() * 0.1 : 0.025 + rnd() * 0.04;
     }
 
     var VS = '#version 300 es\n' +
       'in vec2 aUV;\n' +
-      'uniform float uC, uAspect, uView, uSpin, uScale;\n' +
+      'uniform float uC, uAspect, uView, uScale;\n' +
       'uniform vec2 uShift;\n' +
       'uniform mat4 uProj;\n' +
-      'uniform vec4 uFold[' + FOLDS + ']; uniform float uWhen[' + FOLDS + ']; uniform vec4 uFacet[' + FACETS + ']; uniform vec4 uPlane[' + PLANES + '];\n' +
-      'out vec2 vUV; out vec3 vPos; out float vOcc;\n' +
+      'uniform vec4 uFold[' + FOLDS + ']; uniform vec4 uSeg[' + FOLDS + ']; uniform float uWhen[' + FOLDS + '];\n' +
+      'out vec2 vUV; out vec3 vPos; out vec3 vN;\n' +
       'float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }\n' +
       'float noise(vec3 x) {\n' +
       '  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);\n' +
       '  return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),\n' +
       '             mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);\n' +
       '}\n' +
-      'vec3 octa(vec2 q) {\n' +                                         // square [-1,1]^2 wrapped onto a sphere
-      '  vec3 n = vec3(q, 1.0 - abs(q.x) - abs(q.y));\n' +
-      '  if (n.z < 0.0) n.xy = (1.0 - abs(n.yx)) * sign(n.xy);\n' +
-      '  return normalize(n);\n' +
-      '}\n' +
-      'mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }\n' +
       'mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }\n' +
       'void main() {\n' +
       '  vUV = aUV;\n' +
       '  vec2 q = aUV * 2.0 - 1.0;\n' +
       '  vec2 p = q * vec2(uAspect, 1.0) * 0.5;\n' +
       '  float c = uC;\n' +
-      // creases: z from V-bends; xy is pulled toward each fold line as it bends (paper does not stretch, so it shrinks)
-      '  float z = 0.0, zFine = 0.0, occS = 0.0; vec2 pull = vec2(0.0);\n' +
+      // creases: the height is a sum of short, local V-bends
+      '  float z = 0.0; vec2 grad = vec2(0.0);\n' +
       '  for (int k = 0; k < ' + FOLDS + '; k++) {\n' +
-      '    vec4 f = uFold[k];\n' +
-      '    float act = smoothstep(uWhen[k], uWhen[k] + 0.3, c);\n' +
-      '    float d = dot(p, f.xy) - f.z;\n' +
-      '    float v = f.w * act * abs(d);\n' +
-      '    z += v; if (k >= 12) zFine += v;\n' +
-      '    if (f.w < 0.0) occS += act * exp(-abs(d) * 90.0) * (k < 12 ? 0.45 : 0.18);\n' +
-      '    float a = f.w * act;\n' +
-      '    pull -= f.xy * d * (1.0 - inversesqrt(1.0 + a * a));\n' +
+      '    vec4 f = uFold[k]; vec4 g = uSeg[k];\n' +
+      '    float d = dot(p, f.xy) - f.z;\n' +                                   // distance across the crease
+      '    float t = dot(p, vec2(-f.y, f.x)) - g.x;\n' +                        // position along it
+      '    float act = smoothstep(uWhen[k], uWhen[k] + 0.3, c) * smoothstep(g.y, g.y * 0.4, abs(t));\n' +
+      '    if (act <= 0.0) continue;\n' +
+      // a sharp V at the crease that levels off within g.z of it, so the bend stays local
+      '    float ad = sqrt(d * d + 0.00004);\n' +
+      '    float v = f.w * act * g.z * (1.0 - exp(-ad / g.z));\n' +
+      '    z += v;\n' +
+      '    grad += f.w * act * exp(-ad / g.z) * (d / ad) * f.xy;\n' +
       '  }\n' +
-      '  float mid = sin(3.14159 * min(c * 1.15, 1.0));\n' +
-      '  vec3 sheet = vec3((p + pull) * mix(1.0, 0.8, c), 0.0);\n' +
+      '  vec3 sheet = vec3(p * mix(1.0, 0.95, c), 0.0);\n' +
       // gentle large-scale warp so the outline goes ragged
-      '  sheet.xy += (vec2(noise(vec3(p * 2.3, 1.0)), noise(vec3(p * 2.3, 7.0))) - 0.5) * 0.18 * c;\n' +
-      '  sheet.z = (z - 0.1 * c) * 0.8;\n' +
-      // the wad: a lumpy, uneven ball with deep pockets and a few flaps, still creased
-      '  vec3 dir = octa(q);\n' +
-      '  float rad = 0.4;\n' +
-      '  for (int k = 0; k < ' + PLANES + '; k++) { vec4 P = uPlane[k]; rad = min(rad, P.w / max(dot(dir, P.xyz), 0.08)); }\n' +
-      '  float base = rad;\n' +
-      '  float occB = 0.0;\n' +
-      '  for (int k = 0; k < ' + FACETS + '; k++) {\n' +
-      '    vec4 F = uFacet[k]; float d3 = dot(dir, F.xyz) - 0.15 * sign(F.w);\n' +
-      '    rad += F.w * (abs(d3) - 0.51);\n' +
-      '    if (F.w < 0.0) occB += exp(-abs(d3) * 70.0) * min(1.0, -F.w * 12.0);\n' +
-      '  }\n' +
-      '  rad += zFine * 0.3;\n' +
-      '  vec3 ball = dir * rad * vec3(1.15, 0.95, 1.0);\n' +
-      '  float w = smoothstep(0.4, 1.0, c);\n' +
-      '  vec3 pos = mix(sheet, ball, w);\n' +
-      // crease valleys and the ball's pockets catch less light
-
-      '  float pocket = clamp((base - rad) * 14.0, 0.0, 1.0);\n' +
-      '  vOcc = clamp(mix(occS, occB * 0.45 + pocket * 0.45, w), 0.0, 0.85);\n' +
-      '  pos = rotX(-0.35 * w + uSpin * 0.5) * rotY(0.7 * w + uSpin) * pos;\n' +
+      '  sheet.xy += (vec2(noise(vec3(p * 2.3, 1.0)), noise(vec3(p * 2.3, 7.0))) - 0.5) * 0.05 * c;\n' +
+      '  sheet.z = z * 2.2;\n' +
+      '  vec3 pos = sheet;\n' +
+      '  mat3 tip = rotX(-0.18 * c);\n' +
+      '  pos = tip * pos;\n' +
+      '  vN = tip * normalize(vec3(-grad * 2.2 / mix(1.0, 0.95, c), 1.0));\n' +                             // tip back slightly as it crinkles
       '  pos.xy = pos.xy * uScale + uShift;\n' +
       '  vPos = pos;\n' +
       '  gl_Position = uProj * vec4(pos - vec3(0.0, 0.0, uView), 1.0);\n' +
       '}\n';
     var FS = '#version 300 es\n' +
       'precision highp float;\n' +
-      'in vec2 vUV; in vec3 vPos; in float vOcc;\n' +
+      'in vec2 vUV; in vec3 vPos; in vec3 vN;\n' +
       'uniform sampler2D uTex; uniform float uC, uAlpha;\n' +
       'out vec4 o;\n' +
       'void main() {\n' +
-      '  vec3 n = normalize(cross(dFdx(vPos), dFdy(vPos)));\n' +        // flat facets, like creased paper
+      '  vec3 n = normalize(vN);\n' +                                 // exact surface direction from the crease maths
       '  if (!gl_FrontFacing) n = -n;\n' +
-      '  vec3 key = normalize(vec3(-0.5, 0.65, 0.6)), fill = normalize(vec3(0.7, -0.2, 0.7));\n' +
+      // a low light from the upper left picks out every facet; dividing by how a flat
+      // sheet would be lit keeps the uncreased paper exactly white
+      '  vec3 key = normalize(vec3(-0.7, 0.55, 0.45)), fill = normalize(vec3(0.6, -0.3, 0.75));\n' +
       '  float k = max(dot(n, key), 0.0), f = max(dot(n, fill), 0.0);\n' +
-      '  float sky = 0.5 + 0.5 * n.y;\n' +                               // soft light from above
-      '  float spec = pow(max(dot(reflect(-key, n), vec3(0.0, 0.0, 1.0)), 0.0), 24.0);\n' +
-      '  float lit = (0.3 + 0.68 * k + 0.16 * f + 0.1 * sky + 0.06 * spec) / 0.857;\n' +
-      '  lit *= 1.0 - 0.55 * vOcc;\n' +
+      '  float lit = 0.32 + 0.78 * k + 0.18 * f + 0.06 * (0.5 + 0.5 * n.y);\n' +
+      '  float flat0 = 0.32 + 0.78 * key.z + 0.18 * fill.z + 0.03;\n' +
+      '  lit = min(lit / flat0, 1.06);\n' +
       '  float light = mix(1.0, lit, smoothstep(0.0, 0.12, uC));\n' +
       '  vec3 front = texture(uTex, vUV).rgb;\n' +
       '  vec3 back = vec3(0.95, 0.945, 0.92);\n' +
@@ -386,11 +355,11 @@
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
     } catch (e) { return; }
     gl.useProgram(prog);
-    var U = {}; ['uC', 'uAspect', 'uView', 'uSpin', 'uShift', 'uScale', 'uProj', 'uTex', 'uAlpha', 'uFold', 'uWhen', 'uFacet', 'uPlane'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
-    gl.uniform4fv(U.uFold, folds); gl.uniform1fv(U.uWhen, when); gl.uniform4fv(U.uFacet, facets); gl.uniform4fv(U.uPlane, planes);
+    var U = {}; ['uC', 'uAspect', 'uView', 'uShift', 'uScale', 'uProj', 'uTex', 'uAlpha', 'uFold', 'uSeg', 'uWhen'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    gl.uniform4fv(U.uFold, folds); gl.uniform4fv(U.uSeg, segs); gl.uniform1fv(U.uWhen, when);
 
     // sheet: a grid of triangles
-    var ASPECT = 1.5, GX = 180, GY = 120, uv = [], idx = [];
+    var ASPECT = 1.5, GX = 240, GY = 160, uv = [], idx = [];
     for (var y = 0; y <= GY; y++) for (var x = 0; x <= GX; x++) uv.push(x / GX, y / GY);
     for (y = 0; y < GY; y++) for (x = 0; x < GX; x++) {
       var a = y * (GX + 1) + x, b = a + 1, c2 = a + GX + 1, d = c2 + 1;
@@ -418,7 +387,7 @@
       x.beginPath(); x.moveTo(110, 170); x.lineTo(760, 170); x.stroke(); x.setLineDash([]);
       var gw = W * 0.8, gh = gw * gem.naturalHeight / gem.naturalWidth;
       x.drawImage(gem, (W - gw) / 2, (H - gh) / 2 + 20, gw, gh);
-      x.textAlign = 'right'; x.fillText('SCROLL TO CRUMPLE ↓', W - 110, H - 150);
+      x.textAlign = 'right'; x.fillText('SCROLL TO CRINKLE ↓', W - 110, H - 150);
       var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, t);
@@ -447,11 +416,9 @@
       gl.uniform1f(U.uC, state.c);
       gl.uniform1f(U.uAspect, ASPECT);
       gl.uniform1f(U.uView, dist);
-      gl.uniform1f(U.uSpin, e * 2.4);
-      var halfW = Math.tan(fov / 2) * dist * aspect;            // half the visible width, in scene units
-      gl.uniform2f(U.uShift, e * (halfW + 0.45), e * 0.3);       // the ball tosses away, up and off to the right
-      gl.uniform1f(U.uScale, 1 - e * 0.55);
-      gl.uniform1f(U.uAlpha, 1 - Math.max(0, (e - 0.6) / 0.4));
+      gl.uniform2f(U.uShift, 0, e * 0.35);                         // drifts up as it leaves
+      gl.uniform1f(U.uScale, 1 - e * 0.06);
+      gl.uniform1f(U.uAlpha, 1 - e);
       gl.uniformMatrix4fv(U.uProj, false, persp(fov, aspect, 0.1, 20));
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0);
@@ -463,7 +430,7 @@
       story.classList.add('paper-on');
       ready = true; resize(); draw();
       window.addEventListener('resize', function () { resize(); draw(); });
-      window.paperCrumple = function (c, exit) { state.c = c; state.exit = exit; draw(); };
+      window.paperCrinkle = function (c, exit) { state.c = c; state.exit = exit; draw(); };
       if (window.storyRepaint) window.storyRepaint();
     }
     // wait for the gem image and the mono font so the printed sheet looks right

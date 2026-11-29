@@ -166,7 +166,7 @@ html.story-on .story-frame h1 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); margin:
 html.story-on .frame-legend .mech-legend { margin: 0; }
 html.story-on .frame-legend .mech-legend[hidden] { display: block; }   /* always shown in its own frame */
 html.story-on .story-frame .spec { margin-bottom: 1.25rem; }
-/* the crumpling paper canvas covers the stage; the real name card stays in the page for screen readers */
+/* the crinkling paper canvas covers the stage; the real name card stays in the page for screen readers */
 .story-paper { display: none; }
 html.story-on .story-paper { display: block; position: absolute; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); z-index: 3; pointer-events: none; }
 html.story-on .paper-on .frame-name { opacity: 0 !important; }
@@ -395,7 +395,7 @@ footer::before { content: "[!]"; color: var(--matcha); }
 
 /* ---------- paper feel ----------
    One fixed, click-through layer of grain, fibres and mottling over the
-   whole site (including the crumpling sheet), plus washi tape on figures and
+   whole site (including the crinkling sheet), plus washi tape on figures and
    a torn edge above the footer. Pure CSS: nothing is added to the page. */
 body::after {
   content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none;

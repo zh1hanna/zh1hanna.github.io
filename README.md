@@ -9,7 +9,7 @@ Personal portfolio, served by GitHub Pages from the root of `main`. Plain HTML, 
 | `index.html` | All page content and structure (home view, scrapbook view, pop-ups) |
 | `edit.html` | Redirects to `index.html#edit`, which turns on the page editor |
 | `css/style.css` | All styles: colour tokens (light + dark), layout, components |
-| `js/main.js` | Automaton animation, scroll story + crumpling-paper intro (WebGL), home/scrapbook switching, pop-ups, editor loader |
+| `js/main.js` | Automaton animation, scroll story + crinkling-paper intro (WebGL), home/scrapbook switching, pop-ups, editor loader |
 | `js/editor.js` | Page editor; only loaded on `index.html#edit` |
 | `js/vendor/page-flip.min.js` | StPageFlip 2.0.7 (MIT) for the scrapbook flip book |
 | `images/` | Gem wordmark, automaton photos, project figures (`projects/`), scrapbook pages (`scrapbook/`) |
