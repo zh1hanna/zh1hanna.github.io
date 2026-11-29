@@ -243,6 +243,13 @@ html:not(.story-on) .frame-name::before {
 .id-card .spec dl { grid-template-columns: max-content 1fr; gap: 0.15rem 1.25rem; }
 .id-card .spec dt { color: var(--muted); }
 .id-card .spec dd { color: var(--ink); }
+/* everything on the ID card is set in Figtree */
+.id-card, .id-card .id-band, .id-card .label, .id-card .spec, .id-card dt, .id-card dd { font-family: var(--font-body); }
+.id-card .id-band { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; }
+.id-card .label, .story-frame .id-card p.label { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.id-card .spec { font-size: 0.82rem; letter-spacing: 0.06em; }
+.id-card .spec dt { font-weight: 600; }
+.id-card .spec dd { font-weight: 500; }
 html:not(.story-on) .frame-name { text-align: initial; }
 @media (max-width: 639px) {
   .id-body { grid-template-columns: 60px minmax(0, 1fr); gap: 0.6rem 0.9rem; }
