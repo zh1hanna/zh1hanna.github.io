@@ -1,6 +1,6 @@
 /* Zhihanna Liu — page editor. Loaded by js/main.js only when the page is
    opened as index.html#edit. Part 1: text editing and "Download updated page".
-   Part 2: structure tools (add, move, delete projects, sections, photos, tabs). */
+   Part 2: structure tools (add, move and delete projects, sections and photos). */
 (function () {
   // Editing is only switched on when the page is opened as index.html#edit
   function wantsEdit() { return /(^|[#&?])edit($|[&=])/.test(location.hash) || /(^|[?&])edit($|[&=])/.test(location.search); }
@@ -28,8 +28,6 @@
     var body = copy.querySelector('body');
     body.classList.remove('editing');
     if (!body.getAttribute('class')) body.removeAttribute('class');
-    var pause = copy.querySelector('#pause');
-    if (pause) { pause.removeAttribute('hidden'); pause.textContent = 'Pause the animation'; pause.setAttribute('aria-pressed', 'false'); }
     // reset parts the page builds while it runs, so a saved copy stays small and starts fresh
     var bookCopy = copy.querySelector('#book');
     if (bookCopy) { bookCopy.innerHTML = ''; bookCopy.removeAttribute('style'); bookCopy.removeAttribute('class'); }
@@ -56,10 +54,11 @@
     Array.prototype.forEach.call(copy.querySelectorAll('canvas.story-paper'), function (n) { n.remove(); });
     var storyLive = copy.querySelector('.story'); if (storyLive) storyLive.classList.remove('paper-on');
     var sceneLive = copy.querySelector('#scene'); if (sceneLive) sceneLive.classList.remove('show-mech');
-    var sceneCopy = copy.querySelector('#scene'), keyCopy = copy.querySelector('#mech-legend'), mechCopy = copy.querySelector('#mech-toggle');
-    if (sceneCopy) sceneCopy.classList.remove('show-mech');
-    if (keyCopy) keyCopy.setAttribute('hidden', '');
-    if (mechCopy) { mechCopy.textContent = 'Show the mechanisms'; mechCopy.setAttribute('aria-pressed', 'false'); }
+    var sceneCopy = copy.querySelector('#scene'); if (sceneCopy) sceneCopy.classList.remove('show-mech');
+    var diagramCopy = copy.querySelector('#mech-diagram'); if (diagramCopy) diagramCopy.innerHTML = '';
+    // the top bar's live state: its measured height and the highlighted tab
+    copy.style.removeProperty('--bar-h'); if (!copy.getAttribute('style')) copy.removeAttribute('style');
+    Array.prototype.forEach.call(copy.querySelectorAll('nav a.is-active'), function (n) { n.classList.remove('is-active'); if (!n.getAttribute('class')) n.removeAttribute('class'); });
     var html = '<!DOCTYPE html>\n' + copy.outerHTML;
     var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
     var link = document.createElement('a');
@@ -110,7 +109,7 @@
 (function () {
   'use strict';
   // Page editor, structure tools. Works on top of the text editor: open the page as index.html#edit,
-  // press "Edit page", then add, move, or delete projects and sections, add photos, and manage categories.
+  // press "Edit page", then add, move, or delete projects and sections, and add photos.
   var EDITABLE = 'h1, h2, h3, p, dt, dd, li, figcaption, footer, .site-tag';
   var main = document.getElementById('top');
   var dirty = false, fileTarget = null, fileInput = null, sizeTimer = null;
@@ -147,68 +146,12 @@
     qsa('.links a', root).forEach(function (a) { a.setAttribute('contenteditable', 'true'); });
   }
 
-  /* ---------- categories (the project tabs) ---------- */
-  function tabsEl() { return qs('.tabs'); }
-  function catIds() { return qsa('.tab-radio', tabsEl()).map(function (r) { return r.id.replace(/^cat-/, ''); }); }
-  function currentCat() { var r = qs('.tab-radio:checked', tabsEl()); return r ? r.id.replace(/^cat-/, '') : null; }
-  function panelOf(id) { return document.getElementById('panel-' + id); }
-  function labelOf(id) { return qs('.tablist label[for="cat-' + id + '"]'); }
-  function showCat(id) { var r = document.getElementById('cat-' + id); if (r) r.checked = true; }
-  function writeTabRules() {
-    var ids = catIds(), st = document.getElementById('tab-rules');
-    if (!st) { st = document.createElement('style'); st.id = 'tab-rules'; document.head.appendChild(st); }
-    st.textContent = '\n' +
-      ids.map(function (k) { return '#cat-' + k + ':checked ~ .tabpanels #panel-' + k; }).join(',\n') + ' { display: block; }\n' +
-      ids.map(function (k) { return '#cat-' + k + ':checked ~ .tablist label[for="cat-' + k + '"]'; }).join(',\n') +
-        ' { background: var(--ink); color: var(--paper); box-shadow: 1px 1px 0 var(--ink); transform: rotate(0) translate(2px, 2px); }\n' +
-      ids.map(function (k) { return '#cat-' + k + ':focus-visible ~ .tablist label[for="cat-' + k + '"]'; }).join(',\n') +
-        ' { outline: 2.5px solid var(--matcha); outline-offset: 3px; }\n';
-  }
-  function refreshSelects() {
-    qsa('select[data-act="p-cat"]').forEach(function (sel) {
-      var art = sel.closest('article.project'), panel = art && art.closest('.tabpanel');
-      sel.innerHTML = '';
-      catIds().forEach(function (k) {
-        var o = document.createElement('option'); o.value = 'panel-' + k; o.textContent = labelOf(k).textContent.trim();
-        if (panel && panel.id === o.value) o.selected = true;
-        sel.appendChild(o);
-      });
-    });
-  }
-  function addCategory() {
-    var name = window.prompt('Name for the new category (for example, Design or Music):');
-    if (!name || !name.trim()) return;
-    var base = slug(name) || 'category', k = base, n = 2;
-    while (document.getElementById('cat-' + k) || document.getElementById('panel-' + k)) k = base + '-' + (n++);
-    var radio = make('input', 'tab-radio'); radio.type = 'radio'; radio.name = 'proj-cat'; radio.id = 'cat-' + k;
-    var tabs = tabsEl(); tabs.insertBefore(radio, qs('.tablist', tabs));
-    var lab = make('label'); lab.setAttribute('for', 'cat-' + k); lab.textContent = name.trim(); qs('.tablist', tabs).appendChild(lab);
-    var panel = make('div', 'tabpanel'); panel.id = 'panel-' + k; panel.setAttribute('data-radio', 'cat-' + k); qs('.tabpanels', tabs).appendChild(panel);
-    writeTabRules(); showCat(k); refreshSelects(); touch();
-  }
-  function renameCategory() {
-    var id = currentCat(), lab = id && labelOf(id); if (!lab) return;
-    var name = window.prompt('New name for this category:', lab.textContent.trim());
-    if (name && name.trim()) { lab.textContent = name.trim(); refreshSelects(); touch(); }
-  }
-  function removeCategory() {
-    var ids = catIds(), id = currentCat();
-    if (ids.length < 2) { window.alert('Keep at least one category.'); return; }
-    var panel = panelOf(id);
-    if (qs('article.project, .also', panel)) { window.alert('This category still has projects in it. Move or delete them first (each project has a Category menu).'); return; }
-    if (!window.confirm('Remove the "' + labelOf(id).textContent.trim() + '" category?')) return;
-    var r = document.getElementById('cat-' + id), l = labelOf(id);
-    r.remove(); l.remove(); panel.remove();
-    showCat(catIds()[0]); writeTabRules(); refreshSelects(); touch();
-  }
-
   /* ---------- projects ---------- */
   function projectTools() {
     return make('div', 'edit-tools edit-ui',
       '<span class="edit-tools-title">Project</span>' +
       '<button type="button" data-act="p-up">Move up</button>' +
       '<button type="button" data-act="p-down">Move down</button>' +
-      '<label>Category <select data-act="p-cat" aria-label="Move this project to another category"></select></label>' +
       '<button type="button" data-act="p-detail">+ Detail</button>' +
       '<button type="button" data-act="p-para">+ Paragraph</button>' +
       '<button type="button" data-act="p-photo">+ Photos</button>' +
@@ -217,8 +160,9 @@
   }
   function rightColumn(art) { var d = qsa(':scope > div:not(.edit-tools)', art); return d[d.length - 1]; }
   function leftColumn(art) { return qsa(':scope > div:not(.edit-tools)', art)[0]; }
-  function addProject() {
-    var id = currentCat(), panel = id && panelOf(id); if (!panel) return;
+  // a new project goes at the end of its section's projects (before any "Also in progress" list)
+  function addProject(sec) {
+    var panel = sec; if (!panel) return;
     var art = make('article', 'project',
       '<div><h3>New project</h3><dl><dt>Type</dt><dd>What kind of project is it?</dd><dt>Status</dt><dd>Where does it stand?</dd></dl></div>' +
       '<div><p>Describe the project in a sentence or two.</p></div>');
@@ -314,6 +258,7 @@
       '<span class="edit-tools-title">Section</span>' +
       '<button type="button" data-act="s-up">Move up</button>' +
       '<button type="button" data-act="s-down">Move down</button>' +
+      (custom || sec.classList.contains('projects') ? '<button type="button" data-act="s-proj">+ Project</button>' : '') +
       (custom ? '<button type="button" data-act="s-para">+ Paragraph</button><button type="button" data-act="s-photo">+ Photos</button><button type="button" data-act="s-link">+ Link</button><button type="button" class="danger" data-act="s-del">Delete section</button>' : ''));
   }
   function addSection() {
@@ -338,7 +283,7 @@
     qsa('article.project', main).forEach(function (a) { if (!qs(':scope > .edit-tools', a)) a.insertBefore(projectTools(), a.firstChild); });
     qsa(':scope > section', main).forEach(function (s) { if (!qs(':scope > .edit-tools', s)) s.insertBefore(sectionTools(s), s.firstChild); });
     qsa('figure', main).forEach(addRemoveButton);
-    refreshSelects(); makeEditable(main);
+    makeEditable(main);
     var bar = qs('.edit-bar'); if (bar) updateSize();
   }
   function undecorate() {
@@ -347,11 +292,7 @@
   }
   function buildGroup(bar) {
     var g = make('span', 'structure',
-      '<button type="button" data-act="add-project">+ Project</button>' +
       '<button type="button" data-act="add-section">+ Section</button>' +
-      '<button type="button" data-act="cat-add">+ Category</button>' +
-      '<button type="button" data-act="cat-rename">Rename category</button>' +
-      '<button type="button" data-act="cat-remove">Remove category</button>' +
       '<span class="size" aria-live="polite"></span>');
     g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Add and arrange');
     bar.insertBefore(g, qs('.download', bar) || null);
@@ -366,11 +307,8 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-act]'); if (!t || !editing()) return;
     var act = t.getAttribute('data-act'), art = t.closest('article.project'), sec = t.closest('section');
-    if (act === 'add-project') addProject();
-    else if (act === 'add-section') addSection();
-    else if (act === 'cat-add') addCategory();
-    else if (act === 'cat-rename') renameCategory();
-    else if (act === 'cat-remove') removeCategory();
+    if (act === 'add-section') addSection();
+    else if (act === 's-proj') addProject(sec);
     else if (act === 'p-up') { if (moveSibling(art, -1, 'article.project')) touch(); }
     else if (act === 'p-down') { if (moveSibling(art, 1, 'article.project')) touch(); }
     else if (act === 'p-detail') addDetail(art);
@@ -390,14 +328,6 @@
     }
     else if (act === 'photo-del') { t.closest('figure').remove(); touch(); }
   });
-  document.addEventListener('change', function (e) {
-    var sel = e.target.closest && e.target.closest('select[data-act="p-cat"]'); if (!sel || !editing()) return;
-    var art = sel.closest('article.project'), panel = document.getElementById(sel.value); if (!art || !panel) return;
-    panel.insertBefore(art, qs(':scope > .also', panel));
-    showCat(panel.id.replace(/^panel-/, '')); refreshSelects();
-    art.scrollIntoView({ behavior: 'smooth', block: 'center' }); touch();
-  });
-
   /* ---------- small conveniences ---------- */
   document.addEventListener('focusin', function (e) {
     var c = e.target.closest && e.target.closest('figcaption[data-empty]');
@@ -426,8 +356,6 @@
   // Tidy up the page just before it is downloaded
   document.addEventListener('click', function (e) {
     if (!(e.target.closest && e.target.closest('.edit-bar .download'))) return;
-    qsa('.tab-radio', tabsEl()).forEach(function (r, i) { if (i === 0) r.setAttribute('checked', ''); else r.removeAttribute('checked'); });
-    writeTabRules();
     qsa('article.project', main).forEach(function (a) {
       if (!a.id || /^project-/.test(a.id)) { var h = qs('h3', a); a.id = uniqueId(slug(h && h.textContent) || 'project', a); }
     });

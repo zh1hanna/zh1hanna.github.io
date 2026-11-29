@@ -18,26 +18,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
 <link rel="preload" as="image" fetchpriority="high" href="images/name-gems-1000.webp" imagesrcset="images/name-gems-1000.webp 1000w, images/name-gems.webp 2000w" imagesizes="(min-width: 780px) 680px, 88vw">
 <link rel="stylesheet" href="css/style.css">
-<style id="tab-rules">
-#cat-making:checked ~ .tabpanels #panel-making,
-#cat-research:checked ~ .tabpanels #panel-research,
-#cat-writing:checked ~ .tabpanels #panel-writing,
-#cat-code:checked ~ .tabpanels #panel-code { display: block; }
-#cat-making:checked ~ .tablist label[for="cat-making"],
-#cat-research:checked ~ .tablist label[for="cat-research"],
-#cat-writing:checked ~ .tablist label[for="cat-writing"],
-#cat-code:checked ~ .tablist label[for="cat-code"] { background: var(--ink); color: var(--paper); box-shadow: 1px 1px 0 var(--ink); transform: rotate(0) translate(2px, 2px); }
-#cat-making:focus-visible ~ .tablist label[for="cat-making"],
-#cat-research:focus-visible ~ .tablist label[for="cat-research"],
-#cat-writing:focus-visible ~ .tablist label[for="cat-writing"],
-#cat-code:focus-visible ~ .tablist label[for="cat-code"] { outline: 2.5px solid var(--matcha); outline-offset: 3px; }
-</style>
 </head>
 <body>
 <div class="wrap">
   <header class="masthead">
     <a class="site-title" href="#top">Zhihanna Liu <span class="site-tag">⋆˚꩜｡ 何志可</span></a>
-    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#hobbies" id="nav-hobbies">Outside of work</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Main"><a href="#making">Making</a><a href="#research">Research</a><a href="#writing">Writing</a><a href="#code">Code and data</a><a href="#education">Education</a><a href="#hobbies" id="nav-hobbies">For fun</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main id="top">
@@ -47,7 +33,7 @@
       <div class="story-stage">
         <div class="story-frame frame-name" data-side="center">
           <div class="spec" aria-hidden="true">
-            <span class="spec-head">[ fresh portfolio ]</span>
+            <span class="spec-head">[ portfolio ]</span>
             <span class="dash">------------------------------------------</span>
             <dl>
               <dt>Item:</dt><dd>Stanford sophomore</dd>
@@ -286,7 +272,7 @@
   </g>
   <line id="crankArm" x1="352" y1="300" x2="322.2458014281304" y2="296.1675507380069" stroke="#E8D2A0" stroke-width="4" stroke-linecap="round"></line>
   <g id="flag" transform="translate(322.2 296.2)"><rect x="-10" y="2" width="20" height="30" fill="#CDE9B4" stroke="#93C68C" stroke-width="2"></rect><circle r="3.2" fill="#E8D2A0"></circle></g>
-  <g id="markers" aria-hidden="true">
+  <g id="markers" class="markers" aria-hidden="true">
     <g><polyline class="leader" points="268,300 253,262 238,262"></polyline><circle class="dot" cx="268" cy="300" r="2.6"></circle><rect class="tag" x="226" y="255" width="24" height="13" rx="2"></rect><text x="238" y="265" text-anchor="middle">[1]</text></g>
     <g><polyline class="leader" points="61,297 72,262 84,262"></polyline><circle class="dot" cx="61" cy="297" r="2.6"></circle><rect class="tag" x="72" y="255" width="24" height="13" rx="2"></rect><text x="84" y="265" text-anchor="middle">[2]</text></g>
     <g><polyline class="leader" points="124,300 137,262 150,262"></polyline><circle class="dot" cx="124" cy="300" r="2.6"></circle><rect class="tag" x="138" y="255" width="24" height="13" rx="2"></rect><text x="150" y="265" text-anchor="middle">[3]</text></g>
@@ -296,46 +282,35 @@
 </svg>
           </div>
           <div class="scene-controls">
-            <button class="chip" id="pause" type="button" aria-pressed="false">Pause the animation</button>
-            <button class="chip" id="mech-toggle" type="button" aria-pressed="false" aria-controls="mech-legend">Show the mechanisms</button>
+            <button class="chip" id="mech-toggle" type="button" aria-haspopup="dialog">Show the mechanisms</button>
           </div>
         </div>
-        <div class="story-frame frame-legend" data-side="left" data-mech>
-          <ol class="mech-legend" id="mech-legend" hidden="">
-          <li><strong>Crankshaft:</strong> a crank on the shaft pushes a connecting rod and slider, which pops the rabbit up.</li>
-          <li><strong>Cam and follower:</strong> an off-center disc lifts a rod, which sways the flowers.</li>
-          <li><strong>Cam and shaker:</strong> a second cam jiggles a plate under the roots. The rocking funnels are shakers too.</li>
-          <li><strong>Friction wheels:</strong> one wheel turns the other just by touching it.</li>
-          <li><strong>Hand crank:</strong> turning it drives the shaft and everything on it.</li>
-        </ol>
-        </div>
         <div class="story-frame frame-more" data-side="bottom">
-          <a class="more-link" href="#projects">more of my work <span aria-hidden="true">↓</span></a>
+          <a class="more-link" href="#making">more of my work <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>
-    <section id="projects">
+    <dialog id="mechpop" class="popup mechpop" aria-label="How the automaton moves">
+      <button class="popup-close" type="button" aria-label="Close">×</button>
+      <div class="mech-stage">
+        <div class="popup-content mech-card">
+          <div class="poster mech-figure" id="mech-diagram"></div>
+          <ol class="mech-legend" id="mech-legend">
+            <li><strong>Crankshaft:</strong> a crank on the shaft pushes a connecting rod and slider, which pops the rabbit up.</li>
+            <li><strong>Cam and follower:</strong> an off-center disc lifts a rod, which sways the flowers.</li>
+            <li><strong>Cam and shaker:</strong> a second cam jiggles a plate under the roots. The rocking funnels are shakers too.</li>
+            <li><strong>Friction wheels:</strong> one wheel turns the other just by touching it.</li>
+            <li><strong>Hand crank:</strong> turning it drives the shaft and everything on it.</li>
+          </ol>
+        </div>
+      </div>
+    </dialog>
+    <span id="projects" class="anchor" aria-hidden="true"></span>
+    <section id="making" class="projects">
       <div class="section-head">
         <span class="label" aria-hidden="true">[ 01 ]</span>
-        <h2>Projects</h2>
-        <p class="sub">Research, writing, and things I've made.</p>
+        <h2>Making</h2>
       </div>
-
-
-      <div class="tabs" role="group" aria-label="Project categories">
-        <input type="radio" name="proj-cat" id="cat-making" class="tab-radio" checked="">
-        <input type="radio" name="proj-cat" id="cat-research" class="tab-radio">
-        <input type="radio" name="proj-cat" id="cat-writing" class="tab-radio">
-        <input type="radio" name="proj-cat" id="cat-code" class="tab-radio">
-        <div class="tablist">
-          <label for="cat-making">Making</label>
-          <label for="cat-research">Research</label>
-          <label for="cat-writing">Writing</label>
-          <label for="cat-code">Code and data</label>
-        </div>
-        <div class="tabpanels">
-          <div class="tabpanel" id="panel-making" data-radio="cat-making">
-
       <article class="project" id="common-ground">
         <div>
           <h3>Common Ground: a game about climate and land management</h3>
@@ -411,11 +386,12 @@
           <li>A website in Figma about the five love languages, for a design class.</li>
         </ul>
       </div>
-
-          </div>
-
-          <div class="tabpanel" id="panel-research" data-radio="cat-research">
-
+    </section>
+    <section id="research" class="projects">
+      <div class="section-head">
+        <span class="label" aria-hidden="true">[ 02 ]</span>
+        <h2>Research</h2>
+      </div>
       <article class="project" id="llm-moderation-research">
         <div>
           <h3>Studying how LLMs moderate content, and how AI represents people</h3>
@@ -452,11 +428,12 @@
           <div class="links"><a href="McCoy_AI_Music_Literature_Review.pdf">Read the full review (PDF)</a></div>
         </div>
       </article>
-
-          </div>
-
-          <div class="tabpanel" id="panel-writing" data-radio="cat-writing">
-
+    </section>
+    <section id="writing" class="projects">
+      <div class="section-head">
+        <span class="label" aria-hidden="true">[ 03 ]</span>
+        <h2>Writing</h2>
+      </div>
       <article class="project" id="forged-connections">
         <div>
           <h3>Forged Connections: Examining ChatGPT's Hyperrealism</h3>
@@ -508,11 +485,12 @@
           </ul>
         </div>
       </article>
-
-          </div>
-
-          <div class="tabpanel" id="panel-code" data-radio="cat-code">
-
+    </section>
+    <section id="code" class="projects">
+      <div class="section-head">
+        <span class="label" aria-hidden="true">[ 04 ]</span>
+        <h2>Code and data</h2>
+      </div>
       <article class="project" id="accretion">
         <div>
           <h3>How bright is a black hole that is eating its companion star?</h3>
@@ -551,15 +529,52 @@
           <div class="links"><a href="https://github.com/zh1hanna/hr-diagram" target="_blank" rel="noopener">Code on GitHub</a></div>
         </div>
       </article>
-
-          </div>
-        </div>
+    </section>
+    <section id="education" class="education projects">
+      <div class="section-head">
+        <span class="label" aria-hidden="true">[ 05 ]</span>
+        <h2>Education</h2>
       </div>
+      <article class="project" id="stanford">
+        <div>
+          <h3>Stanford University</h3>
+          <dl>
+            <dt>Degree</dt><dd>BS Mechanical Engineering, Philosophy Minor</dd>
+            <dt>Graduating</dt><dd>June 2028</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="label">Activities</p>
+          <ul class="stages">
+            <li>Math Grader</li>
+            <li>Public Interest Technology (Intern)</li>
+            <li>REM Consulting (Analyst)</li>
+            <li>Cardinal Policy Group (Analyst)</li>
+            <li>Stanford Symphony Orchestra</li>
+          </ul>
+        </div>
+      </article>
+      <article class="project" id="york">
+        <div>
+          <h3>York Community High School</h3>
+          <dl>
+            <dt>Graduated</dt><dd>May 2025</dd>
+          </dl>
+        </div>
+        <div>
+          <p class="label">Activities</p>
+          <ul class="stages">
+            <li>Speech Team</li>
+            <li>Philosophy Club (Founder and President)</li>
+            <li>Symphony Orchestra (Concertmaster)</li>
+          </ul>
+        </div>
+      </article>
     </section>
     <section id="hobbies" class="hobbies">
       <div class="section-head">
-        <span class="label" aria-hidden="true">[ 02 ]</span>
-        <h2>Outside of work</h2>
+        <span class="label" aria-hidden="true">[ 06 ]</span>
+        <h2>For fun</h2>
       </div>
       <div class="hobby-grid">
         <div class="hobby-text">
@@ -576,7 +591,7 @@
     </section>
     <section id="contact" class="contact">
       <div class="section-head">
-        <span class="label" aria-hidden="true">[ 03 ]</span>
+        <span class="label" aria-hidden="true">[ 07 ]</span>
         <h2>Contact</h2>
         <p class="sub">Say hello!</p>
       </div>

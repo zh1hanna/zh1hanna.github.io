@@ -1,18 +1,12 @@
 /* Zhihanna Liu — site scripts (plain JavaScript, no build step).
    1. hand-crank automaton   2. scroll story   3. crinkling paper (WebGL)
-   4. home <-> scrapbook views   5. pop-ups   6. page editor loader                          */
+   4. top bar (sticky tabs)  5. home <-> scrapbook views   6. pop-ups
+   7. page editor loader */
 (function () {
   'use strict';
 
   // The part of the address after "#", decoded ("" when there is none)
   function hashId() { try { return decodeURIComponent(location.hash.replace(/^#/, '')); } catch (e) { return ''; } }
-
-  // If an element sits inside a closed project tab, open that tab first
-  function revealTab(el) {
-    var panel = el && el.closest && el.closest('.tabpanel');
-    var radio = panel && document.getElementById(panel.getAttribute('data-radio'));
-    if (radio && !radio.checked) radio.checked = true;
-  }
 
   (function () {
     // One master angle (the hand crank) drives every motion in the scene.
@@ -32,7 +26,6 @@
     var funnelL = $('funnelL'), funnelR = $('funnelR'), worms = $('worms');
     var roots = Array.prototype.slice.call(document.querySelectorAll('.root'));
     var drops = Array.prototype.slice.call($('drops').children);
-    var button = $('pause');
 
     var angle = 1.0, playing = true, lastTime = null, scrollDriven = false;
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,31 +109,12 @@
       requestAnimationFrame(tick);
     }
 
-    var mechBtn = $('mech-toggle'), legend = $('mech-legend'), sceneEl = $('scene');
-    mechBtn.addEventListener('click', function () {
-      var on = !sceneEl.classList.contains('show-mech');
-      sceneEl.classList.toggle('show-mech', on);
-      legend.hidden = !on;
-      mechBtn.setAttribute('aria-pressed', String(on));
-      mechBtn.textContent = on ? 'Hide the mechanisms' : 'Show the mechanisms';
-    });
-
     pose(angle);
     // In the scroll story, scrolling turns the crank instead of the clock: the story
-    // switches on scroll drive and hands over an angle (ignored while paused).
+    // switches on scroll drive and hands over an angle.
     window.automatonScrollDrive = function (on) { scrollDriven = on; lastTime = null; };
     window.automatonSetAngle = function (a) { if (playing && !reducedMotion) { angle = a; pose(angle); } };
-    if (reducedMotion) {
-      button.hidden = true;               // show one still pose and skip the animation
-    } else {
-      requestAnimationFrame(tick);
-    }
-
-    button.addEventListener('click', function () {
-      playing = !playing;
-      button.setAttribute('aria-pressed', String(!playing));
-      button.textContent = playing ? 'Pause the animation' : 'Play the animation';
-    });
+    if (!reducedMotion) requestAnimationFrame(tick);   // with reduced motion: one still pose
   })();
 
   /* ---------- scroll story ----------
@@ -154,7 +128,6 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var frames = Array.prototype.slice.call(story.querySelectorAll('.story-frame'));
     var visual = story.querySelector('.story-visual');
-    var scene = document.getElementById('scene'), mechBtn = document.getElementById('mech-toggle');
     var N = frames.length, TURNS = 6, target = 0, current = 0, raf = null, on = false;
 
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -185,10 +158,6 @@
       visual.style.setProperty('--vs', (0.82 + 0.18 * wake).toFixed(3));
       visual.style.setProperty('--vb', ((1 - wake) * 5).toFixed(2) + 'px');
       visual.style.setProperty('--vo', ((paper ? 0 : 0.4) + (paper ? 1 : 0.6) * wake).toFixed(3));
-      // the mechanism callouts appear during their own frame (or when switched on)
-      var mechFrame = frames.findIndex(function (f) { return f.hasAttribute('data-mech'); });
-      var inMech = mechFrame > -1 && Math.abs(pos - mechFrame) < 0.55;
-      scene.classList.toggle('show-mech', inMech || mechBtn.getAttribute('aria-pressed') === 'true');
       // scrolling turns the crank: about one full turn per screen of scrolling,
       // forwards going down and backwards going up (eased along with the story)
       if (window.automatonSetAngle) window.automatonSetAngle(1.0 + p * TURNS * 2 * Math.PI);
@@ -219,7 +188,6 @@
       if (window.automatonScrollDrive) window.automatonScrollDrive(false);
       window.removeEventListener('scroll', kick); window.removeEventListener('resize', kick);
       frames.concat([visual, story]).forEach(function (el) { el.removeAttribute('style'); el.classList.remove('is-off'); });
-      scene.classList.toggle('show-mech', mechBtn.getAttribute('aria-pressed') === 'true');
     }
     window.storyRepaint = function () { if (on) paint(current); };
     function sync() { if (reduce.matches) { if (on) disable(); } else if (!on) enable(); }
@@ -235,16 +203,6 @@
     story.addEventListener('focusin', function (e) {
       if (!on) return;
       var f = e.target.closest('.story-frame'); if (f) window.scrollTo(0, frameY(frames.indexOf(f)));
-    });
-    // after "Play" the crank catches up with the scroll position straight away
-    var pauseBtn = document.getElementById('pause');
-    if (pauseBtn) pauseBtn.addEventListener('click', function () { if (on) paint(current); });
-    // "Show the mechanisms" glides to the frame with the legend; "Hide" just turns the callouts off
-    mechBtn.addEventListener('click', function () {
-      if (!on) return;
-      var i = frames.findIndex(function (f) { return f.hasAttribute('data-mech'); });
-      if (mechBtn.getAttribute('aria-pressed') === 'true' && i > -1) window.scrollTo({ top: frameY(i), behavior: 'smooth' });
-      else kick();
     });
   })();
 
@@ -478,6 +436,38 @@
     Promise.all([fontsReady, imgReady]).then(function () { if (gem.naturalWidth) start(); });
   })();
 
+  /* ---------- top bar ----------
+     The bar stays at the top; its height is shared with the CSS (so the scroll
+     story and anchors sit below it), and the tab for the section you are
+     reading is highlighted. */
+  (function () {
+    var bar = document.querySelector('.masthead'); if (!bar) return;
+    var nav = bar.querySelector('nav'), root = document.documentElement;
+    function setHeight() { root.style.setProperty('--bar-h', bar.offsetHeight + 'px'); }
+    setHeight();
+    window.addEventListener('resize', setHeight);
+    if (window.ResizeObserver) new ResizeObserver(setHeight).observe(bar);
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var map = links.map(function (a) { return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) }; })
+      .filter(function (x) { return x.el; });
+    if (!('IntersectionObserver' in window) || !map.length) return;
+    function activate(a) {
+      links.forEach(function (l) { l.classList.toggle('is-active', l === a); });
+      if (a && nav.scrollWidth > nav.clientWidth) {            // keep the active tab in view on phones
+        var left = a.offsetLeft - nav.offsetLeft, right = left + a.offsetWidth;
+        if (left < nav.scrollLeft || right > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: left - 16, behavior: 'smooth' });
+      }
+    }
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
+      var hit = null;
+      map.forEach(function (x) { if (seen[x.el.id]) hit = hit || x; });
+      activate(hit ? hit.a : null);
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    map.forEach(function (x) { io.observe(x.el); });
+  })();
+
   (function () {
     var portfolio = document.getElementById('top');
     var scrapbook = document.getElementById('scrapbook-view');
@@ -606,7 +596,7 @@
         } else if (flip) { bookUpdate(); setTimeout(bookUpdate, 150); }
       } else {
         var el = id && id !== 'edit' && id !== 'top' ? document.getElementById(id) : null;
-        if (el) { revealTab(el); el.scrollIntoView(); } else if (!id || id === 'top') window.scrollTo(0, 0);
+        if (el) el.scrollIntoView(); else if (!id || id === 'top') window.scrollTo(0, 0);
       }
     }
     // Links inside the page are handled here instead of by the browser, so they also work in
@@ -641,10 +631,22 @@
       dlg.querySelector('.popup-close').addEventListener('click', close);
       // clicking the dimmed space around the content closes the pop-up
       dlg.addEventListener('click', function (e) {
-        if (!e.target.closest('img, video, button')) close();
+        if (!e.target.closest('img, video, button, .popup-content')) close();
       });
       dlg.addEventListener('close', function () { if (onClose) onClose(); });
     }
+    // "Show the mechanisms": a still copy of the drawing, as it is right now, with the
+    // numbered callouts, next to the list of what each mechanism does
+    var holder = document.getElementById('mech-diagram'), scene = document.getElementById('scene');
+    wire('mechpop', 'mech-toggle', function () {
+      if (!holder || !scene) return;
+      var copy = scene.cloneNode(true);
+      copy.removeAttribute('id');
+      Array.prototype.forEach.call(copy.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+      copy.classList.add('show-mech');
+      copy.setAttribute('aria-label', 'The automaton with its five mechanisms numbered 1 to 5, matching the list.');
+      holder.innerHTML = ''; holder.appendChild(copy);
+    }, function () { if (holder) holder.innerHTML = ''; });
     var v = document.getElementById('automaton-video');
     wire('cutouts', 'cutouts-open');
     wire('videopop', 'video-open',
