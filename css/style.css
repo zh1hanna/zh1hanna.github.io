@@ -525,8 +525,6 @@ footer {
   font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
 }
 footer::before { content: "[!]"; color: var(--matcha); }
-.daisy { flex: none; fill: var(--surface); stroke: var(--matcha); stroke-width: 1.2; }
-.daisy circle { fill: #F2C98A; stroke: var(--matcha); }
 
 /* ---------- paper feel ----------
    One fixed, click-through layer of grain, fibres and mottling over the
