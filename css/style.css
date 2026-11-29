@@ -272,16 +272,16 @@ section::before, section::after {
   content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
 }
 section::before {
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--sec, transparent) 70%, transparent) 14%, color-mix(in srgb, var(--sec, transparent) 70%, transparent) 86%, transparent);
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--sec, transparent) 40%, transparent) 14%, color-mix(in srgb, var(--sec, transparent) 40%, transparent) 86%, transparent);
 }
 section::after {
   background:
     radial-gradient(closest-side, var(--b1, transparent), transparent 72%) no-repeat 6% 14% / min(560px, 80vw) min(560px, 80vw),
     radial-gradient(closest-side, var(--b2, transparent), transparent 72%) no-repeat 94% 72% / min(640px, 90vw) min(640px, 90vw),
     radial-gradient(closest-side, var(--b1, transparent), transparent 72%) no-repeat 70% 4% / min(360px, 60vw) min(360px, 60vw);
-  filter: blur(30px); opacity: 0.55;
+  filter: blur(36px); opacity: 0.3;
 }
-@media (prefers-color-scheme: dark) { section::after { opacity: 0.22; } }
+@media (prefers-color-scheme: dark) { section::after { opacity: 0.14; } }
 .section-head { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
 .section-head .label { display: block; margin-bottom: 0.6rem; }
 .section-head h2 { display: inline-block; position: relative; padding-bottom: 0.5rem; }
