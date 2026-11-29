@@ -34,7 +34,7 @@
     var drops = Array.prototype.slice.call($('drops').children);
     var button = $('pause');
 
-    var angle = 1.0, playing = true, lastTime = null;
+    var angle = 1.0, playing = true, lastTime = null, scrollDriven = false;
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function rotateAbout(deg, x, y) { return 'rotate(' + deg.toFixed(2) + ' ' + x + ' ' + y + ')'; }
@@ -112,7 +112,7 @@
       if (lastTime === null) lastTime = now;
       var dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-      if (playing) { angle += dt * speed; pose(angle); }
+      if (playing && !scrollDriven) { angle += dt * speed; pose(angle); }
       requestAnimationFrame(tick);
     }
 
@@ -126,8 +126,10 @@
     });
 
     pose(angle);
-    // the scroll story turns the crank too (only while the animation is playing)
-    window.automatonNudge = function (d) { if (playing && !reducedMotion) { angle += d; pose(angle); } };
+    // In the scroll story, scrolling turns the crank instead of the clock: the story
+    // switches on scroll drive and hands over an angle (ignored while paused).
+    window.automatonScrollDrive = function (on) { scrollDriven = on; lastTime = null; };
+    window.automatonSetAngle = function (a) { if (playing && !reducedMotion) { angle = a; pose(angle); } };
     if (reducedMotion) {
       button.hidden = true;               // show one still pose and skip the animation
     } else {
@@ -145,7 +147,7 @@
      The intro is a tall block with a pinned stage. As you scroll through it,
      each .story-frame fades, un-blurs and rises into place, then drifts out
      as the next one arrives; the automaton "wakes up" (sharpens and grows) and
-     its crank turns with the scroll. Off for reduced motion and without JS. */
+     scrolling turns its crank, which drives every mechanism. Off for reduced motion and without JS. */
   (function () {
     var story = document.getElementById('story');
     if (!story || !window.requestAnimationFrame) return;
@@ -153,7 +155,7 @@
     var frames = Array.prototype.slice.call(story.querySelectorAll('.story-frame'));
     var visual = story.querySelector('.story-visual');
     var scene = document.getElementById('scene'), mechBtn = document.getElementById('mech-toggle');
-    var N = frames.length, target = 0, current = 0, lastP = 0, raf = null, on = false;
+    var N = frames.length, TURNS = 6, target = 0, current = 0, raf = null, on = false;
 
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     function ease(t) { t = clamp(t); return t * t * (3 - 2 * t); }          // smoothstep
@@ -187,16 +189,18 @@
       var mechFrame = frames.findIndex(function (f) { return f.hasAttribute('data-mech'); });
       var inMech = mechFrame > -1 && Math.abs(pos - mechFrame) < 0.55;
       scene.classList.toggle('show-mech', inMech || mechBtn.getAttribute('aria-pressed') === 'true');
-      // scrolling turns the crank: three full turns across the whole story
-      if (window.automatonNudge) window.automatonNudge((p - lastP) * Math.PI * 6);
-      lastP = p;
+      // scrolling turns the crank: about one full turn per screen of scrolling,
+      // forwards going down and backwards going up (eased along with the story)
+      if (window.automatonSetAngle) window.automatonSetAngle(1.0 + p * TURNS * 2 * Math.PI);
     }
 
-    function loop() {
-      current += (target - current) * 0.12;        // ease toward the scroll position for a soft glide
-      if (Math.abs(target - current) < 0.0005) current = target;
+    var last = 0;
+    function loop(now) {
+      var dt = last ? Math.min((now - last) / 1000, 0.1) : 1 / 60; last = now;
+      current += (target - current) * (1 - Math.exp(-dt * 8));   // ease toward the scroll position (same feel at any frame rate)
+      if (Math.abs(target - current) < 0.0002) current = target;
       paint(current);
-      raf = current === target ? null : requestAnimationFrame(loop);
+      if (current === target) { raf = null; last = 0; } else raf = requestAnimationFrame(loop);
     }
     function kick() { measure(); if (!raf) raf = requestAnimationFrame(loop); }
 
@@ -204,13 +208,15 @@
       on = true;
       document.documentElement.classList.add('story-on');
       story.style.setProperty('--frames', N);
-      measure(); current = target; lastP = current; paint(current);
+      if (window.automatonScrollDrive) window.automatonScrollDrive(true);
+      measure(); current = target; paint(current);
       window.addEventListener('scroll', kick, { passive: true });
       window.addEventListener('resize', kick);
     }
     function disable() {
       on = false;
       document.documentElement.classList.remove('story-on');
+      if (window.automatonScrollDrive) window.automatonScrollDrive(false);
       window.removeEventListener('scroll', kick); window.removeEventListener('resize', kick);
       frames.concat([visual, story]).forEach(function (el) { el.removeAttribute('style'); el.classList.remove('is-off'); });
       scene.classList.toggle('show-mech', mechBtn.getAttribute('aria-pressed') === 'true');
@@ -230,6 +236,9 @@
       if (!on) return;
       var f = e.target.closest('.story-frame'); if (f) window.scrollTo(0, frameY(frames.indexOf(f)));
     });
+    // after "Play" the crank catches up with the scroll position straight away
+    var pauseBtn = document.getElementById('pause');
+    if (pauseBtn) pauseBtn.addEventListener('click', function () { if (on) paint(current); });
     // "Show the mechanisms" glides to the frame with the legend; "Hide" just turns the callouts off
     mechBtn.addEventListener('click', function () {
       if (!on) return;
