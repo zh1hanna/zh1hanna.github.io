@@ -149,7 +149,6 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
   .masthead nav a.is-active, .masthead nav a[aria-current="page"] { background: color-mix(in srgb, var(--tab-on) 42%, var(--surface)); color: var(--ink); }
 }
 @media (max-width: 639px) {
-  .site-tag { display: none; }
   .masthead { flex-wrap: wrap; padding: 0.7rem 0 0.75rem; }
   .masthead nav { flex: 1 0 100%; padding-right: 1.5rem;
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
@@ -248,7 +247,7 @@ html:not(.story-on) .frame-name::before {
 .id-card, .id-card .id-band, .id-card .label, .id-card .spec, .id-card dt, .id-card dd { font-family: var(--font-body); }
 .id-card .id-band { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; }
 .id-card .label, .story-frame .id-card p.label { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
-.id-card .spec { font-size: 0.82rem; letter-spacing: 0.06em; }
+.id-card .spec, .id-card .spec dl { font-size: 0.85rem; letter-spacing: 0.06em; }   /* the list's own font size would otherwise win */
 .id-card .spec dt { font-weight: 600; }
 .id-card .spec dd { font-weight: 500; }
 html:not(.story-on) .frame-name { text-align: initial; }
@@ -298,7 +297,8 @@ html.story-on .story-frame.frame-name[data-side="center"] {
 @media (max-width: 959px) {
   html.story-on .story-visual { --vw: min(78vw, 40svh); top: 34%; left: 50%; right: auto; transform: translate(-50%, -50%) scale(var(--vs, 1)); transform-origin: 50% 50%; }
   html.story-on .story-frame[data-side="left"] {
-    left: 0; right: 0; top: auto; bottom: 4svh; width: auto; max-width: none; transform: translateY(var(--y, 0px));
+    left: 0; right: 0; bottom: auto; width: auto; max-width: none; transform: translateY(var(--y, 0px));
+    top: calc(34% + min(78vw, 40svh) * 0.5 + 3.5rem);   /* just below the automaton and its button */
   }
   html.story-on .story-frame[data-side="center"] { top: 34%; }
   html.story-on .story-frame p { font-size: 1rem; line-height: 1.6; }
@@ -519,7 +519,7 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 @media (min-width: 560px) { .spread .pair { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- contact + footer ---------- */
-.contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; font-family: var(--font-mono); font-size: 0.95rem; }
+.contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; font-family: var(--font-body); font-size: 1rem; }
 .contact li::before { content: "→ "; color: var(--matcha); }
 footer {
   display: flex; align-items: center; justify-content: center; gap: 0.6rem; flex-wrap: wrap; text-align: center;
