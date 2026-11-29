@@ -152,10 +152,9 @@
         f.classList.toggle('is-off', o < 0.02);
       });
       // opening scene: the name card floats up and fades (frame loop above) while the real
-      // clouds part to either side and drift toward you; the stitches fade with them
+      // clouds part to either side and drift toward you
       var part = ease(pos / 0.8);
       story.style.setProperty('--part', part.toFixed(4));
-      story.style.setProperty('--deco-o', (0.9 - 0.6 * part).toFixed(3));
       // the whole real-life layer belongs to the name scene, so it fades once the clouds have parted
       var realO = 1 - ease((pos - 0.5) / 0.4);
       story.style.setProperty('--real-o', realO.toFixed(3));
