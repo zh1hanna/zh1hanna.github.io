@@ -232,13 +232,11 @@ html:not(.story-on) .frame-name::before {
 }
 .id-photo { overflow: hidden; border-style: solid; padding: 4px; background: var(--surface); }
 .id-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; border-radius: 5px; }
-.id-main .story-gem { margin: 0 0 0.35rem; }
-.story-frame .id-card p.id-cn, .id-card p.id-cn {   /* the Chinese name, as the card's second name line */
-  margin: 0 0 1rem; max-width: none; display: flex; align-items: baseline; gap: 0.8rem;
-  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif; font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-  font-weight: 600; letter-spacing: 0.35em; line-height: 1.1; color: var(--ink);
+.id-main .story-gem { margin: 0 0 0.9rem; }
+.id-card .id-cn {   /* the Chinese name, large in the card's top-right corner */
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif; font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  font-weight: 600; letter-spacing: 0.3em; line-height: 1; text-transform: none; color: var(--ink); margin-right: -0.3em;
 }
-.id-cn::after { content: ""; flex: 1; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent); transform: translateY(-0.3em); }
 .id-main .story-gem img { width: 100%; max-width: 520px; margin: 0; }
 .id-card .spec { display: block; margin: 0; font-size: 0.7rem; line-height: 1.6; }
 .id-card .spec dl { grid-template-columns: max-content 1fr; gap: 0.15rem 1.25rem; }
@@ -250,7 +248,7 @@ html:not(.story-on) .frame-name { text-align: initial; }
   .id-main { display: contents; }
   .id-photo { width: 60px; grid-row: 1; }
   .id-main .label { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
-  .id-main .story-gem, .id-cn, .id-card .spec { grid-column: 1 / -1; }
+  .id-main .story-gem, .id-card .spec { grid-column: 1 / -1; }
   .id-main .story-gem { margin: 0.25rem 0 0.4rem; }
   .id-card .spec dl { gap: 0.1rem 0.9rem; }
 }
