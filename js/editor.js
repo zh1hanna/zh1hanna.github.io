@@ -45,7 +45,7 @@
     var homeCopy = copy.querySelector('#top'); if (homeCopy) homeCopy.removeAttribute('hidden');
     var scrapCopy = copy.querySelector('#scrapbook-view'); if (scrapCopy) scrapCopy.setAttribute('hidden', '');
     Array.prototype.forEach.call(copy.querySelectorAll('nav a[aria-current]'), function (n) { n.removeAttribute('aria-current'); });
-    var titleCopy = copy.querySelector('title'); if (titleCopy) titleCopy.textContent = 'Zhihanna Liu: mechanical engineering, philosophy, and design';
+    var titleCopy = copy.querySelector('title'); if (titleCopy) titleCopy.textContent = 'Zhihanna Liu\'s Portfolio';
     // drop the editor script itself; the live page loads it again on #edit
     Array.prototype.forEach.call(copy.querySelectorAll('script[data-editor]'), function (n) { n.remove(); });
     // the scroll story's live state (pinned mode, per-frame styles) is rebuilt on load
