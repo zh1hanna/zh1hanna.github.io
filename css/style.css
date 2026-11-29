@@ -168,8 +168,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .story { position: relative; }
 .story-stage { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; padding: clamp(2rem, 6vw, 4rem) 0 0; }
 /* ---------- real-life layer (intro) ----------
-   A real sky photo, a moss hill with a pixel-stepped cutout, and white
-   cross-stitch ornaments, all full-width behind the intro. The sky drifts a
+   A real sky photo and white cross-stitch ornaments, all full-width behind the intro. The sky drifts a
    little and the stitches fade as the paper crinkles (--sky-y, --deco-o are
    set by the scroll story; without it they keep their defaults). */
 .real-layer { position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none; opacity: var(--real-o, 1); }
@@ -188,10 +187,6 @@ html:not(.story-on) .frame-name .label { display: inline-block; padding: 0.3rem 
   transform: translateY(var(--sky-y, 0px));
   -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%); mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
 }
-.real-hill {
-  position: absolute; left: -3%; bottom: 0; width: min(62vw, 900px); height: auto;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent);
-}
 .stitch { position: absolute; height: auto; opacity: var(--deco-o, 0.9); }
 .stitch-tl { top: 5%; left: 2%; width: min(26vw, 340px); }
 .stitch-tr { top: 7%; right: 2%; width: min(22vw, 290px); transform: scaleX(-1); }
@@ -200,11 +195,9 @@ html:not(.story-on) .frame-name .label { display: inline-block; padding: 0.3rem 
   .stitch-tr { display: none; }
   .stitch-tl { width: 46vw; top: 3%; }
   .stitch-rose { width: 26vw; bottom: 30%; }
-  .real-hill { width: 120vw; left: -10%; }
 }
 @media (prefers-color-scheme: dark) {
   .real-sky { filter: brightness(0.45) saturate(0.75); }
-  .real-hill { filter: brightness(0.6) saturate(0.85); }
   .stitch { opacity: calc(var(--deco-o, 0.9) * 0.55); }
 }
 
