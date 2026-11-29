@@ -381,8 +381,13 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     // the printed side of the sheet: paper, a poster-style label, and the gem name
+    // The sheet is landscape on wide screens and portrait on phones (so its
+    // small print stays readable); the printed side is drawn for whichever.
+    var tex = null;
     function makeTexture() {
-      var W = 2048, H = Math.round(W / ASPECT), t = document.createElement('canvas'); t.width = W; t.height = H;
+      var portrait = ASPECT < 1;
+      var W = portrait ? 1400 : 2048, H = Math.round(W / ASPECT), k = portrait ? 1.45 : 1, m = portrait ? 90 : 110;
+      var t = document.createElement('canvas'); t.width = W; t.height = H;
       var x = t.getContext('2d');
       x.fillStyle = '#FBFAF4'; x.fillRect(0, 0, W, H);
       for (var i = 0; i < 9000; i++) {                // paper grain
@@ -390,19 +395,44 @@
         x.fillRect(Math.random() * W, Math.random() * H, 2, 2);
       }
       var mono = getComputedStyle(document.body).getPropertyValue('--font-mono') || 'monospace';
-      x.fillStyle = '#5E6650'; x.font = '500 34px ' + mono; x.textBaseline = 'top';
-      x.fillText('[ WELCOME! MY NAME IS ]', 110, 110);
-      x.strokeStyle = 'rgba(94,102,80,0.6)'; x.setLineDash([10, 10]); x.lineWidth = 2;
-      x.beginPath(); x.moveTo(110, 170); x.lineTo(760, 170); x.stroke(); x.setLineDash([]);
-      var gw = W * 0.8, gh = gw * gem.naturalHeight / gem.naturalWidth;
-      x.drawImage(gem, (W - gw) / 2, (H - gh) / 2 + 20, gw, gh);
-      x.textAlign = 'right'; x.fillText('SCROLL TO CRINKLE ↓', W - 110, H - 150);
-      var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+      x.textBaseline = 'top';
+      // the poster-style spec sheet, read from the page so it always matches
+      var spec = card.querySelector('.spec');
+      if (spec) {
+        var head = spec.querySelector('.spec-head'), y = m - 10;
+        x.font = '500 ' + Math.round(32 * k) + 'px ' + mono; x.fillStyle = '#2E3524';
+        var headText = head ? head.textContent.trim().toUpperCase() : '';
+        x.fillText(headText, m, y);
+        x.strokeStyle = '#5E6650'; x.lineWidth = 2 * k;                   // the little circle after the heading
+        x.beginPath(); x.arc(m + x.measureText(headText).width + 30 * k, y + 16 * k, 12 * k, 0, Math.PI * 2); x.stroke();
+        y += 52 * k;
+        x.strokeStyle = 'rgba(94,102,80,0.6)'; x.setLineDash([10 * k, 10 * k]); x.lineWidth = 2;
+        x.beginPath(); x.moveTo(m, y); x.lineTo(Math.min(m + 710 * k, W - m), y); x.stroke(); x.setLineDash([]);
+        y += 26 * k; x.font = '400 ' + Math.round(30 * k) + 'px ' + mono; x.fillStyle = '#5E6650';
+        var dts = spec.querySelectorAll('dt'), dds = spec.querySelectorAll('dd');
+        for (var r = 0; r < dts.length; r++) {
+          x.fillText(dts[r].textContent.trim().toUpperCase(), m, y);
+          x.fillText((dds[r] ? dds[r].textContent.trim() : '').toUpperCase(), m + 250 * k, y);
+          y += 46 * k;
+        }
+      }
+      var gw = W * (portrait ? 0.86 : 0.78), gh = gw * gem.naturalHeight / gem.naturalWidth;
+      var gy = portrait ? H * 0.5 : (H - gh) / 2 + 90;
+      x.font = '500 ' + Math.round(34 * k) + 'px ' + mono; x.fillStyle = '#5E6650'; x.textAlign = 'center';
+      x.fillText('[ WELCOME! MY NAME IS ]', W / 2, gy - 40 * k);
+      x.drawImage(gem, (W - gw) / 2, gy, gw, gh);
+      x.textAlign = 'right'; x.fillText('SCROLL TO CRINKLE ↓', W - m, H - m - 20 * k);
+      if (tex) gl.deleteTexture(tex);
+      tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, t);
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       gl.uniform1i(U.uTex, 0);
+    }
+    function pickShape() {                              // portrait sheet on tall, narrow screens
+      var r = canvas.getBoundingClientRect(), want = r.width && r.width / r.height < 0.9 ? 0.72 : 1.5;
+      if (want !== ASPECT) { ASPECT = want; makeTexture(); }
     }
 
     var state = { c: 0, exit: 0 }, ready = false;
@@ -434,11 +464,11 @@
     }
 
     function start() {
-      try { makeTexture(); } catch (e) { return; }
       card.parentNode.insertBefore(canvas, card);
+      try { pickShape(); if (!tex) makeTexture(); } catch (e) { canvas.remove(); return; }
       story.classList.add('paper-on');
       ready = true; resize(); draw();
-      window.addEventListener('resize', function () { resize(); draw(); });
+      window.addEventListener('resize', function () { pickShape(); resize(); draw(); });
       window.paperCrinkle = function (c, exit) { state.c = c; state.exit = exit; draw(); };
       if (window.storyRepaint) window.storyRepaint();
     }

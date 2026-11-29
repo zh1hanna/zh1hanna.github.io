@@ -135,6 +135,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .story-frame p:last-child { margin-bottom: 0; }
 .frame-name { max-width: none; text-align: center; }
 .frame-name .label { margin: 0 0 0.75rem; color: var(--muted); }
+.frame-name .spec { display: inline-block; text-align: left; margin: 0 auto 2rem; }
 .story-gem { margin: 0 auto; max-width: none; }
 .story-gem img { display: block; width: min(720px, 90vw); height: auto; margin: 0 auto; }
 .story-visual { width: min(520px, 100%); }
