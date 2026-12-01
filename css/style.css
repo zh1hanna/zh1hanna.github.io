@@ -348,7 +348,7 @@ mark.hl {
 .about-text > p { color: var(--muted); font-size: 1.08rem; max-width: var(--measure); }
 .about-part { margin-top: clamp(2.5rem, 6vw, 3.5rem); padding-top: 1.75rem; border-top: 1px dashed var(--rule); max-width: var(--measure); }
 .about-part h2 { font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 1rem; }
-.about-part h2::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.6em; border-radius: 2px; background: var(--h2c); vertical-align: 0.05em; }
+.about-part h2::before { content: "✦"; margin-right: 0.55em; color: var(--matcha); font-size: 1.1em; letter-spacing: 0; }
 .about-part p { color: var(--muted); }
 .about-degree { font-size: 1.15rem; color: var(--ink) !important; margin: 0 0 1rem; }
 .about-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
