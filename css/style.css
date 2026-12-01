@@ -609,7 +609,7 @@ html.views-on body:not(.editing) #about, html.views-on body:not(.editing) #conta
 html.views-on body.view-about:not(.editing) #top > :not(#about),
 html.views-on body.view-contact:not(.editing) #top > :not(#contact) { display: none; }
 html.views-on body.view-about:not(.editing) #about { display: block; }
-html.views-on body.view-contact:not(.editing) #contact { display: grid; min-height: calc(100svh - var(--bar-h, 0px) - 6rem); padding-top: clamp(3rem, 10vw, 6rem); }
+html.views-on body.view-contact:not(.editing) #contact { display: grid; padding-top: clamp(3rem, 10vw, 6rem); }
 
 /* ---------- a project on its own page ----------
    Everything but the open project is hidden. Its parts are laid out as:
@@ -750,11 +750,12 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 .id-mini .story-gem img { max-width: 230px; }
 .id-mini .spec, .id-mini .spec dl { font-size: 0.68rem; letter-spacing: 0.04em; }
 .id-mini .spec dl { gap: 0.1rem 0.8rem; }
-.id-mini .spec dd { overflow-wrap: anywhere; }
+.id-mini .spec dd { overflow-wrap: anywhere; letter-spacing: 0.02em; }
 @media (min-width: 860px) {
-  .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); grid-template-rows: auto auto 1fr; column-gap: 3rem; align-content: start; }
+  .contact { grid-template-columns: max-content minmax(0, 420px); column-gap: clamp(4rem, 10vw, 9rem); justify-content: start; align-content: start; align-items: start; }   /* card sits close to the links */
   .contact > .section-head, .contact > ul { grid-column: 1; }
-  .id-mini { grid-column: 2; grid-row: 1 / span 3; margin: 0; justify-self: end; align-self: start; margin-top: 1.5rem; }
+  .id-mini { grid-column: 2; grid-row: 2; margin: -2rem 0 0; justify-self: start; align-self: start; }   /* level with the links */
+  .contact > ul { align-self: start; }
 }
 footer a { text-transform: none; letter-spacing: 0.02em; }   /* the email stays lowercase */
 .contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; font-family: var(--font-body); font-size: 1rem; }
