@@ -30,9 +30,9 @@
   </header>
 
   <main id="top">
-    <!-- Scroll story: the automaton stays pinned while the intro text arrives one frame at a time.
+    <!-- Home: the ID card over real clouds. Scrolling parts the clouds and reveals the work below.
          Without JavaScript, or with reduced motion, it is an ordinary stacked layout. -->
-    <div class="story" id="story">
+    <div class="story intro-story" id="story">
       <div class="story-stage">
         <!-- real-life layer: real clouds that part as you scroll (decorative) -->
         <div class="real-layer" aria-hidden="true">
@@ -60,267 +60,8 @@
             </div>
           </div>
         </div>
-        <div class="story-frame" data-side="left">
-          <h1>I care about <mark class="hl">fairness and policy</mark>, and I’m learning to build things that put them first.</h1>
-        </div>
-        <div class="story-frame" data-side="left">
-          <p>Hi, I'm Zhihanna! I'm a Stanford student studying design and philosophy, and I researched how AI systems moderate content.</p>
-        </div>
-        <div class="story-frame" data-side="left">
-          <p>I want to design physical and digital products that are built around fairness from the start. Rules usually arrive after a product is already made, policy decides who a product has to serve, and design and engineering decide whether it does.</p>
-        </div>
-        <div class="story-frame" data-side="left">
-          <p>So I want to work in between: making devices that are accessible, honest about what they do, and enjoyable for everyone. To get there, I'm learning product design and LLM evaluation!</p>
-        </div>
-        <div class="story-visual">
-          <div class="poster">
-<svg id="scene" viewBox="0 0 430 390" role="img" aria-label="Cartoon of my gardenscape automaton. A girl waters flowers beside a greenhouse while a rabbit pops up and a bee bobs. Underground, roots sway while cams, shakers, friction wheels, and a crankshaft turn. A hand crank on the right moves the whole scene.">
-  <!-- backdrop, sun, clouds -->
-  <rect x="24" y="12" width="290" height="198" fill="#C7E1F4"></rect>
-  <circle cx="264" cy="56" r="33" fill="none" stroke="#F4B9A4" stroke-width="9" stroke-dasharray="4.6 5"></circle>
-  <circle cx="264" cy="56" r="23" fill="#FBE29A"></circle>
-  <g fill="#FFFFFF">
-    <ellipse cx="192" cy="52" rx="32" ry="8"></ellipse><ellipse cx="184" cy="44" rx="14" ry="9"></ellipse><ellipse cx="201" cy="42" rx="12" ry="8"></ellipse>
-    <ellipse cx="238" cy="118" rx="34" ry="9"></ellipse><ellipse cx="232" cy="109" rx="15" ry="9"></ellipse><ellipse cx="250" cy="110" rx="11" ry="7"></ellipse>
-  </g>
-
-  <!-- ground, soil, underground box -->
-  <rect x="14" y="208" width="316" height="14" fill="#CFE5A9"></rect>
-  <rect x="14" y="222" width="316" height="22" fill="#D7B08F"></rect>
-  <rect x="18" y="244" width="308" height="134" fill="#F6F6F3" stroke="#DCDCD6"></rect>
-  <rect x="30" y="244" width="284" height="112" fill="#7B604C"></rect>
-  <rect x="30" y="356" width="284" height="18" fill="#F6F6F3"></rect>
-
-  <!-- underground: posts, rod, roots, paddles, creatures -->
-  <rect x="98" y="262" width="8" height="94" fill="#fff" stroke="#DADAD5"></rect>
-  <polygon points="88,356 116,356 102,342" fill="#fff" stroke="#DADAD5"></polygon>
-  <rect x="226" y="262" width="8" height="94" fill="#fff" stroke="#DADAD5"></rect>
-  <polygon points="216,356 244,356 230,342" fill="#fff" stroke="#DADAD5"></polygon>
-  <line x1="30" y1="300" x2="352" y2="300" stroke="#E8D2A0" stroke-width="4" stroke-linecap="round"></line>
-  <g id="roots">
-    <g class="root" data-x="46" transform="rotate(-0.38 46 244)"><path d="M41,244 C40,262 50,275 48,288 C54,275 53,262 51,244 Z" fill="#C49A78"></path><path d="M47,266 q10,6 13,17" fill="none" stroke="#C49A78" stroke-width="2.6" stroke-linecap="round"></path><path d="M46,259 q-9,5 -11,14" fill="none" stroke="#C49A78" stroke-width="2.2" stroke-linecap="round"></path></g>
-    <g class="root" data-x="76" transform="rotate(-2.57 76 244)"><path d="M71,244 C70,268 80,286 78,304 C84,286 83,268 81,244 Z" fill="#CFA684"></path><path d="M77,274 q10,6 13,17" fill="none" stroke="#CFA684" stroke-width="2.6" stroke-linecap="round"></path><path d="M76,265 q-9,5 -11,14" fill="none" stroke="#CFA684" stroke-width="2.2" stroke-linecap="round"></path></g>
-    <g class="root" data-x="108" transform="rotate(-2.81 108 244)"><path d="M103,244 C102,259 112,271 110,282 C116,271 115,259 113,244 Z" fill="#C49A78"></path><path d="M109,263 q10,6 13,17" fill="none" stroke="#C49A78" stroke-width="2.6" stroke-linecap="round"></path><path d="M108,257 q-9,5 -11,14" fill="none" stroke="#C49A78" stroke-width="2.2" stroke-linecap="round"></path></g>
-    <g class="root" data-x="140" transform="rotate(-0.93 140 244)"><path d="M135,244 C134,270 144,289 142,308 C148,289 147,270 145,244 Z" fill="#CFA684"></path><path d="M141,276 q10,6 13,17" fill="none" stroke="#CFA684" stroke-width="2.6" stroke-linecap="round"></path><path d="M140,266 q-9,5 -11,14" fill="none" stroke="#CFA684" stroke-width="2.2" stroke-linecap="round"></path></g>
-    <g class="root" data-x="172" transform="rotate(1.66 172 244)"><path d="M167,244 C166,262 176,276 174,290 C180,276 179,262 177,244 Z" fill="#C49A78"></path><path d="M173,267 q10,6 13,17" fill="none" stroke="#C49A78" stroke-width="2.6" stroke-linecap="round"></path><path d="M172,260 q-9,5 -11,14" fill="none" stroke="#C49A78" stroke-width="2.2" stroke-linecap="round"></path></g>
-    <g class="root" data-x="204" transform="rotate(2.99 204 244)"><path d="M199,244 C198,267 208,285 206,302 C212,285 211,267 209,244 Z" fill="#CFA684"></path><path d="M205,273 q10,6 13,17" fill="none" stroke="#CFA684" stroke-width="2.6" stroke-linecap="round"></path><path d="M204,264 q-9,5 -11,14" fill="none" stroke="#CFA684" stroke-width="2.2" stroke-linecap="round"></path></g>
-    <g class="root" data-x="238" transform="rotate(2.06 238 244)"><path d="M233,244 C232,260 242,272 240,284 C246,272 245,260 243,244 Z" fill="#C49A78"></path><path d="M239,264 q10,6 13,17" fill="none" stroke="#C49A78" stroke-width="2.6" stroke-linecap="round"></path><path d="M238,258 q-9,5 -11,14" fill="none" stroke="#C49A78" stroke-width="2.2" stroke-linecap="round"></path></g>
-    <g class="root" data-x="270" transform="rotate(-0.43 270 244)"><path d="M265,244 C264,265 274,280 272,296 C278,280 277,265 275,244 Z" fill="#CFA684"></path><path d="M271,270 q10,6 13,17" fill="none" stroke="#CFA684" stroke-width="2.6" stroke-linecap="round"></path><path d="M270,262 q-9,5 -11,14" fill="none" stroke="#CFA684" stroke-width="2.2" stroke-linecap="round"></path></g>
-    <g class="root" data-x="298" transform="rotate(-2.59 298 244)"><path d="M293,244 C292,258 302,269 300,280 C306,269 305,258 303,244 Z" fill="#C49A78"></path><path d="M299,262 q10,6 13,17" fill="none" stroke="#C49A78" stroke-width="2.6" stroke-linecap="round"></path><path d="M298,257 q-9,5 -11,14" fill="none" stroke="#C49A78" stroke-width="2.2" stroke-linecap="round"></path></g>
-  </g>
-  <g id="funnelL" transform="rotate(-1.41 160 298)"><polygon points="148,292 172,292 166,308 154,308" fill="#fff" stroke="#D5D5D0"></polygon><rect x="156" y="306" width="8" height="3" fill="#EE8F87"></rect></g>
-  <g id="funnelR" transform="rotate(1.41 198 298)"><polygon points="186,292 210,292 204,308 192,308" fill="#fff" stroke="#D5D5D0"></polygon><rect x="194" y="306" width="8" height="3" fill="#EE8F87"></rect></g>
-  <!-- mechanisms on the main shaft -->
-  <circle cx="102" cy="300" r="5.5" fill="none" stroke="#D5D5D0" stroke-width="2"></circle>
-  <circle cx="230" cy="300" r="5.5" fill="none" stroke="#D5D5D0" stroke-width="2"></circle>
-
-  <!-- cam and follower (sways the flowers) -->
-  <rect id="followF" class="mech" x="62" y="250" width="4" height="31.8" fill="#fff" stroke="#D5D5D0"></rect>
-  <rect id="footF" class="mech" x="57" y="281.8" width="14" height="3.5" rx="1.7" fill="#fff" stroke="#D5D5D0"></rect>
-  <circle id="camF" class="mech" cx="61.0" cy="297.3" r="12" fill="#fff" stroke="#D5D5D0" stroke-width="1.6"></circle>
-  <circle id="camFHub" cx="61.0" cy="297.3" r="2.4" fill="#C29673"></circle>
-
-  <!-- cam and shaker plate (shakes the roots) -->
-  <rect id="followC" class="mech" x="126" y="256.5" width="4" height="30" fill="#fff" stroke="#D5D5D0"></rect>
-  <rect id="plateC" class="mech" x="114" y="252.5" width="28" height="4.5" rx="2" fill="#fff" stroke="#D5D5D0"></rect>
-  <circle id="camC" class="mech" cx="124.0" cy="299.5" r="13" fill="#fff" stroke="#D5D5D0" stroke-width="1.6"></circle>
-  <circle id="camHub" cx="124.0" cy="299.5" r="2.6" fill="#C29673"></circle>
-
-  <!-- crankshaft: crank throw, connecting rod and slider (pops the rabbit up) -->
-  <rect x="261" y="258" width="14" height="3" fill="#D5D5D0"></rect>
-  <rect x="261" y="270" width="14" height="3" fill="#D5D5D0"></rect>
-  <rect id="slider" class="mech" x="266" y="246" width="4" height="4.6" fill="#fff" stroke="#D5D5D0"></rect>
-  <circle id="crankDisc" class="mech" cx="268" cy="300" r="15" fill="#fff" stroke="#D5D5D0" stroke-width="1.6"></circle>
-  <line id="crankWeb" x1="268" y1="300" x2="264.6" y2="286.4" stroke="#D5D5D0" stroke-width="4" stroke-linecap="round"></line>
-  <line id="conRod" class="mech" x1="264.6" y1="286.4" x2="268" y2="250.6" stroke="#B9BCC2" stroke-width="3.2" stroke-linecap="round"></line>
-  <circle id="crankPin" cx="264.6" cy="286.4" r="3.6" fill="#C9A15A"></circle>
-  <circle id="sliderPin" cx="268" cy="250.6" r="3" fill="#C9A15A"></circle>
-
-  <!-- friction wheels: one turns the other by touching it -->
-  <g id="fric2" class="mech" transform="translate(298 280) rotate(-7301.0)"><circle r="8" fill="#E88CA0" stroke="#C96A80" stroke-width="2"></circle><line x1="-8" y1="0" x2="8" y2="0" stroke="#C96A80" stroke-width="2"></line><line x1="0" y1="-8" x2="0" y2="8" stroke="#C96A80" stroke-width="2"></line></g>
-  <g id="fric1" class="mech" transform="translate(298 300) rotate(4867.3)"><circle r="12" fill="#E88CA0" stroke="#C96A80" stroke-width="2"></circle><circle r="6" fill="#F2A9B8"></circle><line x1="-12" y1="0" x2="12" y2="0" stroke="#C96A80" stroke-width="2"></line><line x1="0" y1="-12" x2="0" y2="12" stroke="#C96A80" stroke-width="2"></line></g>
-  <g id="worms" fill="none" stroke-linecap="round" transform="translate(0 0.4)">
-    <path d="M52,358 C40,342 62,332 50,316 C46,308 52,302 54,298" stroke="#EFA3AE" stroke-width="11"></path>
-    <path d="M52,358 C40,342 62,332 50,316 C46,308 52,302 54,298" stroke="#B96A70" stroke-width="11" stroke-dasharray="1.6 7.4" stroke-linecap="butt"></path>
-    <path d="M74,358 C68,346 82,340 76,326" stroke="#EFA3AE" stroke-width="10"></path>
-    <path d="M74,358 C68,346 82,340 76,326" stroke="#B96A70" stroke-width="10" stroke-dasharray="1.6 7.4" stroke-linecap="butt"></path>
-  </g>
-  <g fill="#1D1D1D" stroke="#1D1D1D" stroke-width="1.2" stroke-linecap="round">
-    <circle cx="116" cy="352" r="3.6"></circle><circle cx="123" cy="350" r="3"></circle><circle cx="130" cy="352" r="3.8"></circle>
-    <path d="M114,354 l-3,4 M120,355 l-1,5 M127,355 l1,5 M133,354 l3,4" fill="none"></path>
-    <path d="M112,349 q-6,-6 -2,-10 M113,350 q-8,-2 -8,-8" fill="none"></path>
-  </g>
-  <rect x="258" y="338" width="9" height="18" fill="#F2DDB5"></rect>
-  <ellipse cx="262.5" cy="338" rx="9" ry="9.5" fill="#F2C15A"></ellipse>
-  <rect x="283" y="342" width="9" height="14" fill="#F2E1BE"></rect>
-  <path d="M274,343 a13.5,12 0 0 1 27,0 z" fill="#EE8F87"></path>
-  <g fill="#F7E7C6"><circle cx="282" cy="337" r="2.2"></circle><circle cx="290" cy="334" r="2.4"></circle><circle cx="294" cy="340" r="1.9"></circle><circle cx="286" cy="341" r="1.6"></circle></g>
-
-  <!-- greenhouse: glass, plants, frame, sign -->
-  <rect x="58" y="96" width="130" height="114" fill="#DDEFF8" fill-opacity=".6"></rect>
-  <polygon points="50,100 123,44 196,100" fill="#DDEFF8" fill-opacity=".6"></polygon>
-  <g fill="#8FC06C">
-    <ellipse cx="80" cy="116" rx="9" ry="7"></ellipse><ellipse cx="166" cy="118" rx="9" ry="7"></ellipse>
-    <path d="M132,208 q-6,-26 -2,-44 q6,16 4,44 z"></path><path d="M138,208 q2,-30 12,-40 q-2,24 -6,40 z"></path>
-  </g>
-  <g fill="#D9A877"><rect x="72" y="122" width="16" height="6" rx="2"></rect><rect x="158" y="124" width="16" height="6" rx="2"></rect></g>
-  <g fill="none" stroke="#7DAF5E" stroke-width="2.4" stroke-linecap="round">
-    <path d="M80,114 q-8,-9 -13,-4 M80,114 q-1,-13 5,-14 M80,114 q8,-7 13,-1"></path>
-    <path d="M166,116 q-8,-9 -13,-4 M166,116 q-1,-13 5,-14 M166,116 q8,-7 13,-1"></path>
-  </g>
-  <g>
-    <rect x="160" y="158" width="26" height="50" fill="#E3C79C" fill-opacity=".5"></rect>
-    <g stroke="#B98E72" stroke-width="1.1" stroke-opacity=".8">
-      <line x1="160" y1="170" x2="186" y2="170"></line><line x1="160" y1="182" x2="186" y2="182"></line><line x1="160" y1="194" x2="186" y2="194"></line>
-      <line x1="168" y1="158" x2="168" y2="208"></line><line x1="177" y1="158" x2="177" y2="208"></line>
-    </g>
-  </g>
-  <line x1="123" y1="158" x2="123" y2="208" stroke="#D2B585" stroke-width="2.6"></line>
-  <g id="butterfly" transform="translate(0 1.9)">
-    <g id="butterflyWings" transform="translate(123 148) scale(0.96 1) translate(-123 -148)">
-      <ellipse cx="114" cy="142" rx="8.5" ry="9.5" fill="#EBA08F" transform="rotate(-28 114 142)"></ellipse>
-      <ellipse cx="132" cy="142" rx="8.5" ry="9.5" fill="#EBA08F" transform="rotate(28 132 142)"></ellipse>
-      <ellipse cx="116" cy="154" rx="6" ry="6.5" fill="#F3C7A2" transform="rotate(20 116 154)"></ellipse>
-      <ellipse cx="130" cy="154" rx="6" ry="6.5" fill="#F3C7A2" transform="rotate(-20 130 154)"></ellipse>
-      <circle cx="113" cy="141" r="2" fill="#FBEBDD"></circle><circle cx="133" cy="141" r="2" fill="#FBEBDD"></circle>
-      <circle cx="116" cy="153" r="1.4" fill="#FBEBDD"></circle><circle cx="130" cy="153" r="1.4" fill="#FBEBDD"></circle>
-    </g>
-    <ellipse cx="123" cy="148" rx="1.8" ry="10" fill="#5A3B2B"></ellipse>
-    <path d="M122,138 q-3,-7 -6,-8 M124,138 q3,-7 6,-8" fill="none" stroke="#5A3B2B" stroke-width="1.1" stroke-linecap="round"></path>
-  </g>
-  <g stroke="#B98E72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">
-    <rect x="58" y="96" width="130" height="114"></rect>
-    <polyline points="50,100 123,44 196,100"></polyline>
-    <line x1="123" y1="46" x2="90" y2="98"></line><line x1="123" y1="46" x2="156" y2="98"></line>
-    <line x1="90" y1="98" x2="90" y2="210" stroke-width="3"></line><line x1="156" y1="98" x2="156" y2="210" stroke-width="3"></line>
-    <line x1="58" y1="140" x2="188" y2="140" stroke-width="3"></line>
-  </g>
-  <ellipse cx="123" cy="76" rx="26" ry="11.5" fill="#FBE29A" stroke="#A9C76A" stroke-width="2.2"></ellipse>
-  <text x="123" y="79" font-family="Figtree, Helvetica Neue, Arial, sans-serif" font-size="7.2" font-weight="700" text-anchor="middle" fill="#6F6330">GREEN HOUSE</text>
-  <g fill="#94C27A"><polygon points="123,94 110,87 110,101"></polygon><polygon points="123,94 136,87 136,101"></polygon><circle cx="123" cy="94" r="3" fill="#79A960"></circle></g>
-  <g fill="#ABD68C"><ellipse cx="62" cy="106" rx="4" ry="2.4" transform="rotate(-30 62 106)"></ellipse><ellipse cx="190" cy="106" rx="4" ry="2.4" transform="rotate(30 190 106)"></ellipse><ellipse cx="96" cy="70" rx="4" ry="2.4" transform="rotate(-40 96 70)"></ellipse><ellipse cx="152" cy="68" rx="4" ry="2.4" transform="rotate(40 152 68)"></ellipse></g>
-  <g fill="none" stroke="#7DAF5E" stroke-width="2.2" stroke-linecap="round">
-    <path d="M58,98 q-7,14 0,27 q7,13 0,27 q-7,14 0,27 q7,11 0,28"></path>
-    <path d="M188,100 q7,13 0,26 q-7,13 0,26 q7,13 0,26"></path>
-    <path d="M52,100 q8,-4 12,-16 q6,-8 12,-12 q8,-4 12,-14"></path>
-    <path d="M194,100 q-8,-4 -12,-16 q-6,-8 -12,-12"></path>
-  </g>
-  <g fill="#ABD68C">
-    <ellipse cx="52" cy="112" rx="4.6" ry="2.5" transform="rotate(-50 52 112)"></ellipse><ellipse cx="65" cy="138" rx="4.6" ry="2.5" transform="rotate(35 65 138)"></ellipse>
-    <ellipse cx="51" cy="166" rx="4.6" ry="2.5" transform="rotate(-45 51 166)"></ellipse><ellipse cx="65" cy="192" rx="4.6" ry="2.5" transform="rotate(30 65 192)"></ellipse>
-    <ellipse cx="195" cy="114" rx="4.6" ry="2.5" transform="rotate(45 195 114)"></ellipse><ellipse cx="181" cy="140" rx="4.6" ry="2.5" transform="rotate(-30 181 140)"></ellipse>
-    <ellipse cx="195" cy="166" rx="4.6" ry="2.5" transform="rotate(40 195 166)"></ellipse>
-    <ellipse cx="70" cy="86" rx="4.6" ry="2.5" transform="rotate(-35 70 86)"></ellipse><ellipse cx="86" cy="64" rx="4.6" ry="2.5" transform="rotate(-40 86 64)"></ellipse>
-    <ellipse cx="176" cy="88" rx="4.6" ry="2.5" transform="rotate(35 176 88)"></ellipse><ellipse cx="160" cy="66" rx="4.6" ry="2.5" transform="rotate(40 160 66)"></ellipse>
-  </g>
-
-  <!-- bushes, grass -->
-  <ellipse cx="238" cy="199" rx="19" ry="12" fill="#9CCB78"></ellipse>
-  <ellipse cx="256" cy="203" rx="14" ry="9" fill="#B6DC94"></ellipse>
-  <g fill="#EE8F87"><circle cx="232" cy="196" r="1.8"></circle><circle cx="242" cy="201" r="1.8"></circle><circle cx="246" cy="194" r="1.8"></circle></g>
-
-  <!-- rabbit on its post -->
-  <rect x="263" y="168" width="11" height="40" fill="#F7F7F4" stroke="#E1E1DC"></rect>
-  <g id="rabbit" transform="translate(0 -13.7)">
-    <ellipse cx="268" cy="163" rx="10" ry="7.5" fill="#fff" stroke="#E2DCDF"></ellipse>
-    <circle cx="277" cy="155" r="6" fill="#fff" stroke="#E2DCDF"></circle>
-    <ellipse cx="274" cy="144" rx="2.6" ry="8" fill="#fff" stroke="#E2DCDF"></ellipse><ellipse cx="274" cy="144" rx="1.2" ry="5.5" fill="#F2B8C6"></ellipse>
-    <ellipse cx="281" cy="145" rx="2.6" ry="8" fill="#fff" stroke="#E2DCDF" transform="rotate(10 281 145)"></ellipse>
-    <circle cx="279" cy="154" r="1" fill="#555"></circle>
-  </g>
-
-  <!-- bee on its stem -->
-  <rect x="304" y="152" width="3" height="56" fill="#E5CFA0"></rect>
-  <g id="bee" transform="translate(0 1.0)">
-    <ellipse cx="305.5" cy="146" rx="10" ry="6.5" fill="#F7D66E"></ellipse>
-    <ellipse cx="302" cy="146" rx="1.8" ry="6.4" fill="#2B2B2B"></ellipse><ellipse cx="308" cy="146" rx="1.8" ry="6" fill="#2B2B2B"></ellipse>
-    <circle cx="315" cy="145" r="4" fill="#2B2B2B"></circle>
-    <g id="wings" transform="translate(305 137) scale(1 0.52) translate(-305 -137)"><ellipse cx="302" cy="136" rx="5" ry="8" fill="#fff" fill-opacity=".92" stroke="#D9D9D9" transform="rotate(-14 302 136)"></ellipse><ellipse cx="309" cy="137" rx="4.5" ry="7.5" fill="#fff" fill-opacity=".92" stroke="#D9D9D9" transform="rotate(12 309 137)"></ellipse></g>
-  </g>
-
-  <!-- pots and flowers -->
-  <g id="pinkFlower" transform="rotate(-3.33 42 196)">
-    <line x1="42" y1="196" x2="42" y2="150" stroke="#86BC6C" stroke-width="4.5" stroke-linecap="round"></line>
-    <g transform="translate(42 146)"><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(60)"></ellipse><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(120)"></ellipse><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(180)"></ellipse><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(240)"></ellipse><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(300)"></ellipse><circle r="5" fill="#F6D056"></circle></g>
-  </g>
-  <g id="blueFlower" transform="rotate(5.00 70 202)">
-    <line x1="70" y1="202" x2="70" y2="164" stroke="#86BC6C" stroke-width="4.5" stroke-linecap="round"></line>
-    <g transform="translate(70 160)"><ellipse cx="0" cy="-8" rx="5" ry="8.5" fill="#93B5E6" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-8" rx="5" ry="8.5" fill="#93B5E6" transform="rotate(72)"></ellipse><ellipse cx="0" cy="-8" rx="5" ry="8.5" fill="#93B5E6" transform="rotate(144)"></ellipse><ellipse cx="0" cy="-8" rx="5" ry="8.5" fill="#93B5E6" transform="rotate(216)"></ellipse><ellipse cx="0" cy="-8" rx="5" ry="8.5" fill="#93B5E6" transform="rotate(288)"></ellipse><circle r="4.6" fill="#F6D056"></circle></g>
-  </g>
-  <rect x="30" y="194" width="26" height="18" rx="2" fill="#F3C64F"></rect>
-  <ellipse cx="43" cy="194" rx="13" ry="3" fill="#BF8F6E"></ellipse>
-  <rect x="59" y="200" width="22" height="13" rx="2" fill="#F3B48C"></rect>
-  <ellipse cx="70" cy="200" rx="11" ry="2.8" fill="#BF8F6E"></ellipse>
-  <polygon points="96,208 99,194 102,207 105,192 108,207 111,196 114,208" fill="#A3D38C"></polygon><polygon points="122,208 125,194 128,207 131,192 134,207 137,196 140,208" fill="#93C77E"></polygon><polygon points="196,208 199,194 202,207 205,192 208,207 211,196 214,208" fill="#A3D38C"></polygon><polygon points="238,208 241,194 244,207 247,192 250,207 253,196 256,208" fill="#93C77E"></polygon><polygon points="284,208 287,194 290,207 293,192 296,207 299,196 302,208" fill="#A3D38C"></polygon><polygon points="304,208 307,194 310,207 313,192 316,207 319,196 322,208" fill="#93C77E"></polygon>
-
-  <!-- garden fork and shovel -->
-  <g>
-    <rect x="86" y="184" width="4.4" height="12" rx="1.6" fill="#EE8F87"></rect>
-    <rect x="87.6" y="195" width="1.4" height="9" fill="#9AA0A6"></rect>
-    <path d="M83,204 h8.4 v6 M83,204 v6 M87.2,204 v6" fill="none" stroke="#9AA0A6" stroke-width="1.5" stroke-linecap="round"></path>
-    <rect x="95" y="190" width="2.6" height="14" fill="#C29673"></rect>
-    <path d="M92.6,204 h7.4 q0,7 -3.7,8 q-3.7,-1 -3.7,-8 z" fill="#9AA0A6"></path>
-  </g>
-  <!-- girl -->
-  <rect x="206" y="190" width="5.5" height="18" fill="#3A3A40"></rect><rect x="214" y="190" width="5.5" height="18" fill="#3A3A40"></rect>
-  <rect x="204" y="168" width="18" height="25" rx="3" fill="#7EC0B5"></rect>
-  <rect x="207" y="173" width="12" height="20" fill="#F2A07D"></rect>
-  <path d="M203,158 q-2,10 3,14 h12 q4,-6 2,-14 z" fill="#7A4A2E"></path>
-  <circle cx="212" cy="160" r="8" fill="#F2CDAE"></circle>
-  <path d="M203,159 q9,-14 18,0 z" fill="#EE8F87"></path>
-  <rect x="198" y="158" width="14" height="3.4" rx="1.5" fill="#DC7C74"></rect>
-  <circle cx="208" cy="162" r="1" fill="#333"></circle>
-  <g id="arm" transform="rotate(-8.66 209 174)">
-    <line x1="209" y1="174" x2="188" y2="181" stroke="#7EC0B5" stroke-width="5.5" stroke-linecap="round"></line>
-    <circle cx="187" cy="181" r="3" fill="#F2CDAE"></circle>
-    <rect x="171" y="176" width="17" height="13" rx="2.5" fill="#B7BCC4" stroke="#8E949C"></rect>
-    <path d="M186,176 q7,-5 7,3" fill="none" stroke="#8E949C" stroke-width="2"></path>
-    <line x1="171" y1="181" x2="160" y2="172" stroke="#B7BCC4" stroke-width="3.2" stroke-linecap="round"></line>
-    <ellipse cx="158.5" cy="171" rx="3.6" ry="2.4" fill="#8E949C" transform="rotate(-35 158.5 171)"></ellipse>
-  </g>
-  <g id="drops" fill="#9FD3F2"><circle r="1.9" cx="139.6" cy="193.7" opacity="0.37"></circle><circle r="1.9" cx="134.6" cy="203.6" opacity="0.20"></circle><circle r="1.9" cx="129.6" cy="215.8" opacity="0.03"></circle><circle r="1.9" cx="154.6" cy="178.9" opacity="0.87"></circle><circle r="1.9" cx="149.6" cy="181.4" opacity="0.70"></circle><circle r="1.9" cx="144.6" cy="186.3" opacity="0.53"></circle></g>
-
-  <!-- crank on the right -->
-  <g id="wheel" transform="translate(352 300) rotate(4867.3)">
-    <circle r="24" fill="#E88CA0" stroke="#C96A80" stroke-width="3"></circle>
-    <circle r="14" fill="#F2A9B8"></circle>
-    <line x1="-24" y1="0" x2="24" y2="0" stroke="#C96A80" stroke-width="2.5"></line><line x1="0" y1="-24" x2="0" y2="24" stroke="#C96A80" stroke-width="2.5"></line>
-  </g>
-  <line id="crankArm" x1="352" y1="300" x2="322.2458014281304" y2="296.1675507380069" stroke="#E8D2A0" stroke-width="4" stroke-linecap="round"></line>
-  <g id="flag" transform="translate(322.2 296.2)"><rect x="-10" y="2" width="20" height="30" fill="#CDE9B4" stroke="#93C68C" stroke-width="2"></rect><circle r="3.2" fill="#E8D2A0"></circle></g>
-  <g id="markers" class="markers" aria-hidden="true">
-    <g><polyline class="leader" points="268,300 253,262 238,262"></polyline><circle class="dot" cx="268" cy="300" r="2.6"></circle><rect class="tag" x="226" y="255" width="24" height="13" rx="2"></rect><text x="238" y="265" text-anchor="middle">[1]</text></g>
-    <g><polyline class="leader" points="61,297 72,262 84,262"></polyline><circle class="dot" cx="61" cy="297" r="2.6"></circle><rect class="tag" x="72" y="255" width="24" height="13" rx="2"></rect><text x="84" y="265" text-anchor="middle">[2]</text></g>
-    <g><polyline class="leader" points="124,300 137,262 150,262"></polyline><circle class="dot" cx="124" cy="300" r="2.6"></circle><rect class="tag" x="138" y="255" width="24" height="13" rx="2"></rect><text x="150" y="265" text-anchor="middle">[3]</text></g>
-    <g><polyline class="leader" points="298,290 310,252 322,252"></polyline><circle class="dot" cx="298" cy="290" r="2.6"></circle><rect class="tag" x="310" y="245" width="24" height="13" rx="2"></rect><text x="322" y="255" text-anchor="middle">[4]</text></g>
-    <g><polyline class="leader" points="352,300 375,262 398,262"></polyline><circle class="dot" cx="352" cy="300" r="2.6"></circle><rect class="tag" x="386" y="255" width="24" height="13" rx="2"></rect><text x="398" y="265" text-anchor="middle">[5]</text></g>
-  </g>
-</svg>
-          </div>
-          <div class="scene-controls">
-            <button class="chip" id="mech-toggle" type="button" aria-haspopup="dialog">Show the mechanisms</button>
-          </div>
-        </div>
-        <div class="story-frame frame-more" data-side="bottom">
-          <a class="more-link" href="#making">more of my work <span aria-hidden="true">↓</span></a>
-        </div>
       </div>
     </div>
-    <dialog id="mechpop" class="popup mechpop" aria-label="How the automaton moves">
-      <button class="popup-close" type="button" aria-label="Close">×</button>
-      <div class="mech-stage">
-        <div class="popup-content mech-card">
-          <div class="poster mech-figure" id="mech-diagram"></div>
-          <ol class="mech-legend" id="mech-legend">
-            <li><strong>Crankshaft:</strong> a crank on the shaft pushes a connecting rod and slider, which pops the rabbit up.</li>
-            <li><strong>Cam and follower:</strong> an off-center disc lifts a rod, which sways the flowers.</li>
-            <li><strong>Cam and shaker:</strong> a second cam jiggles a plate under the roots. The rocking funnels are shakers too.</li>
-            <li><strong>Friction wheels:</strong> one wheel turns the other just by touching it.</li>
-            <li><strong>Hand crank:</strong> turning it drives the shaft and everything on it.</li>
-          </ol>
-        </div>
-      </div>
-    </dialog>
     <div id="work" class="tab-group">
     <span id="projects" class="anchor" aria-hidden="true"></span>
     <section id="making" class="projects">
@@ -625,6 +366,268 @@
     </section>
     </div>
     <div id="about" class="tab-group">
+    <!-- About: the automaton stays pinned while the intro text arrives one frame at a time.
+         Without JavaScript, or with reduced motion, it is an ordinary stacked layout. -->
+    <div class="story about-story" id="about-story">
+      <div class="story-stage">
+        <div class="story-frame" data-side="left">
+          <h1>I care about <mark class="hl">fairness and policy</mark>, and I’m learning to build things that put them first.</h1>
+        </div>
+        <div class="story-frame" data-side="left">
+          <p>Hi, I'm Zhihanna! I'm a Stanford student studying design and philosophy, and I researched how AI systems moderate content.</p>
+        </div>
+        <div class="story-frame" data-side="left">
+          <p>I want to design physical and digital products that are built around fairness from the start. Rules usually arrive after a product is already made, policy decides who a product has to serve, and design and engineering decide whether it does.</p>
+        </div>
+        <div class="story-frame" data-side="left">
+          <p>So I want to work in between: making devices that are accessible, honest about what they do, and enjoyable for everyone. To get there, I'm learning product design and LLM evaluation!</p>
+        </div>
+        <div class="story-visual">
+          <div class="poster">
+<svg id="scene" viewBox="0 0 430 390" role="img" aria-label="Cartoon of my gardenscape automaton. A girl waters flowers beside a greenhouse while a rabbit pops up and a bee bobs. Underground, roots sway while cams, shakers, friction wheels, and a crankshaft turn. A hand crank on the right moves the whole scene.">
+  <!-- backdrop, sun, clouds -->
+  <rect x="24" y="12" width="290" height="198" fill="#C7E1F4"></rect>
+  <circle cx="264" cy="56" r="33" fill="none" stroke="#F4B9A4" stroke-width="9" stroke-dasharray="4.6 5"></circle>
+  <circle cx="264" cy="56" r="23" fill="#FBE29A"></circle>
+  <g fill="#FFFFFF">
+    <ellipse cx="192" cy="52" rx="32" ry="8"></ellipse><ellipse cx="184" cy="44" rx="14" ry="9"></ellipse><ellipse cx="201" cy="42" rx="12" ry="8"></ellipse>
+    <ellipse cx="238" cy="118" rx="34" ry="9"></ellipse><ellipse cx="232" cy="109" rx="15" ry="9"></ellipse><ellipse cx="250" cy="110" rx="11" ry="7"></ellipse>
+  </g>
+
+  <!-- ground, soil, underground box -->
+  <rect x="14" y="208" width="316" height="14" fill="#CFE5A9"></rect>
+  <rect x="14" y="222" width="316" height="22" fill="#D7B08F"></rect>
+  <rect x="18" y="244" width="308" height="134" fill="#F6F6F3" stroke="#DCDCD6"></rect>
+  <rect x="30" y="244" width="284" height="112" fill="#7B604C"></rect>
+  <rect x="30" y="356" width="284" height="18" fill="#F6F6F3"></rect>
+
+  <!-- underground: posts, rod, roots, paddles, creatures -->
+  <rect x="98" y="262" width="8" height="94" fill="#fff" stroke="#DADAD5"></rect>
+  <polygon points="88,356 116,356 102,342" fill="#fff" stroke="#DADAD5"></polygon>
+  <rect x="226" y="262" width="8" height="94" fill="#fff" stroke="#DADAD5"></rect>
+  <polygon points="216,356 244,356 230,342" fill="#fff" stroke="#DADAD5"></polygon>
+  <line x1="30" y1="300" x2="352" y2="300" stroke="#E8D2A0" stroke-width="4" stroke-linecap="round"></line>
+  <g id="roots">
+    <g class="root" data-x="46" transform="rotate(-0.38 46 244)"><path d="M41,244 C40,262 50,275 48,288 C54,275 53,262 51,244 Z" fill="#C49A78"></path><path d="M47,266 q10,6 13,17" fill="none" stroke="#C49A78" stroke-width="2.6" stroke-linecap="round"></path><path d="M46,259 q-9,5 -11,14" fill="none" stroke="#C49A78" stroke-width="2.2" stroke-linecap="round"></path></g>
+    <g class="root" data-x="76" transform="rotate(-2.57 76 244)"><path d="M71,244 C70,268 80,286 78,304 C84,286 83,268 81,244 Z" fill="#CFA684"></path><path d="M77,274 q10,6 13,17" fill="none" stroke="#CFA684" stroke-width="2.6" stroke-linecap="round"></path><path d="M76,265 q-9,5 -11,14" fill="none" stroke="#CFA684" stroke-width="2.2" stroke-linecap="round"></path></g>
+    <g class="root" data-x="108" transform="rotate(-2.81 108 244)"><path d="M103,244 C102,259 112,271 110,282 C116,271 115,259 113,244 Z" fill="#C49A78"></path><path d="M109,263 q10,6 13,17" fill="none" stroke="#C49A78" stroke-width="2.6" stroke-linecap="round"></path><path d="M108,257 q-9,5 -11,14" fill="none" stroke="#C49A78" stroke-width="2.2" stroke-linecap="round"></path></g>
+    <g class="root" data-x="140" transform="rotate(-0.93 140 244)"><path d="M135,244 C134,270 144,289 142,308 C148,289 147,270 145,244 Z" fill="#CFA684"></path><path d="M141,276 q10,6 13,17" fill="none" stroke="#CFA684" stroke-width="2.6" stroke-linecap="round"></path><path d="M140,266 q-9,5 -11,14" fill="none" stroke="#CFA684" stroke-width="2.2" stroke-linecap="round"></path></g>
+    <g class="root" data-x="172" transform="rotate(1.66 172 244)"><path d="M167,244 C166,262 176,276 174,290 C180,276 179,262 177,244 Z" fill="#C49A78"></path><path d="M173,267 q10,6 13,17" fill="none" stroke="#C49A78" stroke-width="2.6" stroke-linecap="round"></path><path d="M172,260 q-9,5 -11,14" fill="none" stroke="#C49A78" stroke-width="2.2" stroke-linecap="round"></path></g>
+    <g class="root" data-x="204" transform="rotate(2.99 204 244)"><path d="M199,244 C198,267 208,285 206,302 C212,285 211,267 209,244 Z" fill="#CFA684"></path><path d="M205,273 q10,6 13,17" fill="none" stroke="#CFA684" stroke-width="2.6" stroke-linecap="round"></path><path d="M204,264 q-9,5 -11,14" fill="none" stroke="#CFA684" stroke-width="2.2" stroke-linecap="round"></path></g>
+    <g class="root" data-x="238" transform="rotate(2.06 238 244)"><path d="M233,244 C232,260 242,272 240,284 C246,272 245,260 243,244 Z" fill="#C49A78"></path><path d="M239,264 q10,6 13,17" fill="none" stroke="#C49A78" stroke-width="2.6" stroke-linecap="round"></path><path d="M238,258 q-9,5 -11,14" fill="none" stroke="#C49A78" stroke-width="2.2" stroke-linecap="round"></path></g>
+    <g class="root" data-x="270" transform="rotate(-0.43 270 244)"><path d="M265,244 C264,265 274,280 272,296 C278,280 277,265 275,244 Z" fill="#CFA684"></path><path d="M271,270 q10,6 13,17" fill="none" stroke="#CFA684" stroke-width="2.6" stroke-linecap="round"></path><path d="M270,262 q-9,5 -11,14" fill="none" stroke="#CFA684" stroke-width="2.2" stroke-linecap="round"></path></g>
+    <g class="root" data-x="298" transform="rotate(-2.59 298 244)"><path d="M293,244 C292,258 302,269 300,280 C306,269 305,258 303,244 Z" fill="#C49A78"></path><path d="M299,262 q10,6 13,17" fill="none" stroke="#C49A78" stroke-width="2.6" stroke-linecap="round"></path><path d="M298,257 q-9,5 -11,14" fill="none" stroke="#C49A78" stroke-width="2.2" stroke-linecap="round"></path></g>
+  </g>
+  <g id="funnelL" transform="rotate(-1.41 160 298)"><polygon points="148,292 172,292 166,308 154,308" fill="#fff" stroke="#D5D5D0"></polygon><rect x="156" y="306" width="8" height="3" fill="#EE8F87"></rect></g>
+  <g id="funnelR" transform="rotate(1.41 198 298)"><polygon points="186,292 210,292 204,308 192,308" fill="#fff" stroke="#D5D5D0"></polygon><rect x="194" y="306" width="8" height="3" fill="#EE8F87"></rect></g>
+  <!-- mechanisms on the main shaft -->
+  <circle cx="102" cy="300" r="5.5" fill="none" stroke="#D5D5D0" stroke-width="2"></circle>
+  <circle cx="230" cy="300" r="5.5" fill="none" stroke="#D5D5D0" stroke-width="2"></circle>
+
+  <!-- cam and follower (sways the flowers) -->
+  <rect id="followF" class="mech" x="62" y="250" width="4" height="31.8" fill="#fff" stroke="#D5D5D0"></rect>
+  <rect id="footF" class="mech" x="57" y="281.8" width="14" height="3.5" rx="1.7" fill="#fff" stroke="#D5D5D0"></rect>
+  <circle id="camF" class="mech" cx="61.0" cy="297.3" r="12" fill="#fff" stroke="#D5D5D0" stroke-width="1.6"></circle>
+  <circle id="camFHub" cx="61.0" cy="297.3" r="2.4" fill="#C29673"></circle>
+
+  <!-- cam and shaker plate (shakes the roots) -->
+  <rect id="followC" class="mech" x="126" y="256.5" width="4" height="30" fill="#fff" stroke="#D5D5D0"></rect>
+  <rect id="plateC" class="mech" x="114" y="252.5" width="28" height="4.5" rx="2" fill="#fff" stroke="#D5D5D0"></rect>
+  <circle id="camC" class="mech" cx="124.0" cy="299.5" r="13" fill="#fff" stroke="#D5D5D0" stroke-width="1.6"></circle>
+  <circle id="camHub" cx="124.0" cy="299.5" r="2.6" fill="#C29673"></circle>
+
+  <!-- crankshaft: crank throw, connecting rod and slider (pops the rabbit up) -->
+  <rect x="261" y="258" width="14" height="3" fill="#D5D5D0"></rect>
+  <rect x="261" y="270" width="14" height="3" fill="#D5D5D0"></rect>
+  <rect id="slider" class="mech" x="266" y="246" width="4" height="4.6" fill="#fff" stroke="#D5D5D0"></rect>
+  <circle id="crankDisc" class="mech" cx="268" cy="300" r="15" fill="#fff" stroke="#D5D5D0" stroke-width="1.6"></circle>
+  <line id="crankWeb" x1="268" y1="300" x2="264.6" y2="286.4" stroke="#D5D5D0" stroke-width="4" stroke-linecap="round"></line>
+  <line id="conRod" class="mech" x1="264.6" y1="286.4" x2="268" y2="250.6" stroke="#B9BCC2" stroke-width="3.2" stroke-linecap="round"></line>
+  <circle id="crankPin" cx="264.6" cy="286.4" r="3.6" fill="#C9A15A"></circle>
+  <circle id="sliderPin" cx="268" cy="250.6" r="3" fill="#C9A15A"></circle>
+
+  <!-- friction wheels: one turns the other by touching it -->
+  <g id="fric2" class="mech" transform="translate(298 280) rotate(-7301.0)"><circle r="8" fill="#E88CA0" stroke="#C96A80" stroke-width="2"></circle><line x1="-8" y1="0" x2="8" y2="0" stroke="#C96A80" stroke-width="2"></line><line x1="0" y1="-8" x2="0" y2="8" stroke="#C96A80" stroke-width="2"></line></g>
+  <g id="fric1" class="mech" transform="translate(298 300) rotate(4867.3)"><circle r="12" fill="#E88CA0" stroke="#C96A80" stroke-width="2"></circle><circle r="6" fill="#F2A9B8"></circle><line x1="-12" y1="0" x2="12" y2="0" stroke="#C96A80" stroke-width="2"></line><line x1="0" y1="-12" x2="0" y2="12" stroke="#C96A80" stroke-width="2"></line></g>
+  <g id="worms" fill="none" stroke-linecap="round" transform="translate(0 0.4)">
+    <path d="M52,358 C40,342 62,332 50,316 C46,308 52,302 54,298" stroke="#EFA3AE" stroke-width="11"></path>
+    <path d="M52,358 C40,342 62,332 50,316 C46,308 52,302 54,298" stroke="#B96A70" stroke-width="11" stroke-dasharray="1.6 7.4" stroke-linecap="butt"></path>
+    <path d="M74,358 C68,346 82,340 76,326" stroke="#EFA3AE" stroke-width="10"></path>
+    <path d="M74,358 C68,346 82,340 76,326" stroke="#B96A70" stroke-width="10" stroke-dasharray="1.6 7.4" stroke-linecap="butt"></path>
+  </g>
+  <g fill="#1D1D1D" stroke="#1D1D1D" stroke-width="1.2" stroke-linecap="round">
+    <circle cx="116" cy="352" r="3.6"></circle><circle cx="123" cy="350" r="3"></circle><circle cx="130" cy="352" r="3.8"></circle>
+    <path d="M114,354 l-3,4 M120,355 l-1,5 M127,355 l1,5 M133,354 l3,4" fill="none"></path>
+    <path d="M112,349 q-6,-6 -2,-10 M113,350 q-8,-2 -8,-8" fill="none"></path>
+  </g>
+  <rect x="258" y="338" width="9" height="18" fill="#F2DDB5"></rect>
+  <ellipse cx="262.5" cy="338" rx="9" ry="9.5" fill="#F2C15A"></ellipse>
+  <rect x="283" y="342" width="9" height="14" fill="#F2E1BE"></rect>
+  <path d="M274,343 a13.5,12 0 0 1 27,0 z" fill="#EE8F87"></path>
+  <g fill="#F7E7C6"><circle cx="282" cy="337" r="2.2"></circle><circle cx="290" cy="334" r="2.4"></circle><circle cx="294" cy="340" r="1.9"></circle><circle cx="286" cy="341" r="1.6"></circle></g>
+
+  <!-- greenhouse: glass, plants, frame, sign -->
+  <rect x="58" y="96" width="130" height="114" fill="#DDEFF8" fill-opacity=".6"></rect>
+  <polygon points="50,100 123,44 196,100" fill="#DDEFF8" fill-opacity=".6"></polygon>
+  <g fill="#8FC06C">
+    <ellipse cx="80" cy="116" rx="9" ry="7"></ellipse><ellipse cx="166" cy="118" rx="9" ry="7"></ellipse>
+    <path d="M132,208 q-6,-26 -2,-44 q6,16 4,44 z"></path><path d="M138,208 q2,-30 12,-40 q-2,24 -6,40 z"></path>
+  </g>
+  <g fill="#D9A877"><rect x="72" y="122" width="16" height="6" rx="2"></rect><rect x="158" y="124" width="16" height="6" rx="2"></rect></g>
+  <g fill="none" stroke="#7DAF5E" stroke-width="2.4" stroke-linecap="round">
+    <path d="M80,114 q-8,-9 -13,-4 M80,114 q-1,-13 5,-14 M80,114 q8,-7 13,-1"></path>
+    <path d="M166,116 q-8,-9 -13,-4 M166,116 q-1,-13 5,-14 M166,116 q8,-7 13,-1"></path>
+  </g>
+  <g>
+    <rect x="160" y="158" width="26" height="50" fill="#E3C79C" fill-opacity=".5"></rect>
+    <g stroke="#B98E72" stroke-width="1.1" stroke-opacity=".8">
+      <line x1="160" y1="170" x2="186" y2="170"></line><line x1="160" y1="182" x2="186" y2="182"></line><line x1="160" y1="194" x2="186" y2="194"></line>
+      <line x1="168" y1="158" x2="168" y2="208"></line><line x1="177" y1="158" x2="177" y2="208"></line>
+    </g>
+  </g>
+  <line x1="123" y1="158" x2="123" y2="208" stroke="#D2B585" stroke-width="2.6"></line>
+  <g id="butterfly" transform="translate(0 1.9)">
+    <g id="butterflyWings" transform="translate(123 148) scale(0.96 1) translate(-123 -148)">
+      <ellipse cx="114" cy="142" rx="8.5" ry="9.5" fill="#EBA08F" transform="rotate(-28 114 142)"></ellipse>
+      <ellipse cx="132" cy="142" rx="8.5" ry="9.5" fill="#EBA08F" transform="rotate(28 132 142)"></ellipse>
+      <ellipse cx="116" cy="154" rx="6" ry="6.5" fill="#F3C7A2" transform="rotate(20 116 154)"></ellipse>
+      <ellipse cx="130" cy="154" rx="6" ry="6.5" fill="#F3C7A2" transform="rotate(-20 130 154)"></ellipse>
+      <circle cx="113" cy="141" r="2" fill="#FBEBDD"></circle><circle cx="133" cy="141" r="2" fill="#FBEBDD"></circle>
+      <circle cx="116" cy="153" r="1.4" fill="#FBEBDD"></circle><circle cx="130" cy="153" r="1.4" fill="#FBEBDD"></circle>
+    </g>
+    <ellipse cx="123" cy="148" rx="1.8" ry="10" fill="#5A3B2B"></ellipse>
+    <path d="M122,138 q-3,-7 -6,-8 M124,138 q3,-7 6,-8" fill="none" stroke="#5A3B2B" stroke-width="1.1" stroke-linecap="round"></path>
+  </g>
+  <g stroke="#B98E72" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <rect x="58" y="96" width="130" height="114"></rect>
+    <polyline points="50,100 123,44 196,100"></polyline>
+    <line x1="123" y1="46" x2="90" y2="98"></line><line x1="123" y1="46" x2="156" y2="98"></line>
+    <line x1="90" y1="98" x2="90" y2="210" stroke-width="3"></line><line x1="156" y1="98" x2="156" y2="210" stroke-width="3"></line>
+    <line x1="58" y1="140" x2="188" y2="140" stroke-width="3"></line>
+  </g>
+  <ellipse cx="123" cy="76" rx="26" ry="11.5" fill="#FBE29A" stroke="#A9C76A" stroke-width="2.2"></ellipse>
+  <text x="123" y="79" font-family="Figtree, Helvetica Neue, Arial, sans-serif" font-size="7.2" font-weight="700" text-anchor="middle" fill="#6F6330">GREEN HOUSE</text>
+  <g fill="#94C27A"><polygon points="123,94 110,87 110,101"></polygon><polygon points="123,94 136,87 136,101"></polygon><circle cx="123" cy="94" r="3" fill="#79A960"></circle></g>
+  <g fill="#ABD68C"><ellipse cx="62" cy="106" rx="4" ry="2.4" transform="rotate(-30 62 106)"></ellipse><ellipse cx="190" cy="106" rx="4" ry="2.4" transform="rotate(30 190 106)"></ellipse><ellipse cx="96" cy="70" rx="4" ry="2.4" transform="rotate(-40 96 70)"></ellipse><ellipse cx="152" cy="68" rx="4" ry="2.4" transform="rotate(40 152 68)"></ellipse></g>
+  <g fill="none" stroke="#7DAF5E" stroke-width="2.2" stroke-linecap="round">
+    <path d="M58,98 q-7,14 0,27 q7,13 0,27 q-7,14 0,27 q7,11 0,28"></path>
+    <path d="M188,100 q7,13 0,26 q-7,13 0,26 q7,13 0,26"></path>
+    <path d="M52,100 q8,-4 12,-16 q6,-8 12,-12 q8,-4 12,-14"></path>
+    <path d="M194,100 q-8,-4 -12,-16 q-6,-8 -12,-12"></path>
+  </g>
+  <g fill="#ABD68C">
+    <ellipse cx="52" cy="112" rx="4.6" ry="2.5" transform="rotate(-50 52 112)"></ellipse><ellipse cx="65" cy="138" rx="4.6" ry="2.5" transform="rotate(35 65 138)"></ellipse>
+    <ellipse cx="51" cy="166" rx="4.6" ry="2.5" transform="rotate(-45 51 166)"></ellipse><ellipse cx="65" cy="192" rx="4.6" ry="2.5" transform="rotate(30 65 192)"></ellipse>
+    <ellipse cx="195" cy="114" rx="4.6" ry="2.5" transform="rotate(45 195 114)"></ellipse><ellipse cx="181" cy="140" rx="4.6" ry="2.5" transform="rotate(-30 181 140)"></ellipse>
+    <ellipse cx="195" cy="166" rx="4.6" ry="2.5" transform="rotate(40 195 166)"></ellipse>
+    <ellipse cx="70" cy="86" rx="4.6" ry="2.5" transform="rotate(-35 70 86)"></ellipse><ellipse cx="86" cy="64" rx="4.6" ry="2.5" transform="rotate(-40 86 64)"></ellipse>
+    <ellipse cx="176" cy="88" rx="4.6" ry="2.5" transform="rotate(35 176 88)"></ellipse><ellipse cx="160" cy="66" rx="4.6" ry="2.5" transform="rotate(40 160 66)"></ellipse>
+  </g>
+
+  <!-- bushes, grass -->
+  <ellipse cx="238" cy="199" rx="19" ry="12" fill="#9CCB78"></ellipse>
+  <ellipse cx="256" cy="203" rx="14" ry="9" fill="#B6DC94"></ellipse>
+  <g fill="#EE8F87"><circle cx="232" cy="196" r="1.8"></circle><circle cx="242" cy="201" r="1.8"></circle><circle cx="246" cy="194" r="1.8"></circle></g>
+
+  <!-- rabbit on its post -->
+  <rect x="263" y="168" width="11" height="40" fill="#F7F7F4" stroke="#E1E1DC"></rect>
+  <g id="rabbit" transform="translate(0 -13.7)">
+    <ellipse cx="268" cy="163" rx="10" ry="7.5" fill="#fff" stroke="#E2DCDF"></ellipse>
+    <circle cx="277" cy="155" r="6" fill="#fff" stroke="#E2DCDF"></circle>
+    <ellipse cx="274" cy="144" rx="2.6" ry="8" fill="#fff" stroke="#E2DCDF"></ellipse><ellipse cx="274" cy="144" rx="1.2" ry="5.5" fill="#F2B8C6"></ellipse>
+    <ellipse cx="281" cy="145" rx="2.6" ry="8" fill="#fff" stroke="#E2DCDF" transform="rotate(10 281 145)"></ellipse>
+    <circle cx="279" cy="154" r="1" fill="#555"></circle>
+  </g>
+
+  <!-- bee on its stem -->
+  <rect x="304" y="152" width="3" height="56" fill="#E5CFA0"></rect>
+  <g id="bee" transform="translate(0 1.0)">
+    <ellipse cx="305.5" cy="146" rx="10" ry="6.5" fill="#F7D66E"></ellipse>
+    <ellipse cx="302" cy="146" rx="1.8" ry="6.4" fill="#2B2B2B"></ellipse><ellipse cx="308" cy="146" rx="1.8" ry="6" fill="#2B2B2B"></ellipse>
+    <circle cx="315" cy="145" r="4" fill="#2B2B2B"></circle>
+    <g id="wings" transform="translate(305 137) scale(1 0.52) translate(-305 -137)"><ellipse cx="302" cy="136" rx="5" ry="8" fill="#fff" fill-opacity=".92" stroke="#D9D9D9" transform="rotate(-14 302 136)"></ellipse><ellipse cx="309" cy="137" rx="4.5" ry="7.5" fill="#fff" fill-opacity=".92" stroke="#D9D9D9" transform="rotate(12 309 137)"></ellipse></g>
+  </g>
+
+  <!-- pots and flowers -->
+  <g id="pinkFlower" transform="rotate(-3.33 42 196)">
+    <line x1="42" y1="196" x2="42" y2="150" stroke="#86BC6C" stroke-width="4.5" stroke-linecap="round"></line>
+    <g transform="translate(42 146)"><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(60)"></ellipse><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(120)"></ellipse><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(180)"></ellipse><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(240)"></ellipse><ellipse cx="0" cy="-8" rx="4.8" ry="8.5" fill="#F5A9C9" transform="rotate(300)"></ellipse><circle r="5" fill="#F6D056"></circle></g>
+  </g>
+  <g id="blueFlower" transform="rotate(5.00 70 202)">
+    <line x1="70" y1="202" x2="70" y2="164" stroke="#86BC6C" stroke-width="4.5" stroke-linecap="round"></line>
+    <g transform="translate(70 160)"><ellipse cx="0" cy="-8" rx="5" ry="8.5" fill="#93B5E6" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-8" rx="5" ry="8.5" fill="#93B5E6" transform="rotate(72)"></ellipse><ellipse cx="0" cy="-8" rx="5" ry="8.5" fill="#93B5E6" transform="rotate(144)"></ellipse><ellipse cx="0" cy="-8" rx="5" ry="8.5" fill="#93B5E6" transform="rotate(216)"></ellipse><ellipse cx="0" cy="-8" rx="5" ry="8.5" fill="#93B5E6" transform="rotate(288)"></ellipse><circle r="4.6" fill="#F6D056"></circle></g>
+  </g>
+  <rect x="30" y="194" width="26" height="18" rx="2" fill="#F3C64F"></rect>
+  <ellipse cx="43" cy="194" rx="13" ry="3" fill="#BF8F6E"></ellipse>
+  <rect x="59" y="200" width="22" height="13" rx="2" fill="#F3B48C"></rect>
+  <ellipse cx="70" cy="200" rx="11" ry="2.8" fill="#BF8F6E"></ellipse>
+  <polygon points="96,208 99,194 102,207 105,192 108,207 111,196 114,208" fill="#A3D38C"></polygon><polygon points="122,208 125,194 128,207 131,192 134,207 137,196 140,208" fill="#93C77E"></polygon><polygon points="196,208 199,194 202,207 205,192 208,207 211,196 214,208" fill="#A3D38C"></polygon><polygon points="238,208 241,194 244,207 247,192 250,207 253,196 256,208" fill="#93C77E"></polygon><polygon points="284,208 287,194 290,207 293,192 296,207 299,196 302,208" fill="#A3D38C"></polygon><polygon points="304,208 307,194 310,207 313,192 316,207 319,196 322,208" fill="#93C77E"></polygon>
+
+  <!-- garden fork and shovel -->
+  <g>
+    <rect x="86" y="184" width="4.4" height="12" rx="1.6" fill="#EE8F87"></rect>
+    <rect x="87.6" y="195" width="1.4" height="9" fill="#9AA0A6"></rect>
+    <path d="M83,204 h8.4 v6 M83,204 v6 M87.2,204 v6" fill="none" stroke="#9AA0A6" stroke-width="1.5" stroke-linecap="round"></path>
+    <rect x="95" y="190" width="2.6" height="14" fill="#C29673"></rect>
+    <path d="M92.6,204 h7.4 q0,7 -3.7,8 q-3.7,-1 -3.7,-8 z" fill="#9AA0A6"></path>
+  </g>
+  <!-- girl -->
+  <rect x="206" y="190" width="5.5" height="18" fill="#3A3A40"></rect><rect x="214" y="190" width="5.5" height="18" fill="#3A3A40"></rect>
+  <rect x="204" y="168" width="18" height="25" rx="3" fill="#7EC0B5"></rect>
+  <rect x="207" y="173" width="12" height="20" fill="#F2A07D"></rect>
+  <path d="M203,158 q-2,10 3,14 h12 q4,-6 2,-14 z" fill="#7A4A2E"></path>
+  <circle cx="212" cy="160" r="8" fill="#F2CDAE"></circle>
+  <path d="M203,159 q9,-14 18,0 z" fill="#EE8F87"></path>
+  <rect x="198" y="158" width="14" height="3.4" rx="1.5" fill="#DC7C74"></rect>
+  <circle cx="208" cy="162" r="1" fill="#333"></circle>
+  <g id="arm" transform="rotate(-8.66 209 174)">
+    <line x1="209" y1="174" x2="188" y2="181" stroke="#7EC0B5" stroke-width="5.5" stroke-linecap="round"></line>
+    <circle cx="187" cy="181" r="3" fill="#F2CDAE"></circle>
+    <rect x="171" y="176" width="17" height="13" rx="2.5" fill="#B7BCC4" stroke="#8E949C"></rect>
+    <path d="M186,176 q7,-5 7,3" fill="none" stroke="#8E949C" stroke-width="2"></path>
+    <line x1="171" y1="181" x2="160" y2="172" stroke="#B7BCC4" stroke-width="3.2" stroke-linecap="round"></line>
+    <ellipse cx="158.5" cy="171" rx="3.6" ry="2.4" fill="#8E949C" transform="rotate(-35 158.5 171)"></ellipse>
+  </g>
+  <g id="drops" fill="#9FD3F2"><circle r="1.9" cx="139.6" cy="193.7" opacity="0.37"></circle><circle r="1.9" cx="134.6" cy="203.6" opacity="0.20"></circle><circle r="1.9" cx="129.6" cy="215.8" opacity="0.03"></circle><circle r="1.9" cx="154.6" cy="178.9" opacity="0.87"></circle><circle r="1.9" cx="149.6" cy="181.4" opacity="0.70"></circle><circle r="1.9" cx="144.6" cy="186.3" opacity="0.53"></circle></g>
+
+  <!-- crank on the right -->
+  <g id="wheel" transform="translate(352 300) rotate(4867.3)">
+    <circle r="24" fill="#E88CA0" stroke="#C96A80" stroke-width="3"></circle>
+    <circle r="14" fill="#F2A9B8"></circle>
+    <line x1="-24" y1="0" x2="24" y2="0" stroke="#C96A80" stroke-width="2.5"></line><line x1="0" y1="-24" x2="0" y2="24" stroke="#C96A80" stroke-width="2.5"></line>
+  </g>
+  <line id="crankArm" x1="352" y1="300" x2="322.2458014281304" y2="296.1675507380069" stroke="#E8D2A0" stroke-width="4" stroke-linecap="round"></line>
+  <g id="flag" transform="translate(322.2 296.2)"><rect x="-10" y="2" width="20" height="30" fill="#CDE9B4" stroke="#93C68C" stroke-width="2"></rect><circle r="3.2" fill="#E8D2A0"></circle></g>
+  <g id="markers" class="markers" aria-hidden="true">
+    <g><polyline class="leader" points="268,300 253,262 238,262"></polyline><circle class="dot" cx="268" cy="300" r="2.6"></circle><rect class="tag" x="226" y="255" width="24" height="13" rx="2"></rect><text x="238" y="265" text-anchor="middle">[1]</text></g>
+    <g><polyline class="leader" points="61,297 72,262 84,262"></polyline><circle class="dot" cx="61" cy="297" r="2.6"></circle><rect class="tag" x="72" y="255" width="24" height="13" rx="2"></rect><text x="84" y="265" text-anchor="middle">[2]</text></g>
+    <g><polyline class="leader" points="124,300 137,262 150,262"></polyline><circle class="dot" cx="124" cy="300" r="2.6"></circle><rect class="tag" x="138" y="255" width="24" height="13" rx="2"></rect><text x="150" y="265" text-anchor="middle">[3]</text></g>
+    <g><polyline class="leader" points="298,290 310,252 322,252"></polyline><circle class="dot" cx="298" cy="290" r="2.6"></circle><rect class="tag" x="310" y="245" width="24" height="13" rx="2"></rect><text x="322" y="255" text-anchor="middle">[4]</text></g>
+    <g><polyline class="leader" points="352,300 375,262 398,262"></polyline><circle class="dot" cx="352" cy="300" r="2.6"></circle><rect class="tag" x="386" y="255" width="24" height="13" rx="2"></rect><text x="398" y="265" text-anchor="middle">[5]</text></g>
+  </g>
+</svg>
+          </div>
+          <div class="scene-controls">
+            <button class="chip" id="mech-toggle" type="button" aria-haspopup="dialog">Show the mechanisms</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <dialog id="mechpop" class="popup mechpop" aria-label="How the automaton moves">
+      <button class="popup-close" type="button" aria-label="Close">×</button>
+      <div class="mech-stage">
+        <div class="popup-content mech-card">
+          <div class="poster mech-figure" id="mech-diagram"></div>
+          <ol class="mech-legend" id="mech-legend">
+            <li><strong>Crankshaft:</strong> a crank on the shaft pushes a connecting rod and slider, which pops the rabbit up.</li>
+            <li><strong>Cam and follower:</strong> an off-center disc lifts a rod, which sways the flowers.</li>
+            <li><strong>Cam and shaker:</strong> a second cam jiggles a plate under the roots. The rocking funnels are shakers too.</li>
+            <li><strong>Friction wheels:</strong> one wheel turns the other just by touching it.</li>
+            <li><strong>Hand crank:</strong> turning it drives the shaft and everything on it.</li>
+          </ol>
+        </div>
+      </div>
+    </dialog>
     <section id="education" class="education projects">
       <div class="section-head">
         <span class="label" aria-hidden="true">[ 05 ]</span>

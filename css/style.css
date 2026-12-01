@@ -266,6 +266,8 @@ html:not(.story-on) .frame-name { text-align: initial; }
 
 /* pinned mode */
 html.story-on .story { height: calc(var(--frames, 7) * 75svh + 100svh); }
+html.story-on .intro-story { margin-bottom: -50svh; }   /* the work slides up over the parting clouds */
+html.story-on #work { position: relative; z-index: 1; }
 html.story-on .story-stage { position: sticky; top: var(--bar-h, 0px); height: calc(100svh - var(--bar-h, 0px)); display: block; padding: 0; overflow: visible; }
 html.story-on .story-visual {
   --vw: min(40vw, 58svh, 500px);
@@ -519,6 +521,15 @@ body:not(.editing) .project.is-collapsed .proj-summary {
 .proj-toggle:hover { background: color-mix(in srgb, var(--sec, var(--tint-matcha)) 70%, transparent); }
 body.editing .proj-toggle, .project.is-page .proj-toggle { display: none; }
 @media (prefers-reduced-motion: reduce) { body:not(.editing) .project.is-collapsed { transition: none; } }
+
+/* ---------- separate pages: home (clouds, then the work), About, Contact ----------
+   js/main.js adds html.views-on and sets body.view-about / body.view-contact.
+   Without JavaScript, and while editing, everything shows on one page. */
+html.views-on body:not(.editing) #about, html.views-on body:not(.editing) #contact { display: none; }
+html.views-on body.view-about:not(.editing) #top > :not(#about),
+html.views-on body.view-contact:not(.editing) #top > :not(#contact) { display: none; }
+html.views-on body.view-about:not(.editing) #about { display: block; }
+html.views-on body.view-contact:not(.editing) #contact { display: block; min-height: calc(100svh - var(--bar-h, 0px) - 6rem); padding-top: clamp(3rem, 10vw, 6rem); }
 
 /* ---------- a project on its own page ----------
    Everything but the open project is hidden. Its parts are laid out as:

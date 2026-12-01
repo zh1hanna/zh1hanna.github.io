@@ -117,75 +117,85 @@
     if (!reducedMotion) requestAnimationFrame(tick);   // with reduced motion: one still pose
   })();
 
-  /* ---------- scroll story ----------
-     The intro is a tall block with a pinned stage. As you scroll through it,
-     each .story-frame fades, un-blurs and rises into place, then drifts out
-     as the next one arrives; the automaton "wakes up" (sharpens and grows) and
-     scrolling turns its crank, which drives every mechanism. Off for reduced motion and without JS. */
+  /* ---------- scroll stories ----------
+     Two tall blocks with a pinned stage:
+     - home (#story): the ID card over real clouds. Scrolling parts the clouds,
+       the card floats away, and the work below scrolls into view.
+     - About (#about-story): each .story-frame fades, un-blurs and rises into
+       place beside the automaton, and scrolling turns its crank, which drives
+       every mechanism.
+     Off for reduced motion and without JS (both become ordinary stacked layouts). */
   (function () {
-    var story = document.getElementById('story');
-    if (!story || !window.requestAnimationFrame) return;
+    var stories = Array.prototype.slice.call(document.querySelectorAll('.story'));
+    if (!stories.length || !window.requestAnimationFrame) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var frames = Array.prototype.slice.call(story.querySelectorAll('.story-frame'));
-    var visual = story.querySelector('.story-visual');
-    var realLayer = story.querySelector('.real-layer');
-    var N = frames.length, TURNS = 6, target = 0, current = 0, raf = null, on = false;
-
+    var TURNS = 6, on = false, raf = null, last = 0;
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     function ease(t) { t = clamp(t); return t * t * (3 - 2 * t); }          // smoothstep
 
-    function measure() {
-      var r = story.getBoundingClientRect(), span = story.offsetHeight - window.innerHeight;
-      target = span > 0 ? clamp(-r.top / span) : 0;
-    }
+    var S = stories.map(function (story) {
+      var frames = Array.prototype.slice.call(story.querySelectorAll('.story-frame'));
+      return { el: story, frames: frames, visual: story.querySelector('.story-visual'), real: story.querySelector('.real-layer'),
+               intro: !!story.querySelector('.real-layer'), target: 0, current: 0 };
+    });
 
-    function paint(p) {
-      var pos = p * (N - 0.5);                     // which frame we are on (fractional)
-      frames.forEach(function (f, i) {
-        var t = pos - i + 0.5;                     // 0..1 is this frame's turn
+    function measure(s) {
+      var r = s.el.getBoundingClientRect(), span = s.el.offsetHeight - window.innerHeight;
+      s.target = span > 0 && s.el.offsetParent ? clamp(-r.top / span) : 0;
+    }
+    function fade(f, inn, out) {
+      var o = inn * (1 - out);
+      f.style.setProperty('--o', o.toFixed(3));
+      f.style.setProperty('--y', ((1 - inn) * 36 - out * 36).toFixed(1) + 'px');
+      f.style.setProperty('--b', ((1 - o) * 8).toFixed(2) + 'px');
+      f.classList.toggle('is-off', o < 0.02);
+    }
+    function paint(s) {
+      var p = s.current;
+      if (s.intro) {
+        // the clouds part to either side and drift toward you while the card floats up and fades;
+        // halfway through, the work starts sliding up into the gap (see .intro-story in the CSS)
+        s.el.style.setProperty('--part', ease(p / 0.7).toFixed(4));
+        s.frames.forEach(function (f) { fade(f, 1, ease((p - 0.15) / 0.45)); });
+        var realO = 1 - ease((p - 0.6) / 0.4);   // the sky fades as the work slides up over it
+        s.el.style.setProperty('--real-o', realO.toFixed(3));
+        if (s.real) s.real.classList.toggle('is-off', realO < 0.01);
+        return;
+      }
+      var N = s.frames.length, pos = p * (N - 0.5);   // which frame we are on (fractional)
+      s.frames.forEach(function (f, i) {
+        var t = pos - i + 0.5;                       // 0..1 is this frame's turn
         // short fades at each hand-over, so the stage is only empty for a moment between frames
-        var inn = i === 0 ? 1 : ease(t / 0.2);
-        var out = i === N - 1 ? 0 : ease((t - 0.8) / 0.2);
-        var o = inn * (1 - out);
-        f.style.setProperty('--o', o.toFixed(3));
-        f.style.setProperty('--y', ((1 - inn) * 36 - out * 36).toFixed(1) + 'px');
-        f.style.setProperty('--b', ((1 - o) * 8).toFixed(2) + 'px');
-        f.classList.toggle('is-off', o < 0.02);
+        fade(f, i === 0 ? 1 : ease(t / 0.2), i === N - 1 ? 0 : ease((t - 0.8) / 0.2));
       });
-      // opening scene: the name card floats up and fades (frame loop above) while the real
-      // clouds part to either side and drift toward you
-      var part = ease(pos / 0.8);
-      story.style.setProperty('--part', part.toFixed(4));
-      // the whole real-life layer belongs to the name scene, so it fades once the clouds have parted
-      var realO = 1 - ease((pos - 0.5) / 0.4);
-      story.style.setProperty('--real-o', realO.toFixed(3));
-      if (realLayer) realLayer.classList.toggle('is-off', realO < 0.01);
-      // the automaton appears through the gap in the clouds, sharpening and growing
-      var wake = ease((pos - 0.3) / 0.55);
-      visual.style.setProperty('--vs', (0.82 + 0.18 * wake).toFixed(3));
-      visual.style.setProperty('--vb', ((1 - wake) * 5).toFixed(2) + 'px');
-      visual.style.setProperty('--vo', wake.toFixed(3));
-      // scrolling turns the crank: about one full turn per screen of scrolling,
-      // forwards going down and backwards going up (eased along with the story)
-      if (window.automatonSetAngle) window.automatonSetAngle(1.0 + p * TURNS * 2 * Math.PI);
+      if (s.visual) {   // the automaton sharpens and grows as you start scrolling
+        var wake = ease(0.7 + pos / 0.4);
+        s.visual.style.setProperty('--vs', (0.82 + 0.18 * wake).toFixed(3));
+        s.visual.style.setProperty('--vb', ((1 - wake) * 5).toFixed(2) + 'px');
+        s.visual.style.setProperty('--vo', wake.toFixed(3));
+        // scrolling turns the crank, forwards going down and backwards going up
+        if (window.automatonSetAngle && s.el.offsetParent) window.automatonSetAngle(1.0 + p * TURNS * 2 * Math.PI);
+      }
     }
-
-    var last = 0;
     function loop(now) {
-      var dt = last ? Math.min((now - last) / 1000, 0.1) : 1 / 60; last = now;
-      current += (target - current) * (1 - Math.exp(-dt * 8));   // ease toward the scroll position (same feel at any frame rate)
-      if (Math.abs(target - current) < 0.0002) current = target;
-      paint(current);
-      if (current === target) { raf = null; last = 0; } else raf = requestAnimationFrame(loop);
+      var dt = last ? Math.min((now - last) / 1000, 0.1) : 1 / 60, busy = false; last = now;
+      S.forEach(function (s) {
+        s.current += (s.target - s.current) * (1 - Math.exp(-dt * 8));   // ease toward the scroll position
+        if (Math.abs(s.target - s.current) < 0.0002) s.current = s.target; else busy = true;
+        paint(s);
+      });
+      if (busy) raf = requestAnimationFrame(loop); else { raf = null; last = 0; }
     }
-    function kick() { measure(); if (!raf) raf = requestAnimationFrame(loop); }
+    function kick() { S.forEach(measure); if (!raf) raf = requestAnimationFrame(loop); }
+    // jump straight to the current scroll position (used when a page view changes)
+    window.storyReset = function () { if (!on) return; S.forEach(function (s) { measure(s); s.current = s.target; paint(s); }); };
 
     function enable() {
       on = true;
       document.documentElement.classList.add('story-on');
-      story.style.setProperty('--frames', N);
+      S.forEach(function (s) { s.el.style.setProperty('--frames', s.intro ? 1.3 : s.frames.length); });
       if (window.automatonScrollDrive) window.automatonScrollDrive(true);
-      measure(); current = target; paint(current);
+      window.storyReset();
       window.addEventListener('scroll', kick, { passive: true });
       window.addEventListener('resize', kick);
     }
@@ -194,22 +204,22 @@
       document.documentElement.classList.remove('story-on');
       if (window.automatonScrollDrive) window.automatonScrollDrive(false);
       window.removeEventListener('scroll', kick); window.removeEventListener('resize', kick);
-      frames.concat([visual, story]).forEach(function (el) { el.removeAttribute('style'); el.classList.remove('is-off'); });
+      S.forEach(function (s) {
+        s.frames.concat([s.visual, s.el]).forEach(function (el) { if (el) { el.removeAttribute('style'); el.classList.remove('is-off'); } });
+      });
     }
-    window.storyRepaint = function () { if (on) paint(current); };
     function sync() { if (reduce.matches) { if (on) disable(); } else if (!on) enable(); }
     if (reduce.addEventListener) reduce.addEventListener('change', sync);
     sync();
 
-    // the scroll position at which frame i is fully in view
-    function frameY(i) {
-      var span = story.offsetHeight - window.innerHeight;
-      return story.getBoundingClientRect().top + window.pageYOffset + span * (i / (N - 0.5));
-    }
-    // keyboard users: focusing something in a hidden frame scrolls the story to that frame
-    story.addEventListener('focusin', function (e) {
-      if (!on) return;
-      var f = e.target.closest('.story-frame'); if (f) window.scrollTo(0, frameY(frames.indexOf(f)));
+    // keyboard users: focusing something in a hidden frame scrolls its story to that frame
+    S.forEach(function (s) {
+      s.el.addEventListener('focusin', function (e) {
+        if (!on || s.intro) return;
+        var f = e.target.closest('.story-frame'); if (!f) return;
+        var span = s.el.offsetHeight - window.innerHeight, N = s.frames.length;
+        window.scrollTo(0, s.el.getBoundingClientRect().top + window.pageYOffset + span * (s.frames.indexOf(f) / (N - 0.5)));
+      });
     });
   })();
 
@@ -322,9 +332,7 @@
     window.addEventListener('resize', setHeight);
     if (window.ResizeObserver) new ResizeObserver(setHeight).observe(bar);
     var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
-    var map = links.map(function (a) { return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) }; })
-      .filter(function (x) { return x.el; });
-    if (!('IntersectionObserver' in window) || !map.length) return;
+    function link(id) { return nav.querySelector('a[href="#' + id + '"]'); }
     function activate(a) {
       links.forEach(function (l) { l.classList.toggle('is-active', l === a); });
       if (a && nav.scrollWidth > nav.clientWidth) {            // keep the active tab in view on phones
@@ -332,32 +340,24 @@
         if (left < nav.scrollLeft || right > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: left - 16, behavior: 'smooth' });
       }
     }
-    var seen = {}, held = null, holdTimer = null, home = document.getElementById('top');
-    function atBottom() { return window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4; }
+    // About and Contact light up on their own pages (About also in the scrapbook);
+    // Work lights up on a project page, and on the home page once the work is in view
+    var home = document.getElementById('top'), work = document.getElementById('work'), queued = false;
     function update() {
-      if (held) return;                                       // a tab was just clicked: keep it lit until the page settles
-      var hit = null;
-      if (home && home.hidden) { activate(null); return; }    // scrapbook view: only "For fun" (aria-current) is lit
-      if (atBottom()) hit = map[map.length - 1];              // the last section is short and never reaches the middle band
-      else map.forEach(function (x) { if (seen[x.el.id]) hit = hit || x; });
-      activate(hit ? hit.a : null);
+      queued = false;
+      var c = document.body.classList, a = null;
+      if ((home && home.hidden) || c.contains('view-about')) a = link('about');
+      else if (c.contains('view-contact')) a = link('contact');
+      else if (c.contains('project-page')) a = link('work');
+      else if (work && work.getBoundingClientRect().top < window.innerHeight * 0.5) a = link('work');
+      activate(a);
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
-      update();
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    map.forEach(function (x) { io.observe(x.el); });
-    // light the clicked tab straight away, and hold it while the page glides there
-    nav.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || links.indexOf(a) < 0) return;
-      held = a; activate(a);
-      clearTimeout(holdTimer); holdTimer = setTimeout(release, 1500);
-    });
-    function release() { held = null; update(); }
-    window.addEventListener('scroll', function () {
-      if (held) { clearTimeout(holdTimer); holdTimer = setTimeout(release, 250); }   // release once scrolling stops
-      else if (atBottom()) update();
-    }, { passive: true });
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    new MutationObserver(queue).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    if (home) new MutationObserver(queue).observe(home, { attributes: true, attributeFilter: ['hidden'] });
+    update();
   })();
 
   (function () {
@@ -365,6 +365,7 @@
     var scrapbook = document.getElementById('scrapbook-view');
     var navScrap = document.getElementById('nav-hobbies');
     var TITLE_HOME = document.title;
+    document.documentElement.classList.add('views-on');
     var flip = null;
     var bookUpdate = function () {};
 
@@ -488,9 +489,15 @@
           catch (err) { bookFailed = true; showList(true, 'The flip book could not start in this browser, so all the spreads are shown below.'); }
         } else if (flip) { bookUpdate(); setTimeout(bookUpdate, 150); }
       } else {
-        if (window.projectRoute && window.projectRoute(id)) return;   // a project opens on its own page
+        // the home page (clouds, then the work), About and Contact are separate pages
         var el = id && id !== 'edit' && id !== 'top' ? document.getElementById(id) : null;
-        if (el) el.scrollIntoView(); else if (!id || id === 'top') window.scrollTo(0, 0);
+        var view = el && el.closest('#about') ? 'about' : el && el.closest('#contact') ? 'contact' : 'home';
+        document.body.classList.toggle('view-about', view === 'about');
+        document.body.classList.toggle('view-contact', view === 'contact');
+        if (window.projectRoute && window.projectRoute(id)) return;   // a project opens on its own page
+        document.title = view === 'about' ? 'About | Zhihanna Liu' : view === 'contact' ? 'Contact | Zhihanna Liu' : TITLE_HOME;
+        if (!el || id === 'about' || id === 'contact') window.scrollTo(0, 0); else el.scrollIntoView();
+        if (window.storyReset) window.storyReset();
       }
     }
     // Links inside the page are handled here instead of by the browser, so they also work in

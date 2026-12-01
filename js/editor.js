@@ -23,7 +23,7 @@
   function downloadPage() {
     var copy = document.documentElement.cloneNode(true);
     Array.prototype.forEach.call(copy.querySelectorAll('.edit-bar, .edit-ui, .proj-toggle, .proj-side, .proj-kicker, .proj-next'), function (n) { n.remove(); });
-    ['is-collapsed', 'is-page', 'project-page', 'proj-summary', 'proj-thumb', 'proj-status'].forEach(function (c) {   // project-card state from main.js
+    ['is-collapsed', 'is-page', 'project-page', 'view-about', 'view-contact', 'proj-summary', 'proj-thumb', 'proj-status'].forEach(function (c) {   // project-card state from main.js
       Array.prototype.forEach.call(copy.querySelectorAll('.' + c), function (n) { n.classList.remove(c); if (!n.getAttribute('class')) n.removeAttribute('class'); });
     });
     Array.prototype.forEach.call(copy.querySelectorAll('[contenteditable]'), function (n) { n.removeAttribute('contenteditable'); });
@@ -52,7 +52,7 @@
     // drop the editor script itself; the live page loads it again on #edit
     Array.prototype.forEach.call(copy.querySelectorAll('script[data-editor]'), function (n) { n.remove(); });
     // the scroll story's live state (pinned mode, per-frame styles) is rebuilt on load
-    copy.classList.remove('story-on'); if (!copy.getAttribute('class')) copy.removeAttribute('class');
+    copy.classList.remove('story-on', 'views-on'); if (!copy.getAttribute('class')) copy.removeAttribute('class');
     Array.prototype.forEach.call(copy.querySelectorAll('.story, .story-frame, .story-visual'), function (n) { n.removeAttribute('style'); n.classList.remove('is-off'); });
     var sceneLive = copy.querySelector('#scene'); if (sceneLive) sceneLive.classList.remove('show-mech');
     var sceneCopy = copy.querySelector('#scene'); if (sceneCopy) sceneCopy.classList.remove('show-mech');
