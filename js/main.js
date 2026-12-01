@@ -213,15 +213,19 @@
     });
   })();
 
-  /* ---------- project cards ----------
-     Each project starts as a short card (picture, title, status, one paragraph)
-     in a two-column grid. "Read more" opens it to full width with everything
-     in it. Without JavaScript, and while editing, every project shows in full.
-     Only classes and buttons are added here; editor.js strips them on save. */
+  /* ---------- project cards and project pages ----------
+     Each project shows as a short card (picture, title, status, one paragraph)
+     in a two-column grid. Opening a card (#its-id) shows that project on its own
+     page: everything else is hidden, with a back link, a list of its parts, and
+     the next project. Without JavaScript, and while editing, every project shows
+     in full on the home page. Only classes and buttons are added here;
+     editor.js strips them on save. */
   (function () {
-    var LABEL_OPEN = 'Read more', LABEL_CLOSE = 'Show less';
+    var TITLE_HOME = document.title, page = null;
+    function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+    function cards() { return Array.prototype.filter.call(document.querySelectorAll('section.projects > .project'), function (c) { return c.querySelector(':scope > .proj-toggle'); }); }
     function setup(card) {
-      if (card.querySelector(':scope > .proj-toggle') || card.closest('#education')) return;
+      if (card.querySelector(':scope > .proj-toggle') || card.closest('#education') || !card.id) return;
       var body = card.querySelectorAll(':scope > div:not(.edit-tools)')[1]; if (!body) return;
       // the summary is the first full paragraph (skips lead-ins that end in ":" and "Next:" notes)
       var summary = Array.prototype.find.call(body.querySelectorAll(':scope > p'), function (p) {
@@ -231,35 +235,79 @@
       summary.classList.add('proj-summary');
       var fig = body.querySelector(':scope > figure'); if (fig) fig.classList.add('proj-thumb');
       var pill = card.querySelector('dd .pill'); if (pill) pill.parentNode.classList.add('proj-status');
-      var btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'proj-toggle'; btn.setAttribute('aria-expanded', 'false');
-      if (card.id) btn.setAttribute('aria-controls', card.id);
-      btn.textContent = LABEL_OPEN;
+      var btn = document.createElement('a');
+      btn.className = 'proj-toggle'; btn.href = '#' + card.id; btn.textContent = 'View project';
       card.appendChild(btn);
       card.classList.add('is-collapsed');
     }
-    function setOpen(card, open, scroll) {
-      var btn = card.querySelector(':scope > .proj-toggle'); if (!btn) return;
-      card.classList.toggle('is-open', open); card.classList.toggle('is-collapsed', !open);
-      btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? LABEL_CLOSE : LABEL_OPEN;
-      if (scroll && card.getBoundingClientRect().top < 0) card.scrollIntoView();
-    }
     function init() { Array.prototype.forEach.call(document.querySelectorAll('section.projects > .project'), setup); }
-    window.expandProject = function (el) {
-      var card = el.closest && el.closest('.project');
-      if (card && card.classList.contains('is-collapsed')) setOpen(card, true, false);
+
+    // the side column of a project page: back link, the page's parts, and (below) the next project
+    function buildPage(card) {
+      var side = document.createElement('nav'); side.className = 'proj-side'; side.setAttribute('aria-label', 'Project');
+      var html = '<a class="proj-back" href="#work">← All work</a>';
+      var parts = card.querySelectorAll('h4');
+      if (parts.length) {
+        html += '<ol class="proj-toc"><li><a href="#' + card.id + '" data-part="top">Overview</a></li>';
+        Array.prototype.forEach.call(parts, function (h, i) { html += '<li><a href="#' + card.id + '" data-part="' + i + '">' + txt(h) + '</a></li>'; });
+        html += '</ol>';
+      }
+      side.innerHTML = html;
+      card.insertBefore(side, card.firstChild);
+      var sec = card.closest('section'), tag = document.createElement('p');
+      tag.className = 'proj-kicker'; tag.textContent = txt(sec && sec.querySelector('h2'));
+      var h3 = card.querySelector('h3'); h3.parentNode.insertBefore(tag, h3);
+      var list = cards(), i = list.indexOf(card), next = list[(i + 1) % list.length];
+      if (next && next !== card) {
+        var n = document.createElement('a'); n.className = 'proj-next'; n.href = '#' + next.id;
+        n.innerHTML = '<span>Next project</span>' + txt(next.querySelector('h3')) + ' →';
+        card.appendChild(n);
+      }
+    }
+    function clearPage() {
+      if (!page) return;
+      Array.prototype.forEach.call(page.querySelectorAll('.proj-side, .proj-kicker, .proj-next'), function (n) { n.remove(); });
+      page.classList.remove('is-page'); page.classList.add('is-collapsed');
+      document.body.classList.remove('project-page'); document.title = TITLE_HOME;
+      page = null;
+    }
+    // called by the view switcher for every address; returns true when it showed a project page
+    window.projectRoute = function (id) {
+      var card = id ? document.getElementById(id) : null;
+      if (card && card.matches('section.projects > .project.is-collapsed, section.projects > .project.is-page') && !document.body.classList.contains('editing')) {
+        if (page !== card) {
+          clearPage();
+          page = card; card.classList.remove('is-collapsed'); card.classList.add('is-page');
+          document.body.classList.add('project-page'); buildPage(card);
+          document.title = txt(card.querySelector('h3')).split(':')[0] + ' | Zhihanna Liu';
+        }
+        window.scrollTo(0, 0);
+        return true;
+      }
+      if (page) {
+        var back = page; clearPage();
+        if (!id || id === 'work') { requestAnimationFrame(function () { back.scrollIntoView({ block: 'center' }); }); return true; }
+      }
+      return false;
     };
     document.addEventListener('click', function (e) {
       if (document.body.classList.contains('editing')) return;
-      var btn = e.target.closest('.proj-toggle');
-      if (btn) { var c = btn.closest('.project'); setOpen(c, !c.classList.contains('is-open'), true); return; }
-      var card = e.target.closest('.project.is-collapsed');   // a click anywhere on a short card opens it
-      if (card && !e.target.closest('a, button, video, summary')) { setOpen(card, true, false); card.querySelector('.proj-toggle').focus({ preventScroll: true }); }
-    });
+      var part = e.target.closest('.proj-toc a');
+      if (part) {   // jump within the project page without changing the address
+        e.preventDefault(); e.stopPropagation();
+        var k = part.getAttribute('data-part');
+        if (k === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+        else page.querySelectorAll('h4')[+k].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      var card = e.target.closest('.project.is-collapsed');   // a click anywhere on a card opens its page
+      if (card && !e.target.closest('a, button, video, summary')) card.querySelector('.proj-toggle').click();
+    }, true);
     init();
-    // projects added in the editor get their button once editing ends
-    new MutationObserver(function () { if (!document.body.classList.contains('editing')) init(); })
-      .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    // projects added in the editor become cards once editing ends; editing shows the home page
+    new MutationObserver(function () {
+      if (document.body.classList.contains('editing')) clearPage(); else init();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   })();
 
   /* ---------- top bar ----------
@@ -430,6 +478,7 @@
       var showScrapbook = id === 'scrapbook';
       portfolio.hidden = showScrapbook;
       scrapbook.hidden = !showScrapbook;
+      if (showScrapbook && window.projectRoute) window.projectRoute('scrapbook');   // leave any project page
       if (showScrapbook) { navScrap.setAttribute('aria-current', 'page'); } else { navScrap.removeAttribute('aria-current'); }
       document.title = showScrapbook ? 'Scrapbook | Zhihanna Liu' : TITLE_HOME;
       if (showScrapbook) {
@@ -439,8 +488,8 @@
           catch (err) { bookFailed = true; showList(true, 'The flip book could not start in this browser, so all the spreads are shown below.'); }
         } else if (flip) { bookUpdate(); setTimeout(bookUpdate, 150); }
       } else {
+        if (window.projectRoute && window.projectRoute(id)) return;   // a project opens on its own page
         var el = id && id !== 'edit' && id !== 'top' ? document.getElementById(id) : null;
-        if (el && window.expandProject) window.expandProject(el);   // a link to one project opens its card
         if (el) el.scrollIntoView(); else if (!id || id === 'top') window.scrollTo(0, 0);
       }
     }

@@ -22,8 +22,8 @@
 
   function downloadPage() {
     var copy = document.documentElement.cloneNode(true);
-    Array.prototype.forEach.call(copy.querySelectorAll('.edit-bar, .edit-ui, .proj-toggle'), function (n) { n.remove(); });
-    ['is-collapsed', 'is-open', 'proj-summary', 'proj-thumb', 'proj-status'].forEach(function (c) {   // project-card state from main.js
+    Array.prototype.forEach.call(copy.querySelectorAll('.edit-bar, .edit-ui, .proj-toggle, .proj-side, .proj-kicker, .proj-next'), function (n) { n.remove(); });
+    ['is-collapsed', 'is-page', 'project-page', 'proj-summary', 'proj-thumb', 'proj-status'].forEach(function (c) {   // project-card state from main.js
       Array.prototype.forEach.call(copy.querySelectorAll('.' + c), function (n) { n.classList.remove(c); if (!n.getAttribute('class')) n.removeAttribute('class'); });
     });
     Array.prototype.forEach.call(copy.querySelectorAll('[contenteditable]'), function (n) { n.removeAttribute('contenteditable'); });
@@ -282,7 +282,7 @@
   function decorate() {
     ensureFileInput();
     qsa('article.project', main).forEach(function (a) { if (!qs(':scope > .edit-tools', a)) a.insertBefore(projectTools(), a.firstChild); });
-    qsa(':scope > section', main).forEach(function (s) { if (!qs(':scope > .edit-tools', s)) s.insertBefore(sectionTools(s), s.firstChild); });
+    qsa(':scope > section, :scope > .tab-group > section', main).forEach(function (s) { if (!qs(':scope > .edit-tools', s)) s.insertBefore(sectionTools(s), s.firstChild); });
     qsa('figure', main).forEach(addRemoveButton);
     makeEditable(main);
     var bar = qs('.edit-bar'); if (bar) updateSize();

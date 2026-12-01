@@ -133,12 +133,8 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
   box-shadow: 2px 2px 0 var(--ink); transition: transform .2s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s, background-color .2s;
 }
 .masthead nav a { --tab: var(--tint-matcha); --tab-on: #BCD88A; }   /* each tab wears its section's colour; --tab-on is the deeper shade when lit */
-.masthead nav a[href="#making"]    { --tab: var(--tint-matcha); --tab-on: #BCD88A; }
-.masthead nav a[href="#research"]  { --tab: var(--tint-sky);    --tab-on: #9CC6EA; }
-.masthead nav a[href="#writing"]   { --tab: var(--tint-pink);   --tab-on: #F0AFC6; }
-.masthead nav a[href="#code"]      { --tab: var(--tint-butter); --tab-on: #F0D370; }
-.masthead nav a[href="#education"] { --tab: var(--tint-lilac);  --tab-on: #C9B6EE; }
-.masthead nav a[href="#hobbies"]   { --tab: var(--tint-peach);  --tab-on: #F3BC92; }
+.masthead nav a[href="#work"]      { --tab: var(--tint-matcha); --tab-on: #BCD88A; }
+.masthead nav a[href="#about"]     { --tab: var(--tint-lilac);  --tab-on: #C9B6EE; }
 .masthead nav a[href="#contact"]   { --tab: var(--tint-mint);   --tab-on: #A6D9C4; }
 .masthead nav a:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); background: color-mix(in srgb, var(--tab-on) 25%, var(--surface)); }
 .masthead nav a.is-active, .masthead nav a[aria-current="page"] {
@@ -482,36 +478,32 @@ figcaption::before { content: "fig. "; color: var(--matcha); }
 }
 
 /* ---------- project cards: a two-column grid per section ----------
-   js/main.js starts each project as a short card (.is-collapsed) and opens it
-   to full width (.is-open). Cards that are not open use one inner column. */
+   js/main.js turns each project into a short card (.is-collapsed). Opening one
+   shows it on its own page (.is-page, body.project-page). */
 section.projects { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
 section.projects > :not(.project) { grid-column: 1 / -1; }
-@media (min-width: 760px) {
-  section.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; grid-auto-flow: row dense; }
-  section.projects > .project.is-open { grid-column: 1 / -1; }
-}
+@media (min-width: 760px) { section.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
 section.projects > .project {
   padding: clamp(1.1rem, 3vw, 1.6rem); gap: 1rem; background: var(--surface); border: 1px solid var(--rule);
   border-radius: 8px; box-shadow: var(--paper-lift); scroll-margin-top: calc(var(--bar-h, 0px) + 1rem);
+  grid-template-columns: minmax(0, 1fr);
 }
 section.projects > .project::before { display: none; }   /* no dotted rows between cards */
 section.projects > .section-head + .project { padding-top: clamp(1.1rem, 3vw, 1.6rem); }
-section.projects > .project:not(.is-open) { grid-template-columns: minmax(0, 1fr); }
-section.projects > .project:not(.is-open) > div:first-of-type { position: static; }
-section.projects > .project.is-open { gap: 1.75rem; }
-@media (min-width: 960px) { section.projects > .project.is-open { gap: 4rem; padding: 2rem 2.25rem; } }
+section.projects > .project > div:first-of-type { position: static; }
+section.projects > .project:only-of-type { grid-column: 1 / -1; }   /* a section with one card uses the full width */
 
-/* the short card: picture, title, status, one paragraph, and the button */
+/* the short card: picture, title, status, one paragraph, and the link */
 body:not(.editing) .project.is-collapsed { display: flex; flex-direction: column; gap: 0.7rem; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease; }
 body:not(.editing) .project.is-collapsed:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 body:not(.editing) .project.is-collapsed > div, body:not(.editing) .project.is-collapsed dl { display: contents; }
 body:not(.editing) .project.is-collapsed > div > *, body:not(.editing) .project.is-collapsed dl > * { display: none; }
+body:not(.editing) .project.is-collapsed > div > dl { display: contents; }   /* keeps the status pill reachable */
 body:not(.editing) .project.is-collapsed .proj-thumb { display: block; order: -1; margin: 0; max-height: 12rem; overflow: hidden; border-radius: 6px; pointer-events: none; }
 body:not(.editing) .project.is-collapsed .proj-thumb::before, body:not(.editing) .project.is-collapsed .proj-thumb::after,
 body:not(.editing) .project.is-collapsed .proj-thumb figcaption { display: none; }
 body:not(.editing) .project.is-collapsed .proj-thumb img, body:not(.editing) .project.is-collapsed .proj-thumb video { width: 100%; height: 12rem; object-fit: cover; object-position: top; box-shadow: none; }
 body:not(.editing) .project.is-collapsed .proj-thumb .screens img { height: auto; }
-body:not(.editing) .project.is-collapsed > div > dl { display: contents; }   /* keeps the status pill reachable */
 body:not(.editing) .project.is-collapsed .proj-thumb video::-webkit-media-controls { display: none !important; }
 body:not(.editing) .project.is-collapsed h3 { display: block; margin: 0; }
 body:not(.editing) .project.is-collapsed .proj-status { display: block; margin: 0; }
@@ -519,15 +511,65 @@ body:not(.editing) .project.is-collapsed .proj-summary {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin: 0; color: var(--muted); font-size: 0.95rem;
 }
 .proj-toggle {
-  justify-self: start; align-self: flex-start; grid-column: 1 / -1; margin-top: 0.2rem;
+  align-self: flex-start; margin-top: 0.2rem; text-decoration: none;
   font: 600 0.82rem var(--font-body); letter-spacing: 0.02em; color: var(--ink); background: transparent;
-  border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.35rem 0.95rem; cursor: pointer;
+  border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.35rem 0.95rem;
 }
-.proj-toggle::after { content: " ↓"; }
-.proj-toggle[aria-expanded="true"]::after { content: " ↑"; }
+.proj-toggle::after { content: " →"; }
 .proj-toggle:hover { background: color-mix(in srgb, var(--sec, var(--tint-matcha)) 70%, transparent); }
-body.editing .proj-toggle { display: none; }
+body.editing .proj-toggle, .project.is-page .proj-toggle { display: none; }
 @media (prefers-reduced-motion: reduce) { body:not(.editing) .project.is-collapsed { transition: none; } }
+
+/* ---------- a project on its own page ----------
+   Everything but the open project is hidden. Its parts are laid out as:
+   side column (back link, parts) | section name, title, main picture, facts, the rest. */
+body.project-page #top > :not(#work),
+body.project-page #work > :not(section:has(> .is-page)),
+body.project-page section:has(> .is-page) > :not(.is-page),
+body.project-page .wrap > footer { display: none; }
+body.project-page section:has(> .is-page) { display: block; padding-top: clamp(1.5rem, 5vw, 3rem); min-height: 100vh; }
+section.projects > .project.is-page {
+  display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; max-width: 72rem; margin: 0 auto;
+  padding: 0; background: transparent; border: 0; box-shadow: none;
+}
+.project.is-page > div, .project.is-page > div > dl { display: contents; }
+.project.is-page > div > *, .project.is-page dl > * { grid-column: -2 / -1; order: 5; }
+.proj-side { order: 0; margin-bottom: 1.5rem; }
+.proj-back {
+  display: inline-block; font: 500 0.78rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+  color: var(--ink); background: color-mix(in srgb, var(--sec, var(--tint-matcha)) 80%, var(--surface)); padding: 0.45rem 0.8rem; border-radius: 6px;
+}
+.proj-back:hover { background: var(--h2c, var(--tint-matcha)); }
+.proj-toc { display: none; list-style: none; margin: 2.25rem 0 0; padding: 0; }
+.proj-toc a { display: block; padding: 0.35rem 0; color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.proj-toc a:hover { color: var(--ink); }
+.project.is-page .proj-kicker { order: 1; margin: 0 0 0.6rem; font: 500 0.72rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.project.is-page h3 { order: 2; font-size: clamp(1.8rem, 4.5vw, 2.7rem); line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 1.5rem; max-width: 26ch; text-wrap: balance; }
+.project.is-page .proj-thumb { order: 3; margin: 0 0 1.75rem; }
+.project.is-page .proj-thumb img, .project.is-page .proj-thumb video { width: 100%; height: auto; }
+.project.is-page > div > dl {   /* facts in one row: label over value */
+  order: 4; display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: minmax(0, 1fr); column-gap: 1.5rem;
+  padding: 1.1rem 0; margin: 0 0 1.75rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.project.is-page dl > * { order: 0; grid-column: auto; }
+.project.is-page dl dt { margin: 0; }
+.project.is-page dl dd { margin: 0.25rem 0 0; font-size: 0.92rem; }
+@media (max-width: 640px) {
+  .project.is-page > div > dl { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: minmax(0, 1fr); }
+  .project.is-page dl dt:not(:first-child) { margin-top: 0.9rem; }
+}
+.project.is-page > div > p, .project.is-page > div > ul, .project.is-page > div > ol { max-width: 42rem; }
+.proj-next {
+  order: 6; grid-column: -2 / -1; display: block; margin-top: 3rem; padding: 1.5rem 0 0.5rem; border-top: 1px solid var(--rule);
+  text-decoration: none; color: var(--ink); font-size: clamp(1.15rem, 2.5vw, 1.45rem); font-weight: 600;
+}
+.proj-next span { display: block; font: 500 0.72rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+.proj-next:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 1000px) {
+  section.projects > .project.is-page { grid-template-columns: 12rem minmax(0, 1fr); column-gap: 4rem; }
+  .proj-side { grid-column: 1; grid-row: 1 / span 60; align-self: start; position: sticky; top: calc(var(--bar-h, 0px) + 2rem); margin: 0; }
+  .proj-toc { display: block; }
+}
 
 /* ---------- pop-ups (photos and video float over a blurred page) ---------- */
 html:has(dialog.popup[open]) { overflow: hidden; }
