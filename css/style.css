@@ -712,7 +712,7 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 
 .back-link { display: inline-block; margin-top: 2.5rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .back-link::before { content: "← "; text-decoration: none; display: inline-block; margin-right: 0.3em; }
-.scrap-title { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 1.5rem 0 0.75rem; max-width: none; text-transform: lowercase; }
+.scrap-title { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 1.5rem 0 0.75rem; max-width: none; text-transform: none; }
 .scrap-lede { color: var(--muted); max-width: var(--measure); margin: 0 0 2rem; }
 .book-wrap { width: 100%; height: clamp(420px, calc(100svh - 330px), 820px); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 @media (max-height: 560px) and (orientation: landscape) { .book-wrap { height: max(300px, calc(100svh - 120px)); } }
