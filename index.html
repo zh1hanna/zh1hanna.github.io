@@ -334,11 +334,59 @@
             <dt>Status</dt><dd><span class="pill pill-wip">In progress</span></dd>
             <dt>Audience</dt><dd>Listeners and musicians</dd>
             <dt>Tools</dt><dd>Lovable, GitHub</dd>
+            <dt>Research</dt><dd>User interviews with 5 people</dd>
           </dl>
         </div>
         <div>
-          <p>A plain-language guide to how music streaming platforms handle AI-generated tracks, with a side-by-side comparison of their policies and a mockup of how an AI label could look.</p>
-          <p class="quiet">Next: show the label designs to musicians and record what each one means to them.</p>
+          <p>A plain-language guide to how music streaming platforms handle AI-generated tracks, with a side-by-side comparison of their policies and mockups of how an AI label could look in a music app.</p>
+          <p>I designed three labels for the same track: a single “Human + AI” badge, a breakdown of which parts were made by AI or by a person, and a four-step scale from Human to Fully AI.</p>
+          <figure class="label-screens">
+            <div class="screens">
+              <img src="images/projects/track-record-label-1.webp" width="570" height="873" alt="Screen 1: a music player showing the song Paper Lanterns by Wren Halloway with one orange badge reading Human + AI." loading="lazy" decoding="async">
+              <img src="images/projects/track-record-label-2.webp" width="570" height="873" alt="Screen 2: the same player with a box listing Vocals: AI, Instrumentation: AI, Lyrics: Human." loading="lazy" decoding="async">
+              <img src="images/projects/track-record-label-3.webp" width="570" height="873" alt="Screen 3: the same player with an AI involvement scale of four steps, Human, AI-assisted, Mostly AI and Fully AI, with Mostly AI highlighted and a Details link." loading="lazy" decoding="async">
+            </div>
+            <figcaption>The three labels I tested: a badge, a breakdown, and a scale.</figcaption>
+          </figure>
+          <p>I then conducted user interviews with five people, three listeners and two musicians. Each person rated how well every label described how the track was made, said whether it changed how they felt about the artist, and ranked the three from clearest to least clear.</p>
+          <h4>What I found</h4>
+          <ul class="findings">
+            <li><strong>A vague label reads as “mostly AI”.</strong> 4 of 5 people guessed the track was mostly AI from the “Human + AI” badge alone, and all 5 said it made them trust the artist less.</li>
+            <li><strong>The breakdown was clearest.</strong> It scored 4.2 out of 5 for describing how the track was made, against 3.4 for the scale and 2.4 for the badge. 3 of 5 people ranked it clearest and wanted it in a real app; the other 2 chose the scale.</li>
+            <li><strong>People want more detail, not less:</strong> a bar for each part of the song, songwriting credits, whether AI helped with ideas or with execution, and a note from the artist behind a “Details” link.</li>
+          </ul>
+          <figure class="chart">
+            <p class="chart-title">How well each label described how the track was made</p>
+            <p class="chart-sub">Average rating, from 1 (not at all) to 5 (exactly)</p>
+            <div class="bars">
+              <div class="bar-row" title="Badge: average 2.4 out of 5 (ratings 4, 2, 3, 1, 2)"><span class="bar-label">Badge</span><span class="bar-track"><span class="bar" style="width: 48%"></span></span><span class="bar-value">2.4</span></div>
+              <div class="bar-row" title="Breakdown: average 4.2 out of 5 (ratings 5, 5, 4, 4, 3)"><span class="bar-label">Breakdown</span><span class="bar-track"><span class="bar" style="width: 84%"></span></span><span class="bar-value">4.2</span></div>
+              <div class="bar-row" title="Scale: average 3.4 out of 5 (ratings 2, 4, 4, 3, 4)"><span class="bar-label">Scale</span><span class="bar-track"><span class="bar" style="width: 68%"></span></span><span class="bar-value">3.4</span></div>
+              <div class="bar-row bar-axis" aria-hidden="true"><span></span><span class="bar-track"><i style="left: 0%">0</i><i style="left: 20%">1</i><i style="left: 40%">2</i><i style="left: 60%">3</i><i style="left: 80%">4</i><i style="left: 100%">5</i></span><span></span></div>
+            </div>
+            <details class="chart-data"><summary>Show the ratings</summary><table><thead><tr><th>Label</th><th>Ratings</th><th>Average</th></tr></thead><tbody><tr><td>Badge</td><td>4, 2, 3, 1, 2</td><td>2.4</td></tr><tr><td>Breakdown</td><td>5, 5, 4, 4, 3</td><td>4.2</td></tr><tr><td>Scale</td><td>2, 4, 4, 3, 4</td><td>3.4</td></tr></tbody></table></details>
+            <figcaption>Ratings from 5 interviews.</figcaption>
+          </figure>
+          <figure class="chart">
+            <p class="chart-title">Which label people preferred</p>
+            <p class="chart-sub">Each dot is one person</p>
+            <table class="dot-table">
+              <thead><tr><th></th><th scope="col">Ranked it clearest</th><th scope="col">Want it in a real app</th></tr></thead>
+              <tbody>
+                  <tr><th scope="row">Badge</th><td><span class="dots" title="1 of 5 people ranked the badge clearest" aria-label="1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i><b>1</b></span></td><td><span class="dots" title="0 of 5 people want the badge in a real app" aria-label="0 of 5"><i></i><i></i><i></i><i></i><i></i><b>0</b></span></td></tr>
+                  <tr><th scope="row">Breakdown</th><td><span class="dots" title="3 of 5 people ranked the breakdown clearest" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><b>3</b></span></td><td><span class="dots" title="3 of 5 people want the breakdown in a real app" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><b>3</b></span></td></tr>
+                  <tr><th scope="row">Scale</th><td><span class="dots" title="1 of 5 people ranked the scale clearest" aria-label="1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i><b>1</b></span></td><td><span class="dots" title="2 of 5 people want the scale in a real app" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><b>2</b></span></td></tr>
+              </tbody>
+            </table>
+            <figcaption>3 listeners and 2 musicians.</figcaption>
+          </figure>
+          <h4>In their words</h4>
+          <div class="quotes">
+            <blockquote><p>“Because the label is sort of vague, my imagination would lead me to believe AI created most of this song, which would completely change the way I consume the song.”</p><cite>Listener, on the badge</cite></blockquote>
+            <blockquote><p>“Vocals and instrumentation are core parts of music, so I would feel really misled.”</p><cite>Musician, comparing the badge with the breakdown</cite></blockquote>
+            <blockquote><p>“I would likely want one of these bars for each of vocals, instruments, etc.”</p><cite>Musician, on the scale</cite></blockquote>
+            <blockquote><p>“It takes the aspect that matters to me and presents it in an easily digestible format.”</p><cite>Listener, on the scale</cite></blockquote>
+          </div>
         </div>
       </article>
       <article class="project" id="common-ground">

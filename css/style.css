@@ -439,6 +439,43 @@ figure.talk video { width: 100%; height: auto; display: block; border-radius: 4p
 figcaption { font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); margin-top: 0.7rem; max-width: var(--measure); }
 figcaption::before { content: "fig. "; color: var(--matcha); }
 
+/* Track Record: user study (label screens, findings, charts, quotes) */
+.project h4 { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 2.25rem 0 0.75rem; }
+.findings { padding-left: 1.1rem; max-width: var(--measure); }
+.findings li { margin-bottom: 0.6rem; }
+.label-screens .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.label-screens img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: var(--paper-lift); }
+.project figure.chart::before, .project figure.chart::after { display: none; }   /* no tape on charts */
+.chart { margin: 1.5rem 0; padding: 1.1rem 1.2rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; max-width: var(--measure); }
+.chart-title { margin: 0; font-weight: 600; font-size: 0.98rem; line-height: 1.35; }
+.chart-sub { margin: 0.15rem 0 1rem; font-size: 0.8rem; color: var(--muted); }
+.bar-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 2.2rem; gap: 0.7rem; align-items: center; padding: 0.3rem 0; }
+.bar-label { font-size: 0.85rem; }
+.bar-track { position: relative; height: 14px; background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px); background-size: 20% 100%; }
+.bar { position: absolute; inset: 0 auto 0 0; background: var(--matcha); border-radius: 0 4px 4px 0; }
+.bar-row:hover .bar { filter: brightness(1.15); }
+.bar-value { font-family: var(--font-mono); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.bar-axis { padding: 0; }
+.bar-axis .bar-track { height: 1rem; background: none; }
+.bar-axis i { position: absolute; transform: translateX(-50%); font: normal 0.68rem var(--font-mono); color: var(--muted); }
+.chart-data { margin-top: 0.7rem; font-size: 0.8rem; }
+.chart-data summary { cursor: pointer; color: var(--muted); }
+.chart-data table, .dot-table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart-data th, .chart-data td { text-align: left; padding: 0.25rem 1rem 0.25rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.dot-table { width: 100%; font-size: 0.85rem; }
+.dot-table th, .dot-table td { text-align: left; padding: 0.35rem 0.5rem 0.35rem 0; font-weight: 500; }
+.dot-table thead th { font-size: 0.72rem; font-weight: 400; color: var(--muted); line-height: 1.3; }
+.dots { display: inline-flex; align-items: center; gap: 4px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--muted); opacity: 0.5; }
+.dots i.on { background: var(--matcha); border-color: var(--matcha); opacity: 1; }
+.dots b { font: 500 0.8rem var(--font-mono); margin-left: 0.4rem; }
+.chart figcaption { margin-top: 0.8rem; }
+.quotes { display: grid; gap: 0.8rem; max-width: var(--measure); }
+@media (min-width: 560px) { .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quotes blockquote { margin: 0; padding: 1rem 1.1rem; background: color-mix(in srgb, var(--sec, var(--tint-matcha)) 70%, var(--surface)); border-radius: 6px; box-shadow: var(--paper-lift); }
+.quotes blockquote p { margin: 0 0 0.6rem; font-size: 0.95rem; line-height: 1.5; }
+.quotes cite { font-style: normal; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+
 @media (min-width: 960px) {
   .project, .also { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
   .project > div:first-of-type:not(.edit-tools) { position: sticky; top: calc(var(--bar-h, 0px) + 1.5rem); align-self: start; }   /* sticks just below the top bar */
