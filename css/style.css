@@ -751,9 +751,9 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 /* Contact: the links on the left, a small ID card on the right */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
 .id-mini { width: min(440px, 100%); margin: 2.5rem 0 0; transform: rotate(-2deg); }
-/* film photos as a stack of cards under the ID card; clicking sends the top photo to the back (js/main.js) */
+/* film photos as a stack of cards (About, under the scrapbook); clicking sends the top photo to the back (js/main.js) */
 .contact-side { display: grid; justify-items: center; min-width: 0; }
-.photo-stack { width: min(290px, 78%); margin: 1.4rem 0 0; }
+.photo-stack { width: min(320px, 85%); margin: 2rem 0 0.5rem; }   /* About, under the scrapbook */
 .photo-stack .stack { all: unset; position: relative; display: block; width: 100%; aspect-ratio: 900 / 596; cursor: pointer; border-radius: 4px; }
 .photo-stack .stack:focus-visible { outline: 2.5px solid var(--matcha); outline-offset: 6px; }
 .photo-stack img {
@@ -770,7 +770,7 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 .photo-stack img { transition: transform 0.45s cubic-bezier(.2, .8, .2, 1), opacity 0.3s; }
 .photo-stack img.leaving { transform: translate(115%, -6%) rotate(14deg); transition-duration: 0.32s; z-index: 30; opacity: 1; }
 .photo-stack .stack:hover img[style*="--k: 0"] { transform: translate(-2px, -3px) rotate(-4deg); }
-.photo-stack figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; font-size: 0.7rem; }
+.photo-stack figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; font-size: 0.7rem; max-width: none; white-space: nowrap; }
 .photo-stack figcaption::before { content: none; }
 .stack-count { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .photo-stack img { transition: none; } }
