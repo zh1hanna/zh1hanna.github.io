@@ -356,7 +356,7 @@ mark.hl {
 .about-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
 .about-chips li { font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--chip-strong); color: var(--chip-strong-ink); border: 1px solid transparent; font-weight: 500; }   /* darker blue so the activities stand out */
 /* Outside class: the scrapbook's cover and my camera, set down side by side; each opens what it holds */
-.keepsakes { display: flex; align-items: flex-end; gap: clamp(1.25rem, 4vw, 2.5rem); margin: 1.75rem 0 0.5rem; }
+.keepsakes { display: flex; align-items: flex-end; justify-content: space-around; gap: clamp(1.5rem, 6vw, 4.5rem); margin: 1.75rem 0 0.5rem; }
 .keepsake { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 0.7rem; cursor: pointer; text-decoration: none; color: var(--ink); }
 .keepsake img { display: block; height: auto; filter: drop-shadow(0 14px 16px rgba(20, 35, 55, 0.28)); transition: transform 0.25s ease; }
 .keepsake-book img { width: clamp(96px, 22vw, 140px); border-radius: 4px 8px 8px 4px; transform: rotate(-3deg); }
