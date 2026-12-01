@@ -325,7 +325,18 @@ mark.hl {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply;
   background-image: radial-gradient(rgba(46, 53, 36, 0.12) 0.6px, transparent 0.7px); background-size: 4px 4px;
 }
-.story-visual svg { width: 100%; height: auto; display: block; }
+.story-visual svg, .about-visual svg { width: 100%; height: auto; display: block; }
+
+/* About intro: all the text beside the automaton; scrolling the page turns its crank (js/main.js) */
+.about-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; padding: clamp(2rem, 6vw, 4rem) 0 clamp(3rem, 8vw, 5rem); }
+.about-text h1 { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.2; margin: 0 0 1.5rem; max-width: 22ch; }
+.about-text p { color: var(--muted); font-size: 1.08rem; max-width: var(--measure); }
+.about-text p:last-child { margin-bottom: 0; }
+.about-visual { order: -1; width: min(480px, 100%); justify-self: center; }
+@media (min-width: 960px) {
+  .about-intro { grid-template-columns: minmax(0, 1fr) min(40vw, 480px); gap: 4rem; min-height: calc(100svh - var(--bar-h, 0px)); }
+  .about-visual { order: 0; position: sticky; top: calc(var(--bar-h, 0px) + 2rem); }
+}
 .scene-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.25rem; }
 .chip, .btn {
   font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
