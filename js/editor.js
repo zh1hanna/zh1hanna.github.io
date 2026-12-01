@@ -22,7 +22,10 @@
 
   function downloadPage() {
     var copy = document.documentElement.cloneNode(true);
-    Array.prototype.forEach.call(copy.querySelectorAll('.edit-bar, .edit-ui'), function (n) { n.remove(); });
+    Array.prototype.forEach.call(copy.querySelectorAll('.edit-bar, .edit-ui, .proj-toggle, .proj-side, .proj-kicker, .proj-next'), function (n) { n.remove(); });
+    ['is-collapsed', 'is-page', 'project-page', 'view-about', 'view-contact', 'is-tall', 'show-thumb', 'proj-summary', 'proj-thumb', 'proj-status'].forEach(function (c) {   // project-card state from main.js
+      Array.prototype.forEach.call(copy.querySelectorAll('.' + c), function (n) { n.classList.remove(c); if (!n.getAttribute('class')) n.removeAttribute('class'); });
+    });
     Array.prototype.forEach.call(copy.querySelectorAll('[contenteditable]'), function (n) { n.removeAttribute('contenteditable'); });
     Array.prototype.forEach.call(copy.querySelectorAll('figcaption[data-empty]'), function (n) { n.remove(); });
     var body = copy.querySelector('body');
@@ -43,14 +46,14 @@
     var toggleCopy = copy.querySelector('#book-list-toggle'); if (toggleCopy) toggleCopy.textContent = 'Show all spreads';
     var statusCopy = copy.querySelector('#book-status'); if (statusCopy) statusCopy.textContent = 'Cover';
     var homeCopy = copy.querySelector('#top'); if (homeCopy) homeCopy.removeAttribute('hidden');
-    var scrapCopy = copy.querySelector('#scrapbook-view'); if (scrapCopy) scrapCopy.setAttribute('hidden', '');
+    var scrapCopy = copy.querySelector('#scrapbook-view'); if (scrapCopy) scrapCopy.removeAttribute('open');
     Array.prototype.forEach.call(copy.querySelectorAll('nav a[aria-current]'), function (n) { n.removeAttribute('aria-current'); });
     var titleCopy = copy.querySelector('title'); if (titleCopy) titleCopy.textContent = 'Zhihanna Liu\'s Portfolio';
     // drop the editor script itself; the live page loads it again on #edit
     Array.prototype.forEach.call(copy.querySelectorAll('script[data-editor]'), function (n) { n.remove(); });
     // the scroll story's live state (pinned mode, per-frame styles) is rebuilt on load
-    copy.classList.remove('story-on'); if (!copy.getAttribute('class')) copy.removeAttribute('class');
-    Array.prototype.forEach.call(copy.querySelectorAll('.story, .story-frame, .story-visual'), function (n) { n.removeAttribute('style'); n.classList.remove('is-off'); });
+    copy.classList.remove('story-on', 'views-on'); if (!copy.getAttribute('class')) copy.removeAttribute('class');
+    Array.prototype.forEach.call(copy.querySelectorAll('.story, .story-frame, .story-visual, .scroll-cue, .photo-stack img'), function (n) { n.removeAttribute('style'); n.classList.remove('is-off'); });
     var sceneLive = copy.querySelector('#scene'); if (sceneLive) sceneLive.classList.remove('show-mech');
     var sceneCopy = copy.querySelector('#scene'); if (sceneCopy) sceneCopy.classList.remove('show-mech');
     var diagramCopy = copy.querySelector('#mech-diagram'); if (diagramCopy) diagramCopy.innerHTML = '';
@@ -279,7 +282,7 @@
   function decorate() {
     ensureFileInput();
     qsa('article.project', main).forEach(function (a) { if (!qs(':scope > .edit-tools', a)) a.insertBefore(projectTools(), a.firstChild); });
-    qsa(':scope > section', main).forEach(function (s) { if (!qs(':scope > .edit-tools', s)) s.insertBefore(sectionTools(s), s.firstChild); });
+    qsa(':scope > section, :scope > .tab-group > section', main).forEach(function (s) { if (!qs(':scope > .edit-tools', s)) s.insertBefore(sectionTools(s), s.firstChild); });
     qsa('figure', main).forEach(addRemoveButton);
     makeEditable(main);
     var bar = qs('.edit-bar'); if (bar) updateSize();

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Zhihanna Liu — portfolio styles
-   Mobile-first. Light "matcha poster" palette with a dark override.
+   Mobile-first. Light-blue paper palette with a dark override (--matcha is the accent; now blue).
    Sections: tokens · base · top bar · scroll story · automaton · sections ·
    projects · pop-ups · hobbies + scrapbook · contact/footer ·
    editor · motion + print
@@ -8,28 +8,30 @@
 
 /* ---------- tokens ---------- */
 :root {
-  --paper: #F8F6EF;
-  --surface: #FFFEF8;
-  --ink: #2E3524;
-  --muted: #5E6650;
-  --matcha: #4F6B2A;
+  --paper: #EDF4FB;
+  --surface: #FAFCFF;
+  --ink: #22303D;
+  --muted: #55667A;
+  --matcha: #2E6A9E;
   --sky: #2F6690;
-  --rule: #D9D9C8;
-  --tint-matcha: #DDE8C4;
+  --rule: #D2DEEA;
+  --tint-matcha: #D5E6F6;
+  --btn-on: #B5D6F0;   /* a button or tab once clicked */
+  --chip-strong: #A9CDEB; --chip-strong-ink: #1D3550;   /* the About activity tags */
   --tint-sky: #CFE3F3;
   --tint-pink: #F7D6E0;
   --tint-butter: #FBEFC6;
   --tint-lilac: #E7DDF6;
   --tint-peach: #FBE1CC;
   --tint-mint: #D5EDE3;
-  --blob-a: #CFE3A0;
-  --blob-b: #BFDDF2;
-  --poster: #FBFAF4;
-  --shadow: 0 1px 0 rgba(46, 53, 36, 0.06), 0 10px 30px -12px rgba(46, 53, 36, 0.18);
+  --blob-a: #C6DDF3;
+  --blob-b: #DCD6F5;
+  --poster: #FBFCFE;
+  --shadow: 0 1px 0 rgba(34, 48, 61, 0.06), 0 10px 30px -12px rgba(34, 48, 61, 0.18);
   --danger: #8E2B2B;
   /* paper: speckled grain, long fibres and soft mottling, tiled over the whole page */
   --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.9 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.6 -0.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.22 -0.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
-  --paper-lift: 0 1px 1px rgba(46, 53, 36, 0.08), 0 6px 14px -8px rgba(46, 53, 36, 0.25);
+  --paper-lift: 0 1px 1px rgba(34, 48, 61, 0.08), 0 6px 14px -8px rgba(34, 48, 61, 0.25);
   --tape-a: rgba(221, 232, 196, 0.82); --tape-b: rgba(247, 214, 224, 0.82); --tape-c: rgba(207, 227, 243, 0.82);
 
   --font-body: "Figtree", "Helvetica Neue", Arial, sans-serif;
@@ -42,21 +44,23 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #151913;
-    --surface: #1F251C;
-    --ink: #ECEBE0;
-    --muted: #AEB3A2;
-    --matcha: #B5D17E;
+    --paper: #111821;
+    --surface: #1A2330;
+    --ink: #E7EDF4;
+    --muted: #A7B4C3;
+    --matcha: #9CC8EC;
     --sky: #9CC8EC;
-    --rule: #384133;
-    --tint-matcha: rgba(181, 209, 126, 0.16);
+    --rule: #2D3A4A;
+    --tint-matcha: rgba(156, 200, 236, 0.16);
+    --btn-on: #2E4F6E;
+    --chip-strong: #2F5679; --chip-strong-ink: #EAF2FA;
     --tint-sky: rgba(156, 200, 236, 0.16);
     --tint-pink: rgba(240, 168, 192, 0.18);
     --tint-butter: rgba(246, 222, 140, 0.16);
     --tint-lilac: rgba(196, 176, 238, 0.18);
     --tint-peach: rgba(244, 178, 128, 0.16);
     --tint-mint: rgba(140, 214, 184, 0.16);
-    --blob-a: #3E5228;
+    --blob-a: #22405C;
     --blob-b: #244259;
     --poster: #EEEBDD;
     --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
@@ -132,14 +136,10 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
   text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 4px;   /* plain; only the active tab takes its colour */
   box-shadow: 2px 2px 0 var(--ink); transition: transform .2s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s, background-color .2s;
 }
-.masthead nav a { --tab: var(--tint-matcha); --tab-on: #BCD88A; }   /* each tab wears its section's colour; --tab-on is the deeper shade when lit */
-.masthead nav a[href="#making"]    { --tab: var(--tint-matcha); --tab-on: #BCD88A; }
-.masthead nav a[href="#research"]  { --tab: var(--tint-sky);    --tab-on: #9CC6EA; }
-.masthead nav a[href="#writing"]   { --tab: var(--tint-pink);   --tab-on: #F0AFC6; }
-.masthead nav a[href="#code"]      { --tab: var(--tint-butter); --tab-on: #F0D370; }
-.masthead nav a[href="#education"] { --tab: var(--tint-lilac);  --tab-on: #C9B6EE; }
-.masthead nav a[href="#hobbies"]   { --tab: var(--tint-peach);  --tab-on: #F3BC92; }
-.masthead nav a[href="#contact"]   { --tab: var(--tint-mint);   --tab-on: #A6D9C4; }
+.masthead nav a { --tab: var(--tint-matcha); --tab-on: #9CC6EA; }   /* each tab wears its section's colour; --tab-on is the deeper shade when lit */
+.masthead nav a[href="#work"]      { --tab: var(--tint-sky);    --tab-on: #B5D6F0; }   /* every tab turns light blue when chosen */
+.masthead nav a[href="#about"]     { --tab: var(--tint-sky);    --tab-on: #B5D6F0; }
+.masthead nav a[href="#contact"]   { --tab: var(--tint-sky);    --tab-on: #B5D6F0; }
 .masthead nav a:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); background: color-mix(in srgb, var(--tab-on) 25%, var(--surface)); }
 .masthead nav a.is-active, .masthead nav a[aria-current="page"] {
   background: color-mix(in srgb, var(--tab-on) 58%, #FFFFFF); color: #2E3524; font-weight: 500;   /* a soft, pastel shade of the tab's colour */
@@ -264,12 +264,25 @@ html:not(.story-on) .frame-name { text-align: initial; }
 .story-gem img { display: block; width: min(720px, 90vw); height: auto; margin: 0 auto; }
 .story-visual { width: min(520px, 100%); }
 .frame-more { text-align: center; }
+/* home: a hint at the bottom of the clouds that the work is below; fades as you start scrolling */
+.scroll-cue {
+  display: table; margin: 1.5rem auto 0; padding: 0.5rem 1rem; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  font: 500 0.78rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: var(--paper-lift);
+}
+.scroll-cue span { display: inline-block; margin-left: 0.35rem; animation: nudge 1.8s ease-in-out infinite; }
+.scroll-cue:hover { background: var(--surface); }
+html.story-on .scroll-cue.is-off { visibility: hidden; }
+html.story-on .scroll-cue { position: absolute; z-index: 3; left: 50%; bottom: max(4svh, 1.5rem); margin: 0; translate: -50% 0; opacity: var(--cue, 1); }
+@media (prefers-reduced-motion: reduce) { .scroll-cue span { animation: none; } }
 .more-link { display: inline-block; padding: 0.45rem 0.2rem; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
 .more-link span { display: inline-block; animation: nudge 1.8s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(4px); } }
 
 /* pinned mode */
 html.story-on .story { height: calc(var(--frames, 7) * 75svh + 100svh); }
+html.story-on .intro-story { margin-bottom: -50svh; }   /* the work slides up over the parting clouds */
+html.story-on #work { position: relative; z-index: 1; }
 html.story-on .story-stage { position: sticky; top: var(--bar-h, 0px); height: calc(100svh - var(--bar-h, 0px)); display: block; padding: 0; overflow: visible; }
 html.story-on .story-visual {
   --vw: min(40vw, 58svh, 500px);
@@ -327,7 +340,51 @@ mark.hl {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply;
   background-image: radial-gradient(rgba(46, 53, 36, 0.12) 0.6px, transparent 0.7px); background-size: 4px 4px;
 }
-.story-visual svg { width: 100%; height: auto; display: block; }
+.story-visual svg, .about-visual svg { width: 100%; height: auto; display: block; }
+
+/* About: one page. Intro, Stanford and life outside class on the left; the automaton
+   (always turning, with a pause button and a note) stays beside them on wide screens. */
+#about-intro { --sec: var(--tint-sky); --b1: #CFE4F6; --b2: #E2EEF9; --h2c: #A9CDEB; }   /* a very pastel sky */
+.about-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; padding-top: clamp(2rem, 6vw, 4rem); }
+.about-text h1 { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.2; margin: 0 0 1.5rem; max-width: 22ch; }
+.about-text > p { color: var(--muted); font-size: 1.08rem; max-width: var(--measure); }
+.about-part { margin-top: clamp(2.5rem, 6vw, 3.5rem); padding-top: 1.75rem; border-top: 1px dashed var(--rule); max-width: var(--measure); }
+.about-part h2 { font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 1rem; }
+.about-part h2::before { content: "✦"; margin-right: 0.55em; color: var(--matcha); font-size: 1.1em; letter-spacing: 0; }
+.about-part p { color: var(--muted); }
+.about-degree { font-size: 1.15rem; color: var(--ink) !important; margin: 0 0 1rem; }
+.about-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
+.about-chips li { font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--chip-strong); color: var(--chip-strong-ink); border: 1px solid transparent; font-weight: 500; }   /* darker blue so the activities stand out */
+/* Outside class: the scrapbook's cover and my camera, set down side by side; each opens what it holds */
+.keepsakes { display: flex; align-items: flex-end; justify-content: space-around; gap: clamp(1.5rem, 6vw, 4.5rem); margin: 1.75rem 0 0.5rem; }
+.keepsake { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 0.7rem; cursor: pointer; text-decoration: none; color: var(--ink); }
+.keepsake img { display: block; height: auto; filter: drop-shadow(0 14px 16px rgba(20, 35, 55, 0.28)); transition: transform 0.25s ease; }
+.keepsake-book img { width: clamp(96px, 22vw, 140px); border-radius: 4px 8px 8px 4px; transform: rotate(-3deg); }
+.keepsake-camera img { width: clamp(150px, 34vw, 230px); transform: rotate(2deg); }
+.keepsake:hover img, .keepsake:focus-visible img { transform: rotate(0) translateY(-4px); }
+.keepsake:focus-visible { outline: 2.5px solid var(--matcha); outline-offset: 6px; border-radius: 6px; }
+.keepsake-label { font: 500 0.72rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.keepsake:hover .keepsake-label { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .keepsake img { transition: none; } }
+/* the film photos pop-up */
+.film-stage { min-height: 100%; display: grid; place-items: center; padding: 4rem 1rem; }
+.film-card { display: grid; justify-items: center; }
+.filmpop .photo-stack { width: min(560px, 82vw); margin: 0; }
+.filmpop .photo-stack figcaption { font-size: 0.78rem; }
+.about-visual { order: -1; width: min(480px, 100%); justify-self: center; }
+/* the sticky note: stuck over the top-right corner of the automaton, like an annotation */
+.about-visual { position: relative; }
+.annot {
+  position: absolute; z-index: 2; top: -1.1rem; right: -0.9rem; max-width: 11.5rem; margin: 0; padding: 0.6rem 0.85rem;
+  text-align: center; font-style: italic; font-size: 0.95rem; line-height: 1.35;
+  color: #2B2A22; background: #FBEFC0;   /* a real sticky note: the same yellow paper in light and dark mode */ border-radius: 3px; box-shadow: var(--paper-lift), 0 1px 0 rgba(0, 0, 0, 0.04); transform: rotate(4deg);
+}
+@media (max-width: 959px) { .annot { right: -0.25rem; top: -1.25rem; max-width: 10.5rem; font-size: 0.9rem; } }
+@media (min-width: 960px) {
+  .about-page { grid-template-columns: minmax(0, 1fr) min(40vw, 460px); gap: 4rem; }
+  .about-visual { order: 0; position: sticky; top: calc(var(--bar-h, 0px) + 1.5rem); }
+}
+
 .scene-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.25rem; }
 .chip, .btn {
   font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
@@ -335,7 +392,7 @@ mark.hl {
   transition: background-color .2s, transform .2s;
 }
 .chip:hover, .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); }   /* buttons stay plain; a faint grey on hover */
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.chip[aria-pressed="true"], .chip:active, .btn:active:not(:disabled) { background: var(--btn-on); color: var(--ink); border-color: var(--btn-on); }   /* light blue once clicked */
 .btn:disabled { opacity: 0.45; cursor: default; }
 .mech-legend { list-style: none; margin: 1.5rem 0 0; padding: 0; font-size: 0.8rem; line-height: 1.6; color: var(--muted); max-width: 30rem; }
 .mech-legend::before { content: "Care instructions:"; display: block; margin-bottom: 0.5rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
@@ -363,6 +420,14 @@ section::before, section::after {
 section::before {
   background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--sec, transparent) 40%, transparent) 14%, color-mix(in srgb, var(--sec, transparent) 40%, transparent) 86%, transparent);
 }
+#work > section::before {   /* each band blends from the previous section's colour into its own, so the colours flow */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--from, transparent) 55%, transparent), color-mix(in srgb, var(--sec, transparent) 55%, transparent) 45%, color-mix(in srgb, var(--sec, transparent) 55%, transparent));
+}
+#work > section:first-of-type::before { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--from) 55%, transparent) 12%, color-mix(in srgb, var(--sec) 55%, transparent) 70%); }
+#work > section:last-of-type::before { background: linear-gradient(to bottom, color-mix(in srgb, var(--from) 55%, transparent), color-mix(in srgb, var(--sec) 55%, transparent) 40%, color-mix(in srgb, var(--sec) 55%, transparent) 80%, transparent); }
+body.project-page #work > section::before {   /* a project page: its colour fades into the light-blue page above the footer */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--sec) 55%, transparent), color-mix(in srgb, var(--sec) 55%, transparent) 55%, transparent);
+}
 section::after {
   background:
     radial-gradient(closest-side, var(--b1, transparent), transparent 72%) no-repeat 6% 14% / min(560px, 80vw) min(560px, 80vw),
@@ -381,13 +446,14 @@ section::after {
     repeating-linear-gradient(90deg, var(--h2c, var(--tint-matcha)) 0 6px, transparent 6px 12px) 0 0 / 100% 3px no-repeat;
 }
 /* --sec: band colour (matches the tab) · --b1/--b2: blob colours · --h2c: heading underline */
-#making    { --sec: var(--tint-matcha); --b1: #C9E29B; --b2: #BFDDF2; --h2c: #BCD88A; }
-#research  { --sec: var(--tint-sky);    --b1: #A9D0F0; --b2: #DCCFF4; --h2c: #9CC6EA; }
-#writing   { --sec: var(--tint-pink);   --b1: #F5BCD0; --b2: #FBE7B0; --h2c: #F0AFC6; }
-#code      { --sec: var(--tint-butter); --b1: #F6DD86; --b2: #D6E6B4; --h2c: #F0D370; }
+/* Work flows like a sunrise: blue sky, then lilac, pink, peach and gold (--from is the colour each band starts from) */
+#making    { --from: var(--tint-sky);   --sec: var(--tint-lilac);  --b1: #D3C2F2; --b2: #C5DEF4; --h2c: #9CC6EA; }   /* underline in light blue */
+#research  { --from: var(--tint-lilac); --sec: var(--tint-pink);   --b1: #F5BCD0; --b2: #DCCFF4; --h2c: #F0AFC6; }
+#writing   { --from: var(--tint-pink);  --sec: var(--tint-peach);  --b1: #F8C9A4; --b2: #F5C6D6; --h2c: #F3BC92; }
+#code      { --from: var(--tint-peach); --sec: var(--tint-butter); --b1: #F6DD86; --b2: #F8C9A4; --h2c: #F0D370; }
 #education { --sec: var(--tint-lilac);  --b1: #D3C2F2; --b2: #C5DEF4; --h2c: #C9B6EE; }
 #hobbies   { --sec: var(--tint-peach);  --b1: #F8C9A4; --b2: #F5C6D6; --h2c: #F3BC92; }
-#contact   { --sec: var(--tint-mint);   --b1: #B5E2CF; --b2: #C6E0F4; --h2c: #A6D9C4; }
+#contact   { --sec: var(--tint-sky);    --b1: #CFE4F6; --b2: #E2EEF9; --h2c: #A9CDEB; }   /* a very pastel sky, like About */
 .custom-section { --sec: var(--tint-pink); --b1: #F5BCD0; --b2: #E0D3F5; --h2c: #F0AFC6; }
 @media (prefers-color-scheme: dark) {
   #making, #research, #writing, #code, #education, #hobbies, #contact, .custom-section { --h2c: color-mix(in srgb, var(--b1) 45%, transparent); }
@@ -439,16 +505,193 @@ figure.talk video { width: 100%; height: auto; display: block; border-radius: 4p
 figcaption { font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); margin-top: 0.7rem; max-width: var(--measure); }
 figcaption::before { content: "fig. "; color: var(--matcha); }
 
+/* Track Record: user study (label screens, findings, charts, quotes) */
+.project h4 { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 2.25rem 0 0.75rem; }
+.findings { padding-left: 1.1rem; max-width: var(--measure); }
+.findings li { margin-bottom: 0.6rem; }
+.label-screens .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.label-screens img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: var(--paper-lift); }
+.label-screens .screen { min-width: 0; }
+.screen-label { display: block; margin-top: 0.5rem; text-align: center; font: 500 0.75rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+body:not(.editing) .project.is-collapsed .screen-label { display: none; }   /* just the pictures on the card */
+.project figure.chart::before, .project figure.chart::after { display: none; }   /* no tape on charts */
+.chart { margin: 1.5rem 0; padding: 1.1rem 1.2rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; max-width: var(--measure); }
+.chart-title { margin: 0; font-weight: 600; font-size: 0.98rem; line-height: 1.35; }
+.chart-sub { margin: 0.15rem 0 1rem; font-size: 0.8rem; color: var(--muted); }
+.bar-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 2.2rem; gap: 0.7rem; align-items: center; padding: 0.3rem 0; }
+.bar-label { font-size: 0.85rem; }
+.bar-track { position: relative; height: 14px; background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px); background-size: 20% 100%; }
+.bar { position: absolute; inset: 0 auto 0 0; background: var(--matcha); border-radius: 0 4px 4px 0; }
+.bar-row:hover .bar { filter: brightness(1.15); }
+.bar-value { font-family: var(--font-mono); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.bar-axis { padding: 0; }
+.bar-axis .bar-track { height: 1rem; background: none; }
+.bar-axis i { position: absolute; transform: translateX(-50%); font: normal 0.68rem var(--font-mono); color: var(--muted); }
+.chart-data { margin-top: 0.7rem; font-size: 0.8rem; }
+.chart-data summary { cursor: pointer; color: var(--muted); }
+.chart-data table, .dot-table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart-data th, .chart-data td { text-align: left; padding: 0.25rem 1rem 0.25rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.dot-table { width: 100%; font-size: 0.85rem; }
+.dot-table th, .dot-table td { text-align: left; padding: 0.35rem 0.5rem 0.35rem 0; font-weight: 500; }
+.dot-table thead th { font-size: 0.72rem; font-weight: 400; color: var(--muted); line-height: 1.3; }
+.dots { display: inline-flex; align-items: center; gap: 4px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--muted); opacity: 0.5; }
+.dots i.on { background: var(--matcha); border-color: var(--matcha); opacity: 1; }
+.dots b { font: 500 0.8rem var(--font-mono); margin-left: 0.4rem; }
+.chart figcaption { margin-top: 0.8rem; }
+.quotes { display: grid; gap: 0.8rem; max-width: var(--measure); }
+@media (min-width: 560px) { .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quotes blockquote { margin: 0; padding: 1rem 1.1rem; background: color-mix(in srgb, var(--sec, var(--tint-matcha)) 70%, var(--surface)); border-radius: 6px; box-shadow: var(--paper-lift); }
+.quotes blockquote p { margin: 0 0 0.6rem; font-size: 0.95rem; line-height: 1.5; }
+.quotes cite { font-style: normal; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+
 @media (min-width: 960px) {
   .project, .also { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
   .project > div:first-of-type:not(.edit-tools) { position: sticky; top: calc(var(--bar-h, 0px) + 1.5rem); align-self: start; }   /* sticks just below the top bar */
 }
 
+/* ---------- project cards: a two-column grid per section ----------
+   js/main.js turns each project into a short card (.is-collapsed). Opening one
+   shows it on its own page (.is-page, body.project-page). */
+section.projects { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+section.projects > :not(.project) { grid-column: 1 / -1; }
+@media (min-width: 760px) {
+  section.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  section.projects > .project.is-tall { grid-row: span 2; }   /* one long card beside two shorter ones */
+}
+section.projects > .project {
+  padding: clamp(1.1rem, 3vw, 1.6rem); gap: 1rem; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 8px; box-shadow: var(--paper-lift); scroll-margin-top: calc(var(--bar-h, 0px) + 1rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+section.projects > .project::before { display: none; }   /* no dotted rows between cards */
+section.projects > .section-head + .project { padding-top: clamp(1.1rem, 3vw, 1.6rem); }
+section.projects > .project > div:first-of-type { position: static; }
+section.projects > .project:only-of-type { grid-column: 1 / -1; }   /* a section with one card uses the full width */
+
+/* the short card: picture, title, status, one paragraph, and the link */
+body:not(.editing) .project.is-collapsed { display: flex; flex-direction: column; gap: 0.7rem; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+body:not(.editing) .project.is-collapsed:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+body:not(.editing) .project.is-collapsed > div, body:not(.editing) .project.is-collapsed dl { display: contents; }
+body:not(.editing) .project.is-collapsed > div > *, body:not(.editing) .project.is-collapsed dl > * { display: none; }
+body:not(.editing) .project.is-collapsed > div > dl { display: contents; }   /* keeps the status pill reachable */
+body:not(.editing) .project.is-collapsed.show-thumb .proj-thumb { display: block; order: -1; margin: 0; max-height: 12rem; overflow: hidden; border-radius: 6px; pointer-events: none; }
+body:not(.editing) .project.is-collapsed .proj-thumb::before, body:not(.editing) .project.is-collapsed .proj-thumb::after,
+body:not(.editing) .project.is-collapsed .proj-thumb figcaption { display: none; }
+body:not(.editing) .project.is-collapsed .proj-thumb img, body:not(.editing) .project.is-collapsed .proj-thumb video { width: 100%; height: 12rem; object-fit: cover; object-position: top; box-shadow: none; }
+body:not(.editing) .project.is-collapsed .proj-thumb .screens img { height: auto; }
+body:not(.editing) .project.is-collapsed .proj-thumb video::-webkit-media-controls { display: none !important; }
+body:not(.editing) .project.is-collapsed h3 { display: block; margin: 0; }
+body:not(.editing) .project.is-collapsed .proj-status { display: block; margin: 0; }
+body:not(.editing) .project.is-collapsed .proj-summary {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin: 0; color: var(--muted); font-size: 0.95rem;
+}
+.proj-toggle {
+  align-self: flex-start; margin-top: auto; text-decoration: none;
+  font: 600 0.82rem var(--font-body); letter-spacing: 0.02em; color: var(--ink); background: transparent;
+  border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.35rem 0.95rem;
+}
+.proj-toggle::after { content: " →"; }
+.proj-toggle:hover { background: color-mix(in srgb, var(--sec, var(--tint-matcha)) 70%, transparent); }
+body.editing .proj-toggle, .project.is-page .proj-toggle { display: none; }
+@media (prefers-reduced-motion: reduce) { body:not(.editing) .project.is-collapsed { transition: none; } }
+/* the short summary written for the card: shown only on cards (and while editing, labelled) */
+.card-summary { display: none; }
+body.editing .card-summary { display: block; padding: 0.5rem 0.75rem; border: 1px dashed var(--rule); border-radius: 6px; }
+body.editing .card-summary::before { content: "Card summary: "; font: 500 0.7rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+/* the tall card: its picture grows to fill the height; without a picture, a soft dotted tile */
+body:not(.editing) .project.is-collapsed.is-tall .proj-thumb { flex: 1 1 auto; max-height: none; min-height: 14rem; }
+body:not(.editing) .project.is-collapsed.is-tall .proj-thumb img, body:not(.editing) .project.is-collapsed.is-tall .proj-thumb video { height: 100%; min-height: 14rem; }
+body:not(.editing) .project.is-collapsed.is-tall .proj-thumb .screens { height: 100%; align-items: center; }
+body:not(.editing) .project.is-collapsed.is-tall .proj-thumb .screens img { height: auto; min-height: 0; }
+section.projects > .project.is-collapsed.is-tall:not(:has(.proj-thumb))::before {
+  content: ""; display: block; position: static; order: -1; flex: 1 1 auto; min-height: 12rem; border-radius: 6px;
+  background: radial-gradient(circle, var(--h2c, var(--rule)) 1.6px, transparent 2px) 0 0 / 16px 16px, color-mix(in srgb, var(--sec, var(--tint-matcha)) 60%, var(--surface));
+}
+body:not(.editing) .project.is-collapsed.is-tall h3 { font-size: 1.4rem; }
+/* a logo instead of a photo: shown whole, centred on a soft tile */
+.logo-fig { margin: 0 0 1.5rem; padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 6px; background: color-mix(in srgb, var(--sec, var(--tint-pink)) 55%, var(--surface)); }
+.logo-fig img { display: block; width: min(320px, 100%); height: auto; margin: 0 auto; background: none; box-shadow: none; }
+body:not(.editing) .project.is-collapsed .proj-thumb.logo-fig { display: flex; align-items: center; justify-content: center; }
+body:not(.editing) .project.is-collapsed .proj-thumb.logo-fig img { width: min(260px, 80%); height: auto; min-height: 0; object-fit: contain; }
+.project figure.logo-fig::before, .project figure.logo-fig::after { display: none; }
+section.projects > .project.is-page .proj-thumb.logo-fig img { width: min(340px, 100%); }
+
+/* ---------- separate pages: home (clouds, then the work), About, Contact ----------
+   js/main.js adds html.views-on and sets body.view-about / body.view-contact.
+   Without JavaScript, and while editing, everything shows on one page. */
+html.views-on body:not(.editing) #about, html.views-on body:not(.editing) #contact { display: none; }
+html.views-on body.view-about:not(.editing) #top > :not(#about),
+html.views-on body.view-contact:not(.editing) #top > :not(#contact) { display: none; }
+html.views-on body.view-about:not(.editing) #about { display: block; }
+/* Contact fits one screen: the heading, links and card are one group, centred in the space between the bar and the footer */
+html.views-on body.view-contact:not(.editing) #contact { display: grid; min-height: calc(100svh - var(--bar-h, 0px) - 5.5rem); padding: 2rem 0; align-content: center; }
+html.views-on body.view-contact:not(.editing) .wrap > footer { margin-top: 0; padding: 1.75rem 0 1.5rem; }
+@media (max-width: 859px) {
+  html.views-on body.view-contact:not(.editing) #contact { padding: 0.75rem 0 1rem; min-height: 0; }
+  .contact > .section-head { margin-bottom: 1.25rem; }
+  .contact ul { gap: 0.55rem; }
+  .id-mini { margin-top: 1.25rem; }
+  .id-mini .story-gem { margin: 0.1rem 0 0.25rem; }
+  .id-mini .story-gem img { max-width: 190px; }
+  html.views-on body.view-contact:not(.editing) .wrap > footer { padding: 1.5rem 0 1rem; }
+}
+
+/* ---------- a project on its own page ----------
+   Everything but the open project is hidden. Its parts are laid out as:
+   side column (back link, parts) | section name, title, main picture, facts, the rest. */
+body.project-page #top > :not(#work),
+body.project-page #work > :not(section:has(> .is-page)),
+body.project-page section:has(> .is-page) > :not(.is-page) { display: none; }
+body.project-page section:has(> .is-page) { display: block; padding-top: clamp(1.5rem, 5vw, 3rem); min-height: 100vh; }
+section.projects > .project.is-page {
+  display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; max-width: 72rem; margin: 0 auto;
+  padding: 0; background: transparent; border: 0; box-shadow: none;
+}
+.project.is-page > div, .project.is-page > div > dl { display: contents; }
+.project.is-page > div > *, .project.is-page dl > * { grid-column: -2 / -1; order: 5; }
+.proj-side { order: 0; margin-bottom: 1.5rem; }
+.proj-back {
+  display: inline-block; font: 500 0.78rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+  color: var(--ink); background: color-mix(in srgb, var(--sec, var(--tint-matcha)) 80%, var(--surface)); padding: 0.45rem 0.8rem; border-radius: 6px;
+}
+.proj-back:hover { background: var(--h2c, var(--tint-matcha)); }
+.proj-toc { display: none; list-style: none; margin: 2.25rem 0 0; padding: 0; }
+.proj-toc a { display: block; padding: 0.35rem 0; color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.proj-toc a:hover { color: var(--ink); }
+.project.is-page .proj-kicker { order: 1; margin: 0 0 0.6rem; font: 500 0.72rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.project.is-page h3 { order: 2; font-size: clamp(1.8rem, 4.5vw, 2.7rem); line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 1.5rem; max-width: 26ch; text-wrap: balance; }
+.project.is-page .proj-thumb { order: 3; margin: 0 0 1.75rem; }
+.project.is-page .proj-thumb img, .project.is-page .proj-thumb video { width: 100%; height: auto; }
+.project.is-page > div > dl {   /* facts in one row: label over value */
+  order: 4; display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: minmax(0, 1fr); column-gap: 1.5rem;
+  padding: 1.1rem 0; margin: 0 0 1.75rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.project.is-page dl > * { order: 0; grid-column: auto; }
+.project.is-page dl dt { margin: 0; }
+.project.is-page dl dd { margin: 0.25rem 0 0; font-size: 0.92rem; }
+@media (max-width: 640px) {
+  .project.is-page > div > dl { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: minmax(0, 1fr); }
+  .project.is-page dl dt:not(:first-child) { margin-top: 0.9rem; }
+}
+.project.is-page > div > p, .project.is-page > div > ul, .project.is-page > div > ol { max-width: 42rem; }
+.proj-next {
+  order: 6; grid-column: -2 / -1; display: block; margin-top: 3rem; padding: 1.5rem 0 0.5rem; border-top: 1px solid var(--rule);
+  text-decoration: none; color: var(--ink); font-size: clamp(1.15rem, 2.5vw, 1.45rem); font-weight: 600;
+}
+.proj-next span { display: block; font: 500 0.72rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+.proj-next:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 1000px) {
+  section.projects > .project.is-page { grid-template-columns: 12rem minmax(0, 1fr); column-gap: 4rem; }
+  .proj-side { grid-column: 1; grid-row: 1 / span 60; align-self: start; position: sticky; top: calc(var(--bar-h, 0px) + 2rem); margin: 0; }
+  .proj-toc { display: block; }
+}
+
 /* ---------- pop-ups (photos and video float over a blurred page) ---------- */
 html:has(dialog.popup[open]) { overflow: hidden; }
 dialog.popup { border: 0; padding: 0; margin: 0; background: transparent; color: var(--ink); max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; overflow: auto; }
-dialog.popup::backdrop { background: rgba(248, 246, 239, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-@media (prefers-color-scheme: dark) { dialog.popup::backdrop { background: rgba(21, 25, 19, 0.86); } }
+dialog.popup::backdrop { background: color-mix(in srgb, var(--paper) 85%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+@media (prefers-color-scheme: dark) { dialog.popup::backdrop { background: rgba(17, 24, 33, 0.88); } }
 .popup-close {
   position: fixed; top: 1rem; right: 1rem; z-index: 2; width: 2.75rem; height: 2.75rem; border-radius: 50%;
   border: 1px solid var(--ink); background: var(--surface); color: var(--ink); font-size: 1.6rem; line-height: 1; padding: 0 0 0.15rem; cursor: pointer; box-shadow: var(--shadow);
@@ -498,9 +741,13 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 
 .back-link { display: inline-block; margin-top: 2.5rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .back-link::before { content: "← "; text-decoration: none; display: inline-block; margin-right: 0.3em; }
-.scrap-title { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 1.5rem 0 0.75rem; max-width: none; text-transform: lowercase; }
+/* the scrapbook pop-up: the book and its controls float over the blurred About page */
+.scrap-inner { width: min(1120px, 100%); margin: 0 auto; padding: clamp(2.5rem, 6vh, 4rem) clamp(1rem, 4vw, 2rem) 1rem; text-align: center; }
+.scrappop .scrap-lede { margin-left: auto; margin-right: auto; }
+@media (max-width: 639px) { .scrap-inner { padding-top: 4.5rem; } }
+.scrap-title { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 0.5rem; max-width: none; text-transform: none; letter-spacing: 0; }
 .scrap-lede { color: var(--muted); max-width: var(--measure); margin: 0 0 2rem; }
-.book-wrap { width: 100%; height: clamp(420px, calc(100svh - 330px), 820px); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.book-wrap { width: 100%; height: clamp(380px, calc(100svh - 300px), 820px); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 @media (max-height: 560px) and (orientation: landscape) { .book-wrap { height: max(300px, calc(100svh - 120px)); } }
 #book { flex: none; transition: transform .6s ease; }
 #book.at-start { transform: translateX(-25%); }   /* a closed book shows one page: slide it to the middle */
@@ -520,6 +767,52 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 @media (min-width: 560px) { .spread .pair { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- contact + footer ---------- */
+/* Contact: the links on the left, a small ID card on the right */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.id-mini { width: min(440px, 100%); margin: 2.5rem 0 0; transform: rotate(-2deg); }
+/* film photos as a stack of cards (About, under the scrapbook); clicking sends the top photo to the back (js/main.js) */
+.contact-side { display: grid; justify-items: center; min-width: 0; }
+.photo-stack { width: min(320px, 85%); margin: 2rem 0 0.5rem; }
+.photo-stack .stack { all: unset; position: relative; display: block; width: 100%; aspect-ratio: 900 / 596; cursor: pointer; border-radius: 4px; }
+.photo-stack .stack:focus-visible { outline: 2.5px solid var(--matcha); outline-offset: 6px; }
+.photo-stack img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  border: 6px solid #FFFFFF; border-bottom-width: 6px; border-radius: 3px; background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(20, 35, 55, 0.12), 0 10px 22px -12px rgba(20, 35, 55, 0.45);
+  --k: 4; z-index: calc(20 - var(--k));
+  transform: translate(calc(min(var(--k), 3) * 5px), calc(min(var(--k), 3) * -4px)) rotate(calc(min(var(--k), 3) * 2.2deg - 3deg));
+}
+.photo-stack img:nth-child(n+5) { visibility: hidden; }   /* until the script sets the order, show the top four */
+.photo-stack img[style] { visibility: visible; }
+.photo-stack img[style] { opacity: 0; }   /* only the top four cards show; the rest wait behind */
+.photo-stack img[style*="--k: 0"], .photo-stack img[style*="--k: 1"], .photo-stack img[style*="--k: 2"], .photo-stack img[style*="--k: 3"] { opacity: 1; }
+.photo-stack img { transition: transform 0.45s cubic-bezier(.2, .8, .2, 1), opacity 0.3s; }
+.photo-stack img.leaving { transform: translate(115%, -6%) rotate(14deg); transition-duration: 0.32s; z-index: 30; opacity: 1; }
+.photo-stack .stack:hover img[style*="--k: 0"] { transform: translate(-2px, -3px) rotate(-4deg); }
+.photo-stack figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; font-size: 0.7rem; max-width: none; white-space: nowrap; }
+.photo-stack figcaption::before { content: none; }
+.stack-count { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .photo-stack img { transition: none; } }
+.id-mini .id-band { padding: 0.5rem 1rem; font-size: 0.68rem; }
+.id-mini .id-cn { font-size: 1rem; }
+.id-mini .id-body { padding: 1rem; gap: 1rem; }
+.id-mini .id-photo { width: 92px; }
+@media (max-width: 639px) { .id-mini .id-body { grid-template-columns: 60px minmax(0, 1fr); } .id-mini .id-photo { width: 60px; } }
+.id-mini .label { font-size: 0.68rem !important; margin: 0 0 0.3rem; color: var(--muted); }
+.id-mini .story-gem { margin: 0 0 0.5rem; }
+.id-mini .story-gem img { max-width: 230px; }
+.id-mini .spec, .id-mini .spec dl { font-size: 0.68rem; letter-spacing: 0.04em; }
+.id-mini .spec dl { gap: 0.1rem 0.8rem; }
+.id-mini .spec dd { overflow-wrap: anywhere; letter-spacing: 0.02em; }
+@media (min-width: 860px) {
+  /* heading and links on the left, the card on the right; the pair is centred, so neither side is empty */
+  .contact { grid-template-columns: max-content minmax(0, 440px); grid-template-rows: auto auto; column-gap: clamp(4rem, 9vw, 8rem); justify-content: center; align-items: center; }
+  .contact > .section-head { grid-column: 1; grid-row: 1; align-self: end; margin-bottom: 1.75rem; }
+  .contact > ul { grid-column: 1; grid-row: 2; align-self: start; }
+  .contact-side { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .id-mini { margin: 0; }
+}
+footer a { text-transform: none; letter-spacing: 0.02em; }   /* the email stays lowercase */
 .contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; font-family: var(--font-body); font-size: 1rem; }
 .contact li::before { content: "→ "; color: var(--matcha); }
 footer {
@@ -527,12 +820,11 @@ footer {
   margin-top: var(--space); padding: 2rem 0 3.5rem; border-top: 1px solid var(--rule);
   font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
 }
-footer::before { content: "[!]"; color: var(--matcha); }
 
 /* ---------- paper feel ----------
    One fixed, click-through layer of grain, fibres and mottling over the
    whole site (including the crinkling sheet), plus washi tape on figures and
-   a torn edge above the footer. Pure CSS: nothing is added to the page. */
+   sparkles above the footer. Pure CSS: nothing is added to the page. */
 body::after {
   content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none;
   background-image: var(--paper-texture); background-size: 220px 220px, 360px 360px, 640px 640px; opacity: 0.45;
@@ -541,7 +833,7 @@ body::after {
 
 /* washi tape holding photos and the automaton card in place */
 .project figure, .custom-section figure { position: relative; }
-.project figure::before, .project figure::after, .custom-section figure::before, .poster::before {
+.project figure::before, .project figure::after, .custom-section figure::before {
   content: ""; position: absolute; z-index: 1; top: -0.7rem; width: 5.5rem; height: 1.45rem; pointer-events: none;
   background: var(--tape-a); box-shadow: 0 1px 2px rgba(46, 53, 36, 0.12);
   clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 9%, 94% 0, 100% 10%, 100% 90%, 94% 100%, 88% 91%, 82% 100%, 18% 100%, 12% 92%, 6% 100%, 0 90%);
@@ -551,13 +843,12 @@ body::after {
 /* inside a coloured section the tape matches it: the section's colour, plus its second blob colour */
 section .project figure::before { background: color-mix(in srgb, color-mix(in srgb, var(--h2c, var(--tint-matcha)) 55%, #FFFFFF) 85%, transparent); }
 section .project figure::after { background: color-mix(in srgb, color-mix(in srgb, var(--b2, var(--tint-pink)) 60%, #FFFFFF) 85%, transparent); }
-.poster::before { left: 50%; transform: translateX(-50%) rotate(-2deg); background: var(--tape-b); width: 6.5rem; }
 
-/* a torn strip of paper along the top of the footer */
+/* sparkles along the top of the footer */
 footer { position: relative; border-top: 0; }
-footer::after {
-  content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 10px; background: var(--rule); opacity: 0.7;
-  clip-path: polygon(0 60%, 3% 20%, 6% 70%, 9% 30%, 12% 80%, 15% 40%, 18% 65%, 21% 15%, 24% 70%, 27% 35%, 30% 75%, 33% 25%, 36% 60%, 39% 10%, 42% 70%, 45% 30%, 48% 80%, 51% 40%, 54% 65%, 57% 20%, 60% 75%, 63% 35%, 66% 70%, 69% 15%, 72% 60%, 75% 30%, 78% 80%, 81% 40%, 84% 70%, 87% 20%, 90% 65%, 93% 35%, 96% 75%, 100% 30%, 100% 100%, 0 100%);
+footer::after {   /* a little row of sparkles above the copyright line */
+  content: "⋆   ✦   ⋆"; position: absolute; left: 50%; top: -0.4rem; translate: -50% 0; white-space: pre;
+  font-family: var(--font-body); font-size: 0.95rem; letter-spacing: 0.1em; color: var(--matcha); opacity: 0.8;
 }
 
 /* ---------- cursors: the standard hand over anything clickable ---------- */
