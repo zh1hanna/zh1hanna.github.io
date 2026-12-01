@@ -135,7 +135,7 @@
     var S = stories.map(function (story) {
       var frames = Array.prototype.slice.call(story.querySelectorAll('.story-frame'));
       return { el: story, frames: frames, visual: story.querySelector('.story-visual'), real: story.querySelector('.real-layer'),
-               intro: !!story.querySelector('.real-layer'), target: 0, current: 0 };
+               intro: !!story.querySelector('.real-layer'), cue: story.querySelector('.scroll-cue'), target: 0, current: 0 };
     });
     var aboutIntro = document.getElementById('about-intro');
     if (aboutIntro) S.push({ el: aboutIntro, frames: [], crank: true, target: 0, current: 0 });
@@ -162,6 +162,9 @@
         // the clouds part to either side and drift toward you while the card floats up and fades;
         // halfway through, the work starts sliding up into the gap (see .intro-story in the CSS)
         s.el.style.setProperty('--part', ease(p / 0.7).toFixed(4));
+        var cue = 1 - ease(p / 0.2);   // the "scroll to see my work" hint fades first
+        s.el.style.setProperty('--cue', cue.toFixed(3));
+        if (s.cue) s.cue.classList.toggle('is-off', cue < 0.02);
         s.frames.forEach(function (f) { fade(f, 1, ease((p - 0.15) / 0.45)); });
         var realO = 1 - ease((p - 0.6) / 0.4);   // the sky fades as the work slides up over it
         s.el.style.setProperty('--real-o', realO.toFixed(3));
