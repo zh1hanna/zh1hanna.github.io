@@ -353,13 +353,14 @@ mark.hl {
 .about-chips li { font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: color-mix(in srgb, var(--tint-lilac) 80%, var(--surface)); border: 1px solid var(--rule); }
 .about-part .scrap-preview { margin: 1.5rem 0 1.25rem; max-width: 26rem; }
 .about-visual { order: -1; width: min(480px, 100%); justify-self: center; }
-/* the sticky note above the automaton, on the right; its arrow comes off the note's right edge and curls down into the drawing */
+/* the sticky note: stuck over the top-right corner of the automaton, like an annotation */
+.about-visual { position: relative; }
 .annot {
-  position: relative; z-index: 2; display: block; width: fit-content; max-width: 12.5rem; margin: 0 4.75rem 1.4rem auto; padding: 0.55rem 0.9rem;
-  text-align: center; font-style: italic; font-size: 1rem; line-height: 1.35; color: var(--ink);
-  background: color-mix(in srgb, var(--tint-butter) 88%, transparent); border-radius: 4px; box-shadow: var(--paper-lift); transform: rotate(3deg);
+  position: absolute; z-index: 2; top: -1.1rem; right: -0.9rem; max-width: 11.5rem; margin: 0; padding: 0.6rem 0.85rem;
+  text-align: center; font-style: italic; font-size: 0.95rem; line-height: 1.35;
+  color: #2B2A22; background: #FBEFC0;   /* a real sticky note: the same yellow paper in light and dark mode */ border-radius: 3px; box-shadow: var(--paper-lift), 0 1px 0 rgba(0, 0, 0, 0.04); transform: rotate(4deg);
 }
-.about-visual .annot-arrow { position: absolute; left: calc(100% - 9.6rem); top: 50%; width: 12.5rem; height: auto; color: #33404C; filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.9)); transform: rotate(-3deg); pointer-events: none; }
+@media (max-width: 959px) { .annot { right: -0.25rem; top: -1.25rem; max-width: 10.5rem; font-size: 0.9rem; } }
 @media (min-width: 960px) {
   .about-page { grid-template-columns: minmax(0, 1fr) min(40vw, 460px); gap: 4rem; }
   .about-visual { order: 0; position: sticky; top: calc(var(--bar-h, 0px) + 1.5rem); }
