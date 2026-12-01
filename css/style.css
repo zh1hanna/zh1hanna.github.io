@@ -588,8 +588,7 @@ html.views-on body.view-contact:not(.editing) #contact { display: block; min-hei
    side column (back link, parts) | section name, title, main picture, facts, the rest. */
 body.project-page #top > :not(#work),
 body.project-page #work > :not(section:has(> .is-page)),
-body.project-page section:has(> .is-page) > :not(.is-page),
-body.project-page .wrap > footer { display: none; }
+body.project-page section:has(> .is-page) > :not(.is-page) { display: none; }
 body.project-page section:has(> .is-page) { display: block; padding-top: clamp(1.5rem, 5vw, 3rem); min-height: 100vh; }
 section.projects > .project.is-page {
   display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; max-width: 72rem; margin: 0 auto;
@@ -710,6 +709,7 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 @media (min-width: 560px) { .spread .pair { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- contact + footer ---------- */
+footer a { text-transform: none; letter-spacing: 0.02em; }   /* the email stays lowercase */
 .contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; font-family: var(--font-body); font-size: 1rem; }
 .contact li::before { content: "→ "; color: var(--matcha); }
 footer {
@@ -717,7 +717,6 @@ footer {
   margin-top: var(--space); padding: 2rem 0 3.5rem; border-top: 1px solid var(--rule);
   font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
 }
-footer::before { content: "[!]"; color: var(--matcha); }
 
 /* ---------- paper feel ----------
    One fixed, click-through layer of grain, fibres and mottling over the
