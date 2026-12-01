@@ -235,11 +235,12 @@
         if (left < nav.scrollLeft || right > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: left - 16, behavior: 'smooth' });
       }
     }
-    var seen = {}, held = null, holdTimer = null;
+    var seen = {}, held = null, holdTimer = null, home = document.getElementById('top');
     function atBottom() { return window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4; }
     function update() {
       if (held) return;                                       // a tab was just clicked: keep it lit until the page settles
       var hit = null;
+      if (home && home.hidden) { activate(null); return; }    // scrapbook view: only "For fun" (aria-current) is lit
       if (atBottom()) hit = map[map.length - 1];              // the last section is short and never reaches the middle band
       else map.forEach(function (x) { if (seen[x.el.id]) hit = hit || x; });
       activate(hit ? hit.a : null);
