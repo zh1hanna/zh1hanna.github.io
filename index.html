@@ -721,9 +721,10 @@
       </div>
     </section>
   </main>
-  <main id="scrapbook-view" hidden="">
-    <a class="back-link" href="#hobbies">Back to the main page</a>
-    <h1 class="scrap-title">Scrapbook Spreads</h1>
+  <dialog id="scrapbook-view" class="popup scrappop" aria-labelledby="scrap-title">
+    <button class="popup-close" type="button" aria-label="Close the scrapbook">×</button>
+    <div class="scrap-inner">
+    <h2 class="scrap-title" id="scrap-title">Scrapbook Spreads</h2>
     <p class="scrap-lede">Seven spreads from my notebook. Turn the pages by dragging a corner, using the buttons, or pressing the arrow keys.</p>
     <div class="book-wrap"><div id="book" aria-label="Scrapbook, a flippable book of seven spreads"></div></div>
     <div class="controls">
@@ -734,7 +735,8 @@
     </div>
     <p class="scrap-lede" id="book-note" hidden=""></p>
     <div class="spread-list" id="spread-list" hidden=""></div>
-  </main>
+    </div>
+  </dialog>
   <footer>© 2026 Zhihanna Liu · <a href="mailto:zhihannaliu@stanford.edu">zhihannaliu@stanford.edu</a></footer>
 </div>
 <script type="application/json" id="scrapbook-data">{"front": "images/scrapbook/front.webp", "back": "images/scrapbook/back.webp", "pages": [{"src": "images/scrapbook/page-01.webp", "alt": "Spread 1. Left page: a Stanford Theatre collage with ticket stubs, dried flowers, small framed pictures, and a photo from The Sound of Music."}, {"src": "images/scrapbook/page-02.webp", "alt": "Spread 1. Right page: a Chicago pennant, a framed photo of two friends, and a collage of peaches and cherry tomatoes under crinkled paper that reads summer."}, {"src": "images/scrapbook/page-03.webp", "alt": "Spread 2. Left page: a collage titled Today at the Aquarium, with photos of Monterey buildings, a bookstore receipt, and lace trim."}, {"src": "images/scrapbook/page-04.webp", "alt": "Spread 2. Right page: tissue paper and lace frames around black-and-white photobooth photos, with a gold ladybug and a small cat stamp."}, {"src": "images/scrapbook/page-05.webp", "alt": "Spread 3. Left page: Photomatica lettering, a fawn sticker, and a Caltrain ticket."}, {"src": "images/scrapbook/page-06.webp", "alt": "Spread 3. Right page: three photobooth strips on green gingham tape above a handwritten journal entry in pink ink."}, {"src": "images/scrapbook/page-07.webp", "alt": "Spread 4. Left page: a receipt, Chinese text labels, and a sticker of a character holding a glowing torch."}, {"src": "images/scrapbook/page-08.webp", "alt": "Spread 4. Right page: 13 de Marzo cafe lettering above pixel-art bears in a city skyline."}, {"src": "images/scrapbook/page-09.webp", "alt": "Spread 5. Left page: a Shanghai metro ticket, a hand-drawn alphabet card, a leopard-print star, a red chair sticker, and a sketched floor plan."}, {"src": "images/scrapbook/page-10.webp", "alt": "Spread 5. Right page: the words La Bonne Fee in green blocks, a bunny drawing, and a purple Oxygen Shop label."}, {"src": "images/scrapbook/page-11.webp", "alt": "Spread 6. Left page: receipts from a coffee shop and a bagel shop, a film label, and small pixel stickers."}, {"src": "images/scrapbook/page-12.webp", "alt": "Spread 6. Right page: a lace-trimmed panel with a sheep sticker and polka dots, a tea label with a fox, and a cloud-shaped sticker with a quote."}, {"src": "images/scrapbook/page-13.webp", "alt": "Spread 7. Left page: a New York collage with a comic panel, bookshop and bagel stickers, and a short handwritten note."}, {"src": "images/scrapbook/page-14.webp", "alt": "Spread 7. Right page: a restaurant receipt with a photobooth strip of three friends in a blue heart-shaped frame, a gold heart sticker, and shop labels."}]}</script>

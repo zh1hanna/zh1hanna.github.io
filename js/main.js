@@ -458,13 +458,13 @@
       prev.addEventListener('click', function () { flip.flipPrev(); });
       next.addEventListener('click', function () { flip.flipNext(); });
       document.addEventListener('keydown', function (e) {
-        if (scrapbook.hidden) return;
+        if (!scrapbook.open) return;
         if (e.key === 'ArrowLeft') flip.flipPrev();
         if (e.key === 'ArrowRight') flip.flipNext();
       });
       function refit() { fit(); try { flip.update(); } catch (e) {} update(); }
-      window.addEventListener('resize', function () { if (!scrapbook.hidden) setTimeout(refit, 100); });
-      if (window.ResizeObserver) new ResizeObserver(function () { if (!scrapbook.hidden) refit(); }).observe(wrapEl);
+      window.addEventListener('resize', function () { if (scrapbook.open) setTimeout(refit, 100); });
+      if (window.ResizeObserver) new ResizeObserver(function () { if (scrapbook.open) refit(); }).observe(wrapEl);
       bookUpdate = refit;
       update();
       setTimeout(refit, 300);   // once more after fonts and layout settle
@@ -502,16 +502,20 @@
     toggleBtn.addEventListener('click', function () { showList(!listEl.hidden ? false : true); });
 
 
-    // Switch between the portfolio and the scrapbook
+    // The scrapbook opens as a pop-up over the About page (#scrapbook); closing it goes back to #hobbies
+    scrapbook.querySelector('.popup-close').addEventListener('click', function () { scrapbook.close(); });
+    scrapbook.addEventListener('click', function (e) { if (e.target === scrapbook || e.target.classList.contains('scrap-inner')) scrapbook.close(); });
+    scrapbook.addEventListener('close', function () {
+      document.title = 'About | Zhihanna Liu';
+      if (hashId() === 'scrapbook') { try { history.replaceState(null, '', '#hobbies'); } catch (e) {} }
+    });
     function show(id) {
       var showScrapbook = id === 'scrapbook';
-      portfolio.hidden = showScrapbook;
-      scrapbook.hidden = !showScrapbook;
-      if (showScrapbook && window.projectRoute) window.projectRoute('scrapbook');   // leave any project page
-      if (showScrapbook) { navScrap.setAttribute('aria-current', 'page'); } else { navScrap.removeAttribute('aria-current'); }
-      document.title = showScrapbook ? 'Scrapbook | Zhihanna Liu' : TITLE_HOME;
+      if (!showScrapbook && scrapbook.open) scrapbook.close();
       if (showScrapbook) {
-        window.scrollTo(0, 0);
+        if (!document.body.classList.contains('view-about')) show('hobbies');   // the About page sits behind it
+        if (!scrapbook.open) { if (scrapbook.showModal) scrapbook.showModal(); else scrapbook.setAttribute('open', ''); }
+        document.title = 'Scrapbook | Zhihanna Liu';
         if (!flip && !bookFailed) {
           try { buildBook(); }
           catch (err) { bookFailed = true; showList(true, 'The flip book could not start in this browser, so all the spreads are shown below.'); }

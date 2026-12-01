@@ -46,7 +46,7 @@
     var toggleCopy = copy.querySelector('#book-list-toggle'); if (toggleCopy) toggleCopy.textContent = 'Show all spreads';
     var statusCopy = copy.querySelector('#book-status'); if (statusCopy) statusCopy.textContent = 'Cover';
     var homeCopy = copy.querySelector('#top'); if (homeCopy) homeCopy.removeAttribute('hidden');
-    var scrapCopy = copy.querySelector('#scrapbook-view'); if (scrapCopy) scrapCopy.setAttribute('hidden', '');
+    var scrapCopy = copy.querySelector('#scrapbook-view'); if (scrapCopy) scrapCopy.removeAttribute('open');
     Array.prototype.forEach.call(copy.querySelectorAll('nav a[aria-current]'), function (n) { n.removeAttribute('aria-current'); });
     var titleCopy = copy.querySelector('title'); if (titleCopy) titleCopy.textContent = 'Zhihanna Liu\'s Portfolio';
     // drop the editor script itself; the live page loads it again on #edit
