@@ -22,7 +22,10 @@
 
   function downloadPage() {
     var copy = document.documentElement.cloneNode(true);
-    Array.prototype.forEach.call(copy.querySelectorAll('.edit-bar, .edit-ui'), function (n) { n.remove(); });
+    Array.prototype.forEach.call(copy.querySelectorAll('.edit-bar, .edit-ui, .proj-toggle'), function (n) { n.remove(); });
+    ['is-collapsed', 'is-open', 'proj-summary', 'proj-thumb', 'proj-status'].forEach(function (c) {   // project-card state from main.js
+      Array.prototype.forEach.call(copy.querySelectorAll('.' + c), function (n) { n.classList.remove(c); if (!n.getAttribute('class')) n.removeAttribute('class'); });
+    });
     Array.prototype.forEach.call(copy.querySelectorAll('[contenteditable]'), function (n) { n.removeAttribute('contenteditable'); });
     Array.prototype.forEach.call(copy.querySelectorAll('figcaption[data-empty]'), function (n) { n.remove(); });
     var body = copy.querySelector('body');

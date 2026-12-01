@@ -213,6 +213,55 @@
     });
   })();
 
+  /* ---------- project cards ----------
+     Each project starts as a short card (picture, title, status, one paragraph)
+     in a two-column grid. "Read more" opens it to full width with everything
+     in it. Without JavaScript, and while editing, every project shows in full.
+     Only classes and buttons are added here; editor.js strips them on save. */
+  (function () {
+    var LABEL_OPEN = 'Read more', LABEL_CLOSE = 'Show less';
+    function setup(card) {
+      if (card.querySelector(':scope > .proj-toggle') || card.closest('#education')) return;
+      var body = card.querySelectorAll(':scope > div:not(.edit-tools)')[1]; if (!body) return;
+      // the summary is the first full paragraph (skips lead-ins that end in ":" and "Next:" notes)
+      var summary = Array.prototype.find.call(body.querySelectorAll(':scope > p'), function (p) {
+        var t = p.textContent.trim(); return t && !/:$/.test(t) && !p.classList.contains('quiet');
+      });
+      if (!summary) return;
+      summary.classList.add('proj-summary');
+      var fig = body.querySelector(':scope > figure'); if (fig) fig.classList.add('proj-thumb');
+      var pill = card.querySelector('dd .pill'); if (pill) pill.parentNode.classList.add('proj-status');
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'proj-toggle'; btn.setAttribute('aria-expanded', 'false');
+      if (card.id) btn.setAttribute('aria-controls', card.id);
+      btn.textContent = LABEL_OPEN;
+      card.appendChild(btn);
+      card.classList.add('is-collapsed');
+    }
+    function setOpen(card, open, scroll) {
+      var btn = card.querySelector(':scope > .proj-toggle'); if (!btn) return;
+      card.classList.toggle('is-open', open); card.classList.toggle('is-collapsed', !open);
+      btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? LABEL_CLOSE : LABEL_OPEN;
+      if (scroll && card.getBoundingClientRect().top < 0) card.scrollIntoView();
+    }
+    function init() { Array.prototype.forEach.call(document.querySelectorAll('section.projects > .project'), setup); }
+    window.expandProject = function (el) {
+      var card = el.closest && el.closest('.project');
+      if (card && card.classList.contains('is-collapsed')) setOpen(card, true, false);
+    };
+    document.addEventListener('click', function (e) {
+      if (document.body.classList.contains('editing')) return;
+      var btn = e.target.closest('.proj-toggle');
+      if (btn) { var c = btn.closest('.project'); setOpen(c, !c.classList.contains('is-open'), true); return; }
+      var card = e.target.closest('.project.is-collapsed');   // a click anywhere on a short card opens it
+      if (card && !e.target.closest('a, button, video, summary')) { setOpen(card, true, false); card.querySelector('.proj-toggle').focus({ preventScroll: true }); }
+    });
+    init();
+    // projects added in the editor get their button once editing ends
+    new MutationObserver(function () { if (!document.body.classList.contains('editing')) init(); })
+      .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  })();
+
   /* ---------- top bar ----------
      The bar stays at the top; its height is shared with the CSS (so the scroll
      story and anchors sit below it), and the tab for the section you are
@@ -391,6 +440,7 @@
         } else if (flip) { bookUpdate(); setTimeout(bookUpdate, 150); }
       } else {
         var el = id && id !== 'edit' && id !== 'top' ? document.getElementById(id) : null;
+        if (el && window.expandProject) window.expandProject(el);   // a link to one project opens its card
         if (el) el.scrollIntoView(); else if (!id || id === 'top') window.scrollTo(0, 0);
       }
     }
