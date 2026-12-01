@@ -17,7 +17,7 @@
   --rule: #D2DEEA;
   --tint-matcha: #D5E6F6;
   --btn-on: #B5D6F0;   /* a button or tab once clicked */
-  --chip-strong: #3F79A8; --chip-strong-ink: #FFFFFF;   /* the About activity tags */
+  --chip-strong: #A9CDEB; --chip-strong-ink: #1D3550;   /* the About activity tags */
   --tint-sky: #CFE3F3;
   --tint-pink: #F7D6E0;
   --tint-butter: #FBEFC6;
@@ -53,7 +53,7 @@
     --rule: #2D3A4A;
     --tint-matcha: rgba(156, 200, 236, 0.16);
     --btn-on: #2E4F6E;
-    --chip-strong: #3A6E9C; --chip-strong-ink: #FFFFFF;
+    --chip-strong: #2F5679; --chip-strong-ink: #EAF2FA;
     --tint-sky: rgba(156, 200, 236, 0.16);
     --tint-pink: rgba(240, 168, 192, 0.18);
     --tint-butter: rgba(246, 222, 140, 0.16);
