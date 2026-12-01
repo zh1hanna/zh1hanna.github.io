@@ -410,6 +410,9 @@ section::before {
 }
 #work > section:first-of-type::before { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--from) 55%, transparent) 12%, color-mix(in srgb, var(--sec) 55%, transparent) 70%); }
 #work > section:last-of-type::before { background: linear-gradient(to bottom, color-mix(in srgb, var(--from) 55%, transparent), color-mix(in srgb, var(--sec) 55%, transparent) 40%, color-mix(in srgb, var(--sec) 55%, transparent) 80%, transparent); }
+body.project-page #work > section::before {   /* a project page: its colour fades into the light-blue page above the footer */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--sec) 55%, transparent), color-mix(in srgb, var(--sec) 55%, transparent) 55%, transparent);
+}
 section::after {
   background:
     radial-gradient(closest-side, var(--b1, transparent), transparent 72%) no-repeat 6% 14% / min(560px, 80vw) min(560px, 80vw),
