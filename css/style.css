@@ -496,6 +496,9 @@ figcaption::before { content: "fig. "; color: var(--matcha); }
 .findings li { margin-bottom: 0.6rem; }
 .label-screens .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
 .label-screens img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: var(--paper-lift); }
+.label-screens .screen { min-width: 0; }
+.screen-label { display: block; margin-top: 0.5rem; text-align: center; font: 500 0.75rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+body:not(.editing) .project.is-collapsed .screen-label { display: none; }   /* just the pictures on the card */
 .project figure.chart::before, .project figure.chart::after { display: none; }   /* no tape on charts */
 .chart { margin: 1.5rem 0; padding: 1.1rem 1.2rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; max-width: var(--measure); }
 .chart-title { margin: 0; font-weight: 600; font-size: 0.98rem; line-height: 1.35; }
