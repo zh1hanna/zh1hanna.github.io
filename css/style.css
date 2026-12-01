@@ -17,6 +17,7 @@
   --rule: #D2DEEA;
   --tint-matcha: #D5E6F6;
   --btn-on: #B5D6F0;   /* a button or tab once clicked */
+  --chip-strong: #3F79A8; --chip-strong-ink: #FFFFFF;   /* the About activity tags */
   --tint-sky: #CFE3F3;
   --tint-pink: #F7D6E0;
   --tint-butter: #FBEFC6;
@@ -52,6 +53,7 @@
     --rule: #2D3A4A;
     --tint-matcha: rgba(156, 200, 236, 0.16);
     --btn-on: #2E4F6E;
+    --chip-strong: #3A6E9C; --chip-strong-ink: #FFFFFF;
     --tint-sky: rgba(156, 200, 236, 0.16);
     --tint-pink: rgba(240, 168, 192, 0.18);
     --tint-butter: rgba(246, 222, 140, 0.16);
@@ -352,7 +354,7 @@ mark.hl {
 .about-part p { color: var(--muted); }
 .about-degree { font-size: 1.15rem; color: var(--ink) !important; margin: 0 0 1rem; }
 .about-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
-.about-chips li { font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: color-mix(in srgb, var(--tint-sky) 70%, var(--surface)); border: 1px solid var(--rule); }
+.about-chips li { font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--chip-strong); color: var(--chip-strong-ink); border: 1px solid transparent; font-weight: 500; }   /* darker blue so the activities stand out */
 .about-part .scrap-preview { margin: 1.5rem 0 1.25rem; max-width: 26rem; }
 .about-visual { order: -1; width: min(480px, 100%); justify-self: center; }
 /* the sticky note: stuck over the top-right corner of the automaton, like an annotation */
