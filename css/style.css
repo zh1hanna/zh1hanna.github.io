@@ -432,7 +432,7 @@ section::after {
 }
 /* --sec: band colour (matches the tab) · --b1/--b2: blob colours · --h2c: heading underline */
 /* Work flows like a sunrise: blue sky, then lilac, pink, peach and gold (--from is the colour each band starts from) */
-#making    { --from: var(--tint-sky);   --sec: var(--tint-lilac);  --b1: #D3C2F2; --b2: #C5DEF4; --h2c: #C3B5EE; }
+#making    { --from: var(--tint-sky);   --sec: var(--tint-lilac);  --b1: #D3C2F2; --b2: #C5DEF4; --h2c: #9CC6EA; }   /* underline in light blue */
 #research  { --from: var(--tint-lilac); --sec: var(--tint-pink);   --b1: #F5BCD0; --b2: #DCCFF4; --h2c: #F0AFC6; }
 #writing   { --from: var(--tint-pink);  --sec: var(--tint-peach);  --b1: #F8C9A4; --b2: #F5C6D6; --h2c: #F3BC92; }
 #code      { --from: var(--tint-peach); --sec: var(--tint-butter); --b1: #F6DD86; --b2: #F8C9A4; --h2c: #F0D370; }
