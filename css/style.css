@@ -355,7 +355,22 @@ mark.hl {
 .about-degree { font-size: 1.15rem; color: var(--ink) !important; margin: 0 0 1rem; }
 .about-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
 .about-chips li { font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--chip-strong); color: var(--chip-strong-ink); border: 1px solid transparent; font-weight: 500; }   /* darker blue so the activities stand out */
-.about-part .scrap-preview { margin: 1.5rem 0 1.25rem; max-width: 26rem; }
+/* Outside class: the scrapbook's cover and my camera, set down side by side; each opens what it holds */
+.keepsakes { display: flex; align-items: flex-end; gap: clamp(1.25rem, 4vw, 2.5rem); margin: 1.75rem 0 0.5rem; }
+.keepsake { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 0.7rem; cursor: pointer; text-decoration: none; color: var(--ink); }
+.keepsake img { display: block; height: auto; filter: drop-shadow(0 14px 16px rgba(20, 35, 55, 0.28)); transition: transform 0.25s ease; }
+.keepsake-book img { width: clamp(96px, 22vw, 140px); border-radius: 4px 8px 8px 4px; transform: rotate(-3deg); }
+.keepsake-camera img { width: clamp(150px, 34vw, 230px); transform: rotate(2deg); }
+.keepsake:hover img, .keepsake:focus-visible img { transform: rotate(0) translateY(-4px); }
+.keepsake:focus-visible { outline: 2.5px solid var(--matcha); outline-offset: 6px; border-radius: 6px; }
+.keepsake-label { font: 500 0.72rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.keepsake:hover .keepsake-label { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .keepsake img { transition: none; } }
+/* the film photos pop-up */
+.film-stage { min-height: 100%; display: grid; place-items: center; padding: 4rem 1rem; }
+.film-card { display: grid; justify-items: center; }
+.filmpop .photo-stack { width: min(560px, 82vw); margin: 0; }
+.filmpop .photo-stack figcaption { font-size: 0.78rem; }
 .about-visual { order: -1; width: min(480px, 100%); justify-self: center; }
 /* the sticky note: stuck over the top-right corner of the automaton, like an annotation */
 .about-visual { position: relative; }
@@ -675,7 +690,7 @@ section.projects > .project.is-page {
 /* ---------- pop-ups (photos and video float over a blurred page) ---------- */
 html:has(dialog.popup[open]) { overflow: hidden; }
 dialog.popup { border: 0; padding: 0; margin: 0; background: transparent; color: var(--ink); max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; overflow: auto; }
-dialog.popup::backdrop { background: rgba(248, 246, 239, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+dialog.popup::backdrop { background: color-mix(in srgb, var(--paper) 85%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 @media (prefers-color-scheme: dark) { dialog.popup::backdrop { background: rgba(21, 25, 19, 0.86); } }
 .popup-close {
   position: fixed; top: 1rem; right: 1rem; z-index: 2; width: 2.75rem; height: 2.75rem; border-radius: 50%;
@@ -753,7 +768,7 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 .id-mini { width: min(440px, 100%); margin: 2.5rem 0 0; transform: rotate(-2deg); }
 /* film photos as a stack of cards (About, under the scrapbook); clicking sends the top photo to the back (js/main.js) */
 .contact-side { display: grid; justify-items: center; min-width: 0; }
-.photo-stack { width: min(320px, 85%); margin: 2rem 0 0.5rem; }   /* About, under the scrapbook */
+.photo-stack { width: min(320px, 85%); margin: 2rem 0 0.5rem; }
 .photo-stack .stack { all: unset; position: relative; display: block; width: 100%; aspect-ratio: 900 / 596; cursor: pointer; border-radius: 4px; }
 .photo-stack .stack:focus-visible { outline: 2.5px solid var(--matcha); outline-offset: 6px; }
 .photo-stack img {

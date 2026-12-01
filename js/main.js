@@ -577,6 +577,7 @@
       holder.innerHTML = ''; holder.appendChild(copy);
     }, function () { if (holder) holder.innerHTML = ''; });
     var v = document.getElementById('automaton-video');
+    wire('filmpop', 'film-open');   // the camera on About opens the film photo stack
     wire('cutouts', 'cutouts-open');
     wire('videopop', 'video-open',
       function () { if (v && !reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } },
