@@ -1,6 +1,6 @@
 /* ==========================================================================
    Zhihanna Liu — portfolio styles
-   Mobile-first. Light "matcha poster" palette with a dark override.
+   Mobile-first. Light-blue paper palette with a dark override (--matcha is the accent; now blue).
    Sections: tokens · base · top bar · scroll story · automaton · sections ·
    projects · pop-ups · hobbies + scrapbook · contact/footer ·
    editor · motion + print
@@ -8,28 +8,28 @@
 
 /* ---------- tokens ---------- */
 :root {
-  --paper: #F8F6EF;
-  --surface: #FFFEF8;
-  --ink: #2E3524;
-  --muted: #5E6650;
-  --matcha: #4F6B2A;
+  --paper: #EDF4FB;
+  --surface: #FAFCFF;
+  --ink: #22303D;
+  --muted: #55667A;
+  --matcha: #2E6A9E;
   --sky: #2F6690;
-  --rule: #D9D9C8;
-  --tint-matcha: #DDE8C4;
+  --rule: #D2DEEA;
+  --tint-matcha: #D5E6F6;
   --tint-sky: #CFE3F3;
   --tint-pink: #F7D6E0;
   --tint-butter: #FBEFC6;
   --tint-lilac: #E7DDF6;
   --tint-peach: #FBE1CC;
   --tint-mint: #D5EDE3;
-  --blob-a: #CFE3A0;
-  --blob-b: #BFDDF2;
-  --poster: #FBFAF4;
-  --shadow: 0 1px 0 rgba(46, 53, 36, 0.06), 0 10px 30px -12px rgba(46, 53, 36, 0.18);
+  --blob-a: #C6DDF3;
+  --blob-b: #DCD6F5;
+  --poster: #FBFCFE;
+  --shadow: 0 1px 0 rgba(34, 48, 61, 0.06), 0 10px 30px -12px rgba(34, 48, 61, 0.18);
   --danger: #8E2B2B;
   /* paper: speckled grain, long fibres and soft mottling, tiled over the whole page */
   --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.9 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.22' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.6 -0.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0.22 -0.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
-  --paper-lift: 0 1px 1px rgba(46, 53, 36, 0.08), 0 6px 14px -8px rgba(46, 53, 36, 0.25);
+  --paper-lift: 0 1px 1px rgba(34, 48, 61, 0.08), 0 6px 14px -8px rgba(34, 48, 61, 0.25);
   --tape-a: rgba(221, 232, 196, 0.82); --tape-b: rgba(247, 214, 224, 0.82); --tape-c: rgba(207, 227, 243, 0.82);
 
   --font-body: "Figtree", "Helvetica Neue", Arial, sans-serif;
@@ -42,21 +42,21 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #151913;
-    --surface: #1F251C;
-    --ink: #ECEBE0;
-    --muted: #AEB3A2;
-    --matcha: #B5D17E;
+    --paper: #111821;
+    --surface: #1A2330;
+    --ink: #E7EDF4;
+    --muted: #A7B4C3;
+    --matcha: #9CC8EC;
     --sky: #9CC8EC;
-    --rule: #384133;
-    --tint-matcha: rgba(181, 209, 126, 0.16);
+    --rule: #2D3A4A;
+    --tint-matcha: rgba(156, 200, 236, 0.16);
     --tint-sky: rgba(156, 200, 236, 0.16);
     --tint-pink: rgba(240, 168, 192, 0.18);
     --tint-butter: rgba(246, 222, 140, 0.16);
     --tint-lilac: rgba(196, 176, 238, 0.18);
     --tint-peach: rgba(244, 178, 128, 0.16);
     --tint-mint: rgba(140, 214, 184, 0.16);
-    --blob-a: #3E5228;
+    --blob-a: #22405C;
     --blob-b: #244259;
     --poster: #EEEBDD;
     --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
@@ -132,8 +132,8 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
   text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 4px;   /* plain; only the active tab takes its colour */
   box-shadow: 2px 2px 0 var(--ink); transition: transform .2s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s, background-color .2s;
 }
-.masthead nav a { --tab: var(--tint-matcha); --tab-on: #BCD88A; }   /* each tab wears its section's colour; --tab-on is the deeper shade when lit */
-.masthead nav a[href="#work"]      { --tab: var(--tint-matcha); --tab-on: #BCD88A; }
+.masthead nav a { --tab: var(--tint-matcha); --tab-on: #9CC6EA; }   /* each tab wears its section's colour; --tab-on is the deeper shade when lit */
+.masthead nav a[href="#work"]      { --tab: var(--tint-peach);  --tab-on: #F3BC92; }   /* the sunrise colours of the work */
 .masthead nav a[href="#about"]     { --tab: var(--tint-lilac);  --tab-on: #C9B6EE; }
 .masthead nav a[href="#contact"]   { --tab: var(--tint-mint);   --tab-on: #A6D9C4; }
 .masthead nav a:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); background: color-mix(in srgb, var(--tab-on) 25%, var(--surface)); }
@@ -353,9 +353,13 @@ mark.hl {
 .about-chips li { font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: color-mix(in srgb, var(--tint-lilac) 80%, var(--surface)); border: 1px solid var(--rule); }
 .about-part .scrap-preview { margin: 1.5rem 0 1.25rem; max-width: 26rem; }
 .about-visual { order: -1; width: min(480px, 100%); justify-self: center; }
-.annot { display: flex; align-items: flex-end; gap: 0.25rem; margin: 0 0 0.35rem; font-style: italic; font-size: 1rem; line-height: 1.3; color: var(--ink); }
-.annot span { max-width: 15rem; padding: 0.3rem 0.6rem; transform: rotate(-3deg); background: color-mix(in srgb, var(--tint-butter) 85%, transparent); border-radius: 4px; }
-.about-visual .annot-arrow { width: 4.5rem; height: auto; flex: none; color: var(--muted); margin-bottom: -1.4rem; position: relative; z-index: 1; }
+/* the sticky note above the automaton, on the right; its arrow hangs off the left edge and points into the drawing */
+.annot {
+  position: relative; z-index: 2; display: block; width: fit-content; max-width: 12.5rem; margin: 0 0.5rem 1.4rem auto; padding: 0.55rem 0.9rem;
+  text-align: center; font-style: italic; font-size: 1rem; line-height: 1.35; color: var(--ink);
+  background: color-mix(in srgb, var(--tint-butter) 88%, transparent); border-radius: 4px; box-shadow: var(--paper-lift); transform: rotate(3deg);
+}
+.about-visual .annot-arrow { position: absolute; right: calc(100% + 0.15rem); top: 115%; width: 6rem; height: auto; color: #33404C; filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.9)); transform: scaleX(-1) rotate(3deg); pointer-events: none; }
 @media (min-width: 960px) {
   .about-page { grid-template-columns: minmax(0, 1fr) min(40vw, 460px); gap: 4rem; }
   .about-visual { order: 0; position: sticky; top: calc(var(--bar-h, 0px) + 1.5rem); }
@@ -396,6 +400,11 @@ section::before, section::after {
 section::before {
   background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--sec, transparent) 40%, transparent) 14%, color-mix(in srgb, var(--sec, transparent) 40%, transparent) 86%, transparent);
 }
+#work > section::before {   /* each band blends from the previous section's colour into its own, so the colours flow */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--from, transparent) 55%, transparent), color-mix(in srgb, var(--sec, transparent) 55%, transparent) 45%, color-mix(in srgb, var(--sec, transparent) 55%, transparent));
+}
+#work > section:first-of-type::before { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--from) 55%, transparent) 12%, color-mix(in srgb, var(--sec) 55%, transparent) 70%); }
+#work > section:last-of-type::before { background: linear-gradient(to bottom, color-mix(in srgb, var(--from) 55%, transparent), color-mix(in srgb, var(--sec) 55%, transparent) 40%, color-mix(in srgb, var(--sec) 55%, transparent) 80%, transparent); }
 section::after {
   background:
     radial-gradient(closest-side, var(--b1, transparent), transparent 72%) no-repeat 6% 14% / min(560px, 80vw) min(560px, 80vw),
@@ -414,10 +423,11 @@ section::after {
     repeating-linear-gradient(90deg, var(--h2c, var(--tint-matcha)) 0 6px, transparent 6px 12px) 0 0 / 100% 3px no-repeat;
 }
 /* --sec: band colour (matches the tab) · --b1/--b2: blob colours · --h2c: heading underline */
-#making    { --sec: var(--tint-sky);    --b1: #A9D0F0; --b2: #DCCFF4; --h2c: #9CC6EA; }
-#research  { --sec: var(--tint-matcha); --b1: #C9E29B; --b2: #BFDDF2; --h2c: #BCD88A; }
-#writing   { --sec: var(--tint-pink);   --b1: #F5BCD0; --b2: #FBE7B0; --h2c: #F0AFC6; }
-#code      { --sec: var(--tint-butter); --b1: #F6DD86; --b2: #D6E6B4; --h2c: #F0D370; }
+/* Work flows like a sunrise: blue sky, then lilac, pink, peach and gold (--from is the colour each band starts from) */
+#making    { --from: var(--tint-sky);   --sec: var(--tint-lilac);  --b1: #D3C2F2; --b2: #C5DEF4; --h2c: #C3B5EE; }
+#research  { --from: var(--tint-lilac); --sec: var(--tint-pink);   --b1: #F5BCD0; --b2: #DCCFF4; --h2c: #F0AFC6; }
+#writing   { --from: var(--tint-pink);  --sec: var(--tint-peach);  --b1: #F8C9A4; --b2: #F5C6D6; --h2c: #F3BC92; }
+#code      { --from: var(--tint-peach); --sec: var(--tint-butter); --b1: #F6DD86; --b2: #F8C9A4; --h2c: #F0D370; }
 #education { --sec: var(--tint-lilac);  --b1: #D3C2F2; --b2: #C5DEF4; --h2c: #C9B6EE; }
 #hobbies   { --sec: var(--tint-peach);  --b1: #F8C9A4; --b2: #F5C6D6; --h2c: #F3BC92; }
 #contact   { --sec: var(--tint-mint);   --b1: #B5E2CF; --b2: #C6E0F4; --h2c: #A6D9C4; }
