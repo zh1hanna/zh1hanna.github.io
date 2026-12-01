@@ -324,6 +324,30 @@
     }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   })();
 
+  /* ---------- film photo stack (Contact) ----------
+     The photos sit in a pile; clicking sends the top one flying off and back to
+     the bottom. The order lives in --k (0 = top). */
+  (function () {
+    var btn = document.querySelector('.photo-stack .stack'); if (!btn) return;
+    var imgs = Array.prototype.slice.call(btn.querySelectorAll('img'));
+    var count = document.querySelector('.stack-count'), top = 0, busy = false;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function order() {
+      imgs.forEach(function (im, i) { im.style.setProperty('--k', String((i - top + imgs.length) % imgs.length)); });
+      if (count) count.textContent = (top + 1) + ' / ' + imgs.length;
+      btn.setAttribute('aria-label', 'Film photo ' + (top + 1) + ' of ' + imgs.length + ': ' + imgs[top].alt + ' Show the next photo.');
+    }
+    btn.addEventListener('click', function () {
+      if (busy || document.body.classList.contains('editing')) return;
+      var leaving = imgs[top];
+      function next() { leaving.classList.remove('leaving'); top = (top + 1) % imgs.length; order(); busy = false; }
+      if (reduce) { next(); return; }
+      busy = true; leaving.classList.add('leaving');
+      setTimeout(next, 320);
+    });
+    order();
+  })();
+
   /* ---------- top bar ----------
      The bar stays at the top; its height is shared with the CSS (so the scroll
      story and anchors sit below it), and the tab for the section you are

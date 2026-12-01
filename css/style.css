@@ -751,6 +751,29 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
 /* Contact: the links on the left, a small ID card on the right */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
 .id-mini { width: min(440px, 100%); margin: 2.5rem 0 0; transform: rotate(-2deg); }
+/* film photos as a stack of cards under the ID card; clicking sends the top photo to the back (js/main.js) */
+.contact-side { display: grid; justify-items: center; min-width: 0; }
+.photo-stack { width: min(290px, 78%); margin: 1.4rem 0 0; }
+.photo-stack .stack { all: unset; position: relative; display: block; width: 100%; aspect-ratio: 900 / 596; cursor: pointer; border-radius: 4px; }
+.photo-stack .stack:focus-visible { outline: 2.5px solid var(--matcha); outline-offset: 6px; }
+.photo-stack img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  border: 6px solid #FFFFFF; border-bottom-width: 6px; border-radius: 3px; background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(20, 35, 55, 0.12), 0 10px 22px -12px rgba(20, 35, 55, 0.45);
+  --k: 4; z-index: calc(20 - var(--k));
+  transform: translate(calc(min(var(--k), 3) * 5px), calc(min(var(--k), 3) * -4px)) rotate(calc(min(var(--k), 3) * 2.2deg - 3deg));
+}
+.photo-stack img:nth-child(n+5) { visibility: hidden; }   /* until the script sets the order, show the top four */
+.photo-stack img[style] { visibility: visible; }
+.photo-stack img[style] { opacity: 0; }   /* only the top four cards show; the rest wait behind */
+.photo-stack img[style*="--k: 0"], .photo-stack img[style*="--k: 1"], .photo-stack img[style*="--k: 2"], .photo-stack img[style*="--k: 3"] { opacity: 1; }
+.photo-stack img { transition: transform 0.45s cubic-bezier(.2, .8, .2, 1), opacity 0.3s; }
+.photo-stack img.leaving { transform: translate(115%, -6%) rotate(14deg); transition-duration: 0.32s; z-index: 30; opacity: 1; }
+.photo-stack .stack:hover img[style*="--k: 0"] { transform: translate(-2px, -3px) rotate(-4deg); }
+.photo-stack figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; font-size: 0.7rem; }
+.photo-stack figcaption::before { content: none; }
+.stack-count { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .photo-stack img { transition: none; } }
 .id-mini .id-band { padding: 0.5rem 1rem; font-size: 0.68rem; }
 .id-mini .id-cn { font-size: 1rem; }
 .id-mini .id-body { padding: 1rem; gap: 1rem; }
@@ -767,7 +790,8 @@ dialog.mechpop[open] .mech-card { animation: cut-pop .55s cubic-bezier(.2, .9, .
   .contact { grid-template-columns: max-content minmax(0, 440px); grid-template-rows: auto auto; column-gap: clamp(4rem, 9vw, 8rem); justify-content: center; align-items: center; }
   .contact > .section-head { grid-column: 1; grid-row: 1; align-self: end; margin-bottom: 1.75rem; }
   .contact > ul { grid-column: 1; grid-row: 2; align-self: start; }
-  .id-mini { grid-column: 2; grid-row: 1 / span 2; margin: 0; align-self: center; }
+  .contact-side { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .id-mini { margin: 0; }
 }
 footer a { text-transform: none; letter-spacing: 0.02em; }   /* the email stays lowercase */
 .contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; font-family: var(--font-body); font-size: 1rem; }

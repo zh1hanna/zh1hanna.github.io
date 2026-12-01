@@ -53,7 +53,7 @@
     Array.prototype.forEach.call(copy.querySelectorAll('script[data-editor]'), function (n) { n.remove(); });
     // the scroll story's live state (pinned mode, per-frame styles) is rebuilt on load
     copy.classList.remove('story-on', 'views-on'); if (!copy.getAttribute('class')) copy.removeAttribute('class');
-    Array.prototype.forEach.call(copy.querySelectorAll('.story, .story-frame, .story-visual, .scroll-cue'), function (n) { n.removeAttribute('style'); n.classList.remove('is-off'); });
+    Array.prototype.forEach.call(copy.querySelectorAll('.story, .story-frame, .story-visual, .scroll-cue, .photo-stack img'), function (n) { n.removeAttribute('style'); n.classList.remove('is-off'); });
     var sceneLive = copy.querySelector('#scene'); if (sceneLive) sceneLive.classList.remove('show-mech');
     var sceneCopy = copy.querySelector('#scene'); if (sceneCopy) sceneCopy.classList.remove('show-mech');
     var diagramCopy = copy.querySelector('#mech-diagram'); if (diagramCopy) diagramCopy.innerHTML = '';
