@@ -367,15 +367,41 @@
     </section>
     </div>
     <div id="about" class="tab-group">
-    <!-- About: the intro text beside the automaton; scrolling the page turns its crank. -->
-    <div class="about-intro" id="about-intro">
+    <!-- About: the intro, Stanford and life outside class, beside the automaton (which runs on its own; the button pauses it). -->
+    <section class="about-page" id="about-intro">
       <div class="about-text">
         <h1>I care about <mark class="hl">fairness and policy</mark>, and I’m learning to build things that put them first.</h1>
         <p>Hi, I'm Zhihanna! I'm a Stanford student studying design and philosophy, and I researched how AI systems moderate content.</p>
         <p>I want to design physical and digital products that are built around fairness from the start. Rules usually arrive after a product is already made, policy decides who a product has to serve, and design and engineering decide whether it does.</p>
         <p>So I want to work in between: making devices that are accessible, honest about what they do, and enjoyable for everyone. To get there, I'm learning product design and LLM evaluation!</p>
+        <div class="about-part" id="education">
+          <h2>At Stanford</h2>
+          <p class="about-degree">BS Design, Philosophy Minor</p>
+          <ul class="about-chips">
+            <li>Hume Center Oral Communication Tutor</li>
+            <li>Public Interest Technology (Intern)</li>
+            <li>REM Consulting (Analyst)</li>
+            <li>Cardinal Policy Group (Analyst)</li>
+            <li>Math Grader</li>
+            <li>Stanford Symphony Orchestra</li>
+          </ul>
+        </div>
+        <div class="about-part" id="hobbies">
+          <h2>Outside class</h2>
+          <p>I play violin in the Stanford Symphony Orchestra, solve the New York Times crossword and minute cryptics, and make artwork for friends.</p>
+          <p>I also keep a scrapbook: a notebook of tickets, receipts, photo-booth strips, stickers, and handwriting from the places I've been and the people I've been with.</p>
+          <a class="scrap-preview" href="#scrapbook" aria-label="Open the scrapbook: a flippable book of notebook spreads">
+            <img src="images/scrapbook/preview-1.webp" alt="The scrapbook's cover, a lavender Moomin notebook with white daisies." width="260" height="416" loading="lazy" decoding="async">
+            <img src="images/scrapbook/preview-2.webp" alt="A scrapbook page with pixel-art cafe lettering and bears." width="260" height="416" loading="lazy" decoding="async">
+            <img src="images/scrapbook/preview-3.webp" alt="A scrapbook page with green blocks of blackletter text and a bunny drawing." width="260" height="416" loading="lazy" decoding="async">
+          </a>
+          <p><a href="#scrapbook">Flip through the scrapbook</a></p>
+        </div>
       </div>
       <div class="about-visual">
+        <p class="annot"><span>This is what got me interested in design!</span>
+          <svg class="annot-arrow" viewBox="0 0 90 70" aria-hidden="true" focusable="false"><path d="M6 10 C 34 4, 66 16, 74 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path><path d="M64 48 L74.5 58 L80 45" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </p>
         <div class="poster">
 <svg id="scene" viewBox="0 0 430 390" role="img" aria-label="Cartoon of my gardenscape automaton. A girl waters flowers beside a greenhouse while a rabbit pops up and a bee bobs. Underground, roots sway while cams, shakers, friction wheels, and a crankshaft turn. A hand crank on the right moves the whole scene.">
 <!-- backdrop, sun, clouds -->
@@ -601,10 +627,11 @@
 </svg>
         </div>
         <div class="scene-controls">
+          <button class="chip" id="anim-toggle" type="button" aria-pressed="false">Pause animation</button>
           <button class="chip" id="mech-toggle" type="button" aria-haspopup="dialog">Show the mechanisms</button>
         </div>
       </div>
-    </div>
+    </section>
     <dialog id="mechpop" class="popup mechpop" aria-label="How the automaton moves">
       <button class="popup-close" type="button" aria-label="Close">×</button>
       <div class="mech-stage">
@@ -620,49 +647,6 @@
         </div>
       </div>
     </dialog>
-    <section id="education" class="education projects">
-      <div class="section-head">
-        <span class="label" aria-hidden="true">[ 05 ]</span>
-        <h2>Education</h2>
-      </div>
-      <article class="project" id="stanford">
-        <div>
-          <h3>Stanford University</h3>
-          <dl>
-            <dt>Degree</dt><dd>BS Design, Philosophy Minor</dd>
-          </dl>
-        </div>
-        <div>
-          <p class="label">Activities</p>
-          <ul class="stages">
-            <li>Hume Center Oral Communication Tutor</li>
-            <li>Public Interest Technology (Intern)</li>
-            <li>REM Consulting (Analyst)</li>
-            <li>Cardinal Policy Group (Analyst)</li>
-            <li>Math Grader</li>
-            <li>Stanford Symphony Orchestra</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-    <section id="hobbies" class="hobbies">
-      <div class="section-head">
-        <span class="label" aria-hidden="true">[ 06 ]</span>
-        <h2>For fun</h2>
-      </div>
-      <div class="hobby-grid">
-        <div class="hobby-text">
-          <p>Outside class I play violin in the Stanford Symphony Orchestra, solve the New York Times crossword and minute cryptics, and make artwork for friends.</p>
-          <p>I also keep a scrapbook: a notebook of tickets, receipts, photo-booth strips, stickers, and handwriting from the places I've been and the people I've been with.</p>
-          <p><a href="#scrapbook">Flip through the scrapbook</a></p>
-        </div>
-        <a class="scrap-preview" href="#scrapbook" aria-label="Open the scrapbook: a flippable book of notebook spreads">
-          <img src="images/scrapbook/preview-1.webp" alt="The scrapbook's cover, a lavender Moomin notebook with white daisies." width="260" height="416" loading="lazy" decoding="async">
-          <img src="images/scrapbook/preview-2.webp" alt="A scrapbook page with pixel-art cafe lettering and bears." width="260" height="416" loading="lazy" decoding="async">
-          <img src="images/scrapbook/preview-3.webp" alt="A scrapbook page with green blocks of blackletter text and a bunny drawing." width="260" height="416" loading="lazy" decoding="async">
-        </a>
-      </div>
-    </section>
     </div>
     <section id="contact" class="contact">
       <div class="section-head">

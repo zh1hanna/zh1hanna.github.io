@@ -27,8 +27,9 @@
     var roots = Array.prototype.slice.call(document.querySelectorAll('.root'));
     var drops = Array.prototype.slice.call($('drops').children);
 
-    var angle = 1.0, playing = true, lastTime = null, scrollDriven = false;
+    var angle = 1.0, lastTime = null, ticking = false;
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var playing = !reducedMotion;            // with reduced motion it starts still; the button plays it
 
     function rotateAbout(deg, x, y) { return 'rotate(' + deg.toFixed(2) + ' ' + x + ' ' + y + ')'; }
 
@@ -102,33 +103,35 @@
     }
 
     function tick(now) {
+      if (!playing) { ticking = false; lastTime = null; return; }
       if (lastTime === null) lastTime = now;
       var dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-      if (playing && !scrollDriven) { angle += dt * speed; pose(angle); }
+      angle += dt * speed; pose(angle);
       requestAnimationFrame(tick);
     }
+    var toggle = $('anim-toggle');
+    function setPlaying(on) {
+      playing = on;
+      if (toggle) { toggle.textContent = on ? 'Pause animation' : 'Play animation'; toggle.setAttribute('aria-pressed', String(!on)); }
+      if (on && !ticking) { ticking = true; requestAnimationFrame(tick); }
+    }
+    if (toggle) toggle.addEventListener('click', function () { setPlaying(!playing); });
 
     pose(angle);
-    // In the scroll story, scrolling turns the crank instead of the clock: the story
-    // switches on scroll drive and hands over an angle.
-    window.automatonScrollDrive = function (on) { scrollDriven = on; lastTime = null; };
-    window.automatonSetAngle = function (a) { if (playing && !reducedMotion) { angle = a; pose(angle); } };
-    if (!reducedMotion) requestAnimationFrame(tick);   // with reduced motion: one still pose
+    setPlaying(playing);   // it turns on its own all the time, until paused
   })();
 
-  /* ---------- scroll stories ----------
-     Two tall blocks with a pinned stage:
-     - home (#story): the ID card over real clouds. Scrolling parts the clouds,
+  /* ---------- scroll story ----------
+     A tall block with a pinned stage. Home (#story): the ID card over real clouds. Scrolling parts the clouds,
        the card floats away, and the work below scrolls into view.
-     - About (#about-intro, not pinned): all the text stays on screen and
-       scrolling the page turns the automaton's crank, which drives every mechanism.
-     Off for reduced motion and without JS (the home intro becomes a stacked layout). */
+     Off for reduced motion and without JS (it becomes a stacked layout).
+     (The About automaton is not scroll-driven: it turns on its own; see above.) */
   (function () {
     var stories = Array.prototype.slice.call(document.querySelectorAll('.story'));
     if (!stories.length || !window.requestAnimationFrame) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var TURNS = 6, on = false, raf = null, last = 0;
+    var on = false, raf = null, last = 0;
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     function ease(t) { t = clamp(t); return t * t * (3 - 2 * t); }          // smoothstep
 
@@ -137,14 +140,8 @@
       return { el: story, frames: frames, visual: story.querySelector('.story-visual'), real: story.querySelector('.real-layer'),
                intro: !!story.querySelector('.real-layer'), cue: story.querySelector('.scroll-cue'), target: 0, current: 0 };
     });
-    var aboutIntro = document.getElementById('about-intro');
-    if (aboutIntro) S.push({ el: aboutIntro, frames: [], crank: true, target: 0, current: 0 });
 
     function measure(s) {
-      if (s.crank) {   // About: the whole page's scroll, top to bottom, turns the crank
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        s.target = s.el.offsetParent && max > 0 ? clamp(window.pageYOffset / max) : 0; return;
-      }
       var r = s.el.getBoundingClientRect(), span = s.el.offsetHeight - window.innerHeight;
       s.target = span > 0 && s.el.offsetParent ? clamp(-r.top / span) : 0;
     }
@@ -157,7 +154,6 @@
     }
     function paint(s) {
       var p = s.current;
-      if (s.crank) { if (window.automatonSetAngle && s.el.offsetParent) window.automatonSetAngle(1.0 + p * TURNS * 2 * Math.PI); return; }
       if (s.intro) {
         // the clouds part to either side and drift toward you while the card floats up and fades;
         // halfway through, the work starts sliding up into the gap (see .intro-story in the CSS)
@@ -169,21 +165,6 @@
         var realO = 1 - ease((p - 0.6) / 0.4);   // the sky fades as the work slides up over it
         s.el.style.setProperty('--real-o', realO.toFixed(3));
         if (s.real) s.real.classList.toggle('is-off', realO < 0.01);
-        return;
-      }
-      var N = s.frames.length, pos = p * (N - 0.5);   // which frame we are on (fractional)
-      s.frames.forEach(function (f, i) {
-        var t = pos - i + 0.5;                       // 0..1 is this frame's turn
-        // short fades at each hand-over, so the stage is only empty for a moment between frames
-        fade(f, i === 0 ? 1 : ease(t / 0.2), i === N - 1 ? 0 : ease((t - 0.8) / 0.2));
-      });
-      if (s.visual) {   // the automaton sharpens and grows as you start scrolling
-        var wake = ease(0.7 + pos / 0.4);
-        s.visual.style.setProperty('--vs', (0.82 + 0.18 * wake).toFixed(3));
-        s.visual.style.setProperty('--vb', ((1 - wake) * 5).toFixed(2) + 'px');
-        s.visual.style.setProperty('--vo', wake.toFixed(3));
-        // scrolling turns the crank, forwards going down and backwards going up
-        if (window.automatonSetAngle && s.el.offsetParent) window.automatonSetAngle(1.0 + p * TURNS * 2 * Math.PI);
       }
     }
     function loop(now) {
@@ -202,8 +183,7 @@
     function enable() {
       on = true;
       document.documentElement.classList.add('story-on');
-      S.forEach(function (s) { if (!s.crank) s.el.style.setProperty('--frames', s.intro ? 1.3 : s.frames.length); });
-      if (window.automatonScrollDrive) window.automatonScrollDrive(true);
+      S.forEach(function (s) { s.el.style.setProperty('--frames', s.intro ? 1.3 : s.frames.length); });
       window.storyReset();
       window.addEventListener('scroll', kick, { passive: true });
       window.addEventListener('resize', kick);
@@ -211,10 +191,9 @@
     function disable() {
       on = false;
       document.documentElement.classList.remove('story-on');
-      if (window.automatonScrollDrive) window.automatonScrollDrive(false);
       window.removeEventListener('scroll', kick); window.removeEventListener('resize', kick);
       S.forEach(function (s) {
-        if (!s.crank) s.frames.concat([s.visual, s.el]).forEach(function (el) { if (el) { el.removeAttribute('style'); el.classList.remove('is-off'); } });
+        s.frames.concat([s.visual, s.el]).forEach(function (el) { if (el) { el.removeAttribute('style'); el.classList.remove('is-off'); } });
       });
     }
     function sync() { if (reduce.matches) { if (on) disable(); } else if (!on) enable(); }
@@ -224,7 +203,7 @@
     // keyboard users: focusing something in a hidden frame scrolls its story to that frame
     S.forEach(function (s) {
       s.el.addEventListener('focusin', function (e) {
-        if (!on || s.intro || s.crank) return;
+        if (!on || s.intro) return;
         var f = e.target.closest('.story-frame'); if (!f) return;
         var span = s.el.offsetHeight - window.innerHeight, N = s.frames.length;
         window.scrollTo(0, s.el.getBoundingClientRect().top + window.pageYOffset + span * (s.frames.indexOf(f) / (N - 0.5)));

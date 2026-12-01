@@ -338,16 +338,29 @@ mark.hl {
 }
 .story-visual svg, .about-visual svg { width: 100%; height: auto; display: block; }
 
-/* About intro: all the text beside the automaton; scrolling the page turns its crank (js/main.js) */
-.about-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; padding: clamp(2rem, 6vw, 4rem) 0 clamp(3rem, 8vw, 5rem); }
+/* About: one page. Intro, Stanford and life outside class on the left; the automaton
+   (always turning, with a pause button and a note) stays beside them on wide screens. */
+#about-intro { --sec: var(--tint-lilac); --b1: #D3C2F2; --b2: #F8C9A4; --h2c: #C9B6EE; }
+.about-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; padding-top: clamp(2rem, 6vw, 4rem); }
 .about-text h1 { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.2; margin: 0 0 1.5rem; max-width: 22ch; }
-.about-text p { color: var(--muted); font-size: 1.08rem; max-width: var(--measure); }
-.about-text p:last-child { margin-bottom: 0; }
+.about-text > p { color: var(--muted); font-size: 1.08rem; max-width: var(--measure); }
+.about-part { margin-top: clamp(2.5rem, 6vw, 3.5rem); padding-top: 1.75rem; border-top: 1px dashed var(--rule); max-width: var(--measure); }
+.about-part h2 { font-size: 0.85rem; letter-spacing: 0.16em; margin: 0 0 1rem; }
+.about-part h2::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.6em; border-radius: 2px; background: var(--h2c); vertical-align: 0.05em; }
+.about-part p { color: var(--muted); }
+.about-degree { font-size: 1.15rem; color: var(--ink) !important; margin: 0 0 1rem; }
+.about-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; }
+.about-chips li { font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: color-mix(in srgb, var(--tint-lilac) 80%, var(--surface)); border: 1px solid var(--rule); }
+.about-part .scrap-preview { margin: 1.5rem 0 1.25rem; max-width: 26rem; }
 .about-visual { order: -1; width: min(480px, 100%); justify-self: center; }
+.annot { display: flex; align-items: flex-end; gap: 0.25rem; margin: 0 0 0.35rem; font-style: italic; font-size: 1rem; line-height: 1.3; color: var(--ink); }
+.annot span { max-width: 15rem; padding: 0.3rem 0.6rem; transform: rotate(-3deg); background: color-mix(in srgb, var(--tint-butter) 85%, transparent); border-radius: 4px; }
+.about-visual .annot-arrow { width: 4.5rem; height: auto; flex: none; color: var(--muted); margin-bottom: -1.4rem; position: relative; z-index: 1; }
 @media (min-width: 960px) {
-  .about-intro { grid-template-columns: minmax(0, 1fr) min(40vw, 480px); gap: 4rem; min-height: calc(100svh - var(--bar-h, 0px)); }
-  .about-visual { order: 0; position: sticky; top: calc(var(--bar-h, 0px) + 2rem); }
+  .about-page { grid-template-columns: minmax(0, 1fr) min(40vw, 460px); gap: 4rem; }
+  .about-visual { order: 0; position: sticky; top: calc(var(--bar-h, 0px) + 1.5rem); }
 }
+
 .scene-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.25rem; }
 .chip, .btn {
   font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
@@ -401,8 +414,8 @@ section::after {
     repeating-linear-gradient(90deg, var(--h2c, var(--tint-matcha)) 0 6px, transparent 6px 12px) 0 0 / 100% 3px no-repeat;
 }
 /* --sec: band colour (matches the tab) · --b1/--b2: blob colours · --h2c: heading underline */
-#making    { --sec: var(--tint-matcha); --b1: #C9E29B; --b2: #BFDDF2; --h2c: #BCD88A; }
-#research  { --sec: var(--tint-sky);    --b1: #A9D0F0; --b2: #DCCFF4; --h2c: #9CC6EA; }
+#making    { --sec: var(--tint-sky);    --b1: #A9D0F0; --b2: #DCCFF4; --h2c: #9CC6EA; }
+#research  { --sec: var(--tint-matcha); --b1: #C9E29B; --b2: #BFDDF2; --h2c: #BCD88A; }
 #writing   { --sec: var(--tint-pink);   --b1: #F5BCD0; --b2: #FBE7B0; --h2c: #F0AFC6; }
 #code      { --sec: var(--tint-butter); --b1: #F6DD86; --b2: #D6E6B4; --h2c: #F0D370; }
 #education { --sec: var(--tint-lilac);  --b1: #D3C2F2; --b2: #C5DEF4; --h2c: #C9B6EE; }
@@ -701,7 +714,7 @@ body::after {
 
 /* washi tape holding photos and the automaton card in place */
 .project figure, .custom-section figure { position: relative; }
-.project figure::before, .project figure::after, .custom-section figure::before, .poster::before {
+.project figure::before, .project figure::after, .custom-section figure::before {
   content: ""; position: absolute; z-index: 1; top: -0.7rem; width: 5.5rem; height: 1.45rem; pointer-events: none;
   background: var(--tape-a); box-shadow: 0 1px 2px rgba(46, 53, 36, 0.12);
   clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 82% 0, 88% 9%, 94% 0, 100% 10%, 100% 90%, 94% 100%, 88% 91%, 82% 100%, 18% 100%, 12% 92%, 6% 100%, 0 90%);
@@ -711,7 +724,6 @@ body::after {
 /* inside a coloured section the tape matches it: the section's colour, plus its second blob colour */
 section .project figure::before { background: color-mix(in srgb, color-mix(in srgb, var(--h2c, var(--tint-matcha)) 55%, #FFFFFF) 85%, transparent); }
 section .project figure::after { background: color-mix(in srgb, color-mix(in srgb, var(--b2, var(--tint-pink)) 60%, #FFFFFF) 85%, transparent); }
-.poster::before { left: 50%; transform: translateX(-50%) rotate(-2deg); background: var(--tape-b); width: 6.5rem; }
 
 /* a torn strip of paper along the top of the footer */
 footer { position: relative; border-top: 0; }
