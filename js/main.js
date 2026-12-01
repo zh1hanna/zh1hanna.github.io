@@ -225,8 +225,8 @@
     function setup(card) {
       if (card.querySelector(':scope > .proj-toggle') || card.closest('#education') || !card.id) return;
       var body = card.querySelectorAll(':scope > div:not(.edit-tools)')[1]; if (!body) return;
-      // the summary is the first full paragraph (skips lead-ins that end in ":" and "Next:" notes)
-      var summary = Array.prototype.find.call(body.querySelectorAll(':scope > p'), function (p) {
+      // the card shows the project's short summary (.card-summary); without one, the first full paragraph
+      var summary = body.querySelector(':scope > .card-summary') || Array.prototype.find.call(body.querySelectorAll(':scope > p'), function (p) {
         var t = p.textContent.trim(); return t && !/:$/.test(t) && !p.classList.contains('quiet');
       });
       if (!summary) return;
@@ -238,7 +238,23 @@
       card.appendChild(btn);
       card.classList.add('is-collapsed');
     }
-    function init() { Array.prototype.forEach.call(document.querySelectorAll('section.projects > .project'), setup); }
+    // Keep each section's grid even: with an odd number of cards, one card is tall (two rows)
+    // beside the others; pictures show on the tall card, or on a pair only when both have one.
+    function layout(sec) {
+      var list = Array.prototype.filter.call(sec.children, function (c) { return c.classList.contains('is-collapsed'); });
+      list.forEach(function (c) { c.classList.remove('is-tall', 'show-thumb'); });
+      var n = list.length; if (!n) return;
+      var withPic = list.filter(function (c) { return c.querySelector('.proj-thumb'); });
+      if (n === 1) { list[0].classList.add('show-thumb'); return; }
+      if (n % 2) {
+        var tall = withPic[0] || list[0];
+        tall.classList.add('is-tall', 'show-thumb');
+      } else if (withPic.length === n) list.forEach(function (c) { c.classList.add('show-thumb'); });
+    }
+    function init() {
+      Array.prototype.forEach.call(document.querySelectorAll('section.projects > .project'), setup);
+      Array.prototype.forEach.call(document.querySelectorAll('section.projects'), layout);
+    }
 
     // the side column of a project page: back link, the page's parts, and (below) the next project
     function buildPage(card) {

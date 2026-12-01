@@ -23,7 +23,7 @@
   function downloadPage() {
     var copy = document.documentElement.cloneNode(true);
     Array.prototype.forEach.call(copy.querySelectorAll('.edit-bar, .edit-ui, .proj-toggle, .proj-side, .proj-kicker, .proj-next'), function (n) { n.remove(); });
-    ['is-collapsed', 'is-page', 'project-page', 'view-about', 'view-contact', 'proj-summary', 'proj-thumb', 'proj-status'].forEach(function (c) {   // project-card state from main.js
+    ['is-collapsed', 'is-page', 'project-page', 'view-about', 'view-contact', 'is-tall', 'show-thumb', 'proj-summary', 'proj-thumb', 'proj-status'].forEach(function (c) {   // project-card state from main.js
       Array.prototype.forEach.call(copy.querySelectorAll('.' + c), function (n) { n.classList.remove(c); if (!n.getAttribute('class')) n.removeAttribute('class'); });
     });
     Array.prototype.forEach.call(copy.querySelectorAll('[contenteditable]'), function (n) { n.removeAttribute('contenteditable'); });
