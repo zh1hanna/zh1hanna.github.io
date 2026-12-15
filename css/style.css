@@ -968,3 +968,14 @@ mark.hl {
 /* "← All work": plain, no section colour */
 .proj-back, .proj-back:hover { background: var(--surface); border: 1px solid var(--rule); color: var(--ink); }
 .proj-back:hover { border-color: var(--ink); }
+
+/* one blue theme for every section, matching the halftone clouds */
+#making, #research, #writing, #code, #education, #hobbies, #contact, #about-intro, .custom-section, #work > section {
+  --h2c: #7fa9d4; --sec: #dbe8f5; --from: #dbe8f5; --b1: #c7dcf1; --b2: #dbe8f5;
+}
+@media (prefers-color-scheme: dark) {
+  #making, #research, #writing, #code, #education, #hobbies, #contact, #about-intro, .custom-section, #work > section { --h2c: #5f8dbd; --sec: rgba(107, 151, 197, .18); }
+}
+.pill-wip { background: #dbe8f5; color: #1d3550; }
+.pill-done { background: #bcd6ef; color: #1d3550; }
+@media (prefers-color-scheme: dark) { .pill-wip { background: rgba(107, 151, 197, .22); color: var(--ink); } .pill-done { background: rgba(107, 151, 197, .38); color: var(--ink); } }
