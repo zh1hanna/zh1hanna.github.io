@@ -1127,3 +1127,12 @@ body.project-page section:has(> .is-page) {
 
 /* About: no dotted rules */
 #about .about-part { border-top: 0; }
+/* contact: a labelled list, label left and link right */
+#contact > .contact-list {
+  display: grid; grid-template-columns: auto auto; width: min(100%, 26rem); margin: 0 auto;
+  text-align: left; border-top: 1.5px solid var(--blue-light);
+}
+#contact .contact-list > * { margin: 0; padding: 0.8rem 0.25rem; border-bottom: 1.5px solid var(--blue-light); display: flex; align-items: center; line-height: 1.5; }
+#contact .contact-list dd { justify-content: flex-end; }
+.contact-list dt { font: 400 0.8rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-right: 1.75rem; }
+.contact-list dd { text-align: right; font-size: 1rem; overflow-wrap: anywhere; }
