@@ -1054,3 +1054,6 @@ html:not(.story-on) .scroll-cue { bottom: auto; top: calc(var(--screen) - 2rem);
 #work .also::before { display: none; }
 /* Contact: just the ✦ and the word, no rule after it */
 #contact .section-head h2::after { display: none; }
+/* the hero line: one sentence per line on wide screens, evenly wrapped on phones */
+.story-frame .hero .hero-line, .hero-line { max-width: 42ch; }
+.hero-line .nowrap { white-space: nowrap; }
