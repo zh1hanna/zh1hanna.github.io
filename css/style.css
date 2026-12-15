@@ -1111,3 +1111,11 @@ html:not(.story-on) .scroll-cue { bottom: auto; top: calc(var(--screen) - 2rem);
 #contact ul { display: flex; flex-direction: column; align-items: center; margin-inline: auto; padding: 0; list-style: none; }
 #contact { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; justify-items: center; }
 #contact > .section-head, #contact > ul { grid-column: auto; grid-row: auto; align-self: auto; }
+
+/* wider pages: less empty space at the sides of Work (header and footer follow, so edges stay lined up) */
+.wrap { max-width: 1320px; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+@media (min-width: 900px) {
+  section.projects > .project.is-page { max-width: none; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 3rem; }
+  .project.is-page > div > p, .project.is-page > div > ul, .project.is-page > div > ol,
+  .project.is-page .findings, .project.is-page .chart, .project.is-page .quotes, .project.is-page figcaption { max-width: 50rem; }
+}
