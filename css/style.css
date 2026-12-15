@@ -907,7 +907,7 @@ html { background-color: var(--paper); }
 body { background: transparent; }
 html::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: url("../images/graph-paper.webp") center / cover no-repeat;
+  background: url("../images/paper-creases.webp") center / cover no-repeat;   /* soft creases only; the grid itself is drawn crisply below */
 }
 @media (prefers-color-scheme: dark) { html::before { opacity: 0.12; } }
 section::before, section::after, #work > section::before { display: none !important; }
@@ -944,3 +944,12 @@ html:not(.story-on) .frame-name {
 }
 html:not(.story-on) .frame-name::before { -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent); mask-image: linear-gradient(to bottom, #000 85%, transparent); }
 html:not(.story-on) .scroll-cue { position: absolute; left: 50%; bottom: 2rem; translate: -50% 0; margin: 0; z-index: 2; }
+
+/* a crisp, computer-drawn grid over the creased paper: thin light-blue lines every 24px */
+:root { --grid-line: rgba(92, 150, 210, 0.42); }
+@media (prefers-color-scheme: dark) { :root { --grid-line: rgba(156, 200, 236, 0.13); } }
+body {
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: -1px -1px; background-attachment: fixed;
+}
+body::after { display: none; }   /* no speckled grain, so the grid stays clean and sharp */
