@@ -979,3 +979,10 @@ mark.hl {
 .pill-wip { background: #dbe8f5; color: #1d3550; }
 .pill-done { background: #bcd6ef; color: #1d3550; }
 @media (prefers-color-scheme: dark) { .pill-wip { background: rgba(107, 151, 197, .22); color: var(--ink); } .pill-done { background: rgba(107, 151, 197, .38); color: var(--ink); } }
+/* status tags, clearly different: "Finished" is solid blue, "In progress" is pale with a dashed edge */
+.pill-done { background: #4f86b5; color: #ffffff; border: 1px solid #4f86b5; }
+.pill-wip { background: #f1f6fc; color: #2f5f93; border: 1px dashed #7fa9d4; }
+@media (prefers-color-scheme: dark) {
+  .pill-done { background: #5f8dbd; color: #0f1620; border-color: #5f8dbd; }
+  .pill-wip { background: transparent; color: #a9cdeb; border: 1px dashed #5f8dbd; }
+}
