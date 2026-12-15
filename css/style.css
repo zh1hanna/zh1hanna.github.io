@@ -1067,3 +1067,13 @@ html:not(.story-on) .scroll-cue { bottom: auto; top: calc(var(--screen) - 2rem);
 .mech-list { list-style: none; padding: 0; margin: 0 0 1.25rem; }
 .mech-list li { position: relative; padding-left: 1.4rem; margin-bottom: 0.55rem; }
 .mech-list li::before { content: "✦"; position: absolute; left: 0; color: #4f86b5; font-size: 0.85em; top: 0.15em; }
+
+/* About: my photo, like a photo-booth print on the page. It scrolls with the page (not pinned). */
+.about-photo { margin: 0; width: min(240px, 62vw); justify-self: start; padding: 10px 10px 34px; background: #fff; border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(20, 40, 63, .12), 0 8px 24px rgba(20, 40, 63, .12); transform: rotate(2deg); }
+.about-photo img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.02); }
+@media (min-width: 960px) {
+  .about-page { grid-template-columns: minmax(0, 1fr) min(30vw, 320px); column-gap: 4rem; }
+  .about-photo { grid-column: 2; grid-row: 1; width: 100%; justify-self: end; margin-top: 0.4rem; position: static; }
+  .about-text { grid-column: 1; grid-row: 1; }
+}
