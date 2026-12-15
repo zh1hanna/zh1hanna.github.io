@@ -965,3 +965,6 @@ mark.hl {
 @media (prefers-color-scheme: dark) { mark.hl { mix-blend-mode: normal; opacity: .38; color: inherit; } }
 /* no washi tape anywhere */
 .project figure::before, .project figure::after, .custom-section figure::before, .custom-section figure::after, .poster::before { display: none !important; }
+/* "← All work": plain, no section colour */
+.proj-back, .proj-back:hover { background: var(--surface); border: 1px solid var(--rule); color: var(--ink); }
+.proj-back:hover { border-color: var(--ink); }
