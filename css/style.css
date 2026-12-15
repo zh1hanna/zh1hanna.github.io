@@ -40,9 +40,9 @@
   --measure: 38rem;
   --gutter: 1.25rem;
   --space: clamp(4rem, 10vw, 7rem);   /* vertical breathing room between sections */
-  color-scheme: light dark;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
   :root {
     --paper: #111821;
     --surface: #1A2330;
@@ -145,7 +145,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
   background: color-mix(in srgb, var(--tab-on) 58%, #FFFFFF); color: #2E3524; font-weight: 500;   /* a soft, pastel shade of the tab's colour */
   box-shadow: inset 0 0 0 1px var(--ink), 1px 1px 0 var(--ink); transform: translate(1px, 1px);
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
   .masthead nav a.is-active, .masthead nav a[aria-current="page"] { background: color-mix(in srgb, var(--tab-on) 42%, var(--surface)); color: var(--ink); }
 }
 @media (max-width: 639px) {
@@ -203,7 +203,7 @@ html:not(.story-on) .frame-name::before {
   .cloud { width: 130%; }
   .cloud-l { left: -55%; } .cloud-r { right: -55%; }
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
   .real-sky, .cloud { filter: brightness(0.45) saturate(0.75); }
 }
 
@@ -332,7 +332,7 @@ mark.hl {
   background: linear-gradient(transparent 58%, var(--tint-butter) 58%);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-@media (prefers-color-scheme: dark) { mark.hl { background: linear-gradient(transparent 58%, rgba(246, 222, 140, 0.32) 58%); } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { mark.hl { background: linear-gradient(transparent 58%, rgba(246, 222, 140, 0.32) 58%); } }
 
 /* ---------- automaton ---------- */
 .poster { position: relative; background: var(--poster); border-radius: 6px; padding: clamp(0.75rem, 3vw, 1.25rem); box-shadow: var(--shadow); }
@@ -435,7 +435,7 @@ section::after {
     radial-gradient(closest-side, var(--b1, transparent), transparent 72%) no-repeat 70% 4% / min(360px, 60vw) min(360px, 60vw);
   filter: blur(36px); opacity: 0.3;
 }
-@media (prefers-color-scheme: dark) { section::after { opacity: 0.14; } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { section::after { opacity: 0.14; } }
 .section-head { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
 .section-head .label { display: block; margin-bottom: 0.6rem; }
 .section-head h2 { display: inline-block; position: relative; padding-bottom: 0.5rem; }
@@ -455,7 +455,7 @@ section::after {
 #hobbies   { --sec: var(--tint-peach);  --b1: #F8C9A4; --b2: #F5C6D6; --h2c: #F3BC92; }
 #contact   { --sec: var(--tint-sky);    --b1: #CFE4F6; --b2: #E2EEF9; --h2c: #A9CDEB; }   /* a very pastel sky, like About */
 .custom-section { --sec: var(--tint-pink); --b1: #F5BCD0; --b2: #E0D3F5; --h2c: #F0AFC6; }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
   #making, #research, #writing, #code, #education, #hobbies, #contact, .custom-section { --h2c: color-mix(in srgb, var(--b1) 45%, transparent); }
 }
 .sub { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0; }
@@ -691,7 +691,7 @@ section.projects > .project.is-page {
 html:has(dialog.popup[open]) { overflow: hidden; }
 dialog.popup { border: 0; padding: 0; margin: 0; background: transparent; color: var(--ink); max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; overflow: auto; }
 dialog.popup::backdrop { background: color-mix(in srgb, var(--paper) 85%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-@media (prefers-color-scheme: dark) { dialog.popup::backdrop { background: rgba(17, 24, 33, 0.88); } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { dialog.popup::backdrop { background: rgba(17, 24, 33, 0.88); } }
 .popup-close {
   position: fixed; top: 1rem; right: 1rem; z-index: 2; width: 2.75rem; height: 2.75rem; border-radius: 50%;
   border: 1px solid var(--ink); background: var(--surface); color: var(--ink); font-size: 1.6rem; line-height: 1; padding: 0 0 0.15rem; cursor: pointer; box-shadow: var(--shadow);
@@ -829,7 +829,7 @@ body::after {
   content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none;
   background-image: var(--paper-texture); background-size: 220px 220px, 360px 360px, 640px 640px; opacity: 0.45;
 }
-@media (prefers-color-scheme: dark) { body::after { opacity: 0.18; } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { body::after { opacity: 0.18; } }
 
 /* washi tape holding photos and the automaton card in place */
 .project figure, .custom-section figure { position: relative; }
@@ -909,7 +909,7 @@ html::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: url("../images/paper-creases.webp") center / cover no-repeat;   /* soft creases only; the grid itself is drawn crisply below */
 }
-@media (prefers-color-scheme: dark) { html::before { opacity: 0.12; } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { html::before { opacity: 0.12; } }
 section::before, section::after, #work > section::before { display: none !important; }
 
 /* ---------- home: the halftone sky ----------
@@ -931,7 +931,7 @@ section::before, section::after, #work > section::before { display: none !import
 .cloud-l { left: 0; background-position-x: calc((100vw - var(--iw)) / 2); }
 .cloud-r { right: 0; background-position-x: calc((100vw - var(--iw)) / 2 - 49.8vw); }
 @media (max-width: 639px) { .cloud { width: 50.2%; } .cloud-l { left: 0; } .cloud-r { right: 0; } }
-@media (prefers-color-scheme: dark) { .cloud { filter: brightness(0.62) saturate(0.85); } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { .cloud { filter: brightness(0.62) saturate(0.85); } }
 html:not(.story-on) .frame-name::before { background: url("../images/real/sky-halftone.webp") center 40% / cover no-repeat; }
 /* the halftone sky stays whole: no splitting; it simply fades as the work slides up */
 .cloud-l, .cloud-r { transform: none !important; --fe: 100%; }
@@ -947,7 +947,7 @@ html:not(.story-on) .scroll-cue { position: absolute; left: 50%; bottom: 2rem; t
 
 /* a crisp, computer-drawn grid over the creased paper: thin light-blue lines every 24px */
 :root { --grid-line: rgba(92, 150, 210, 0.2); }
-@media (prefers-color-scheme: dark) { :root { --grid-line: rgba(156, 200, 236, 0.07); } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { :root { --grid-line: rgba(156, 200, 236, 0.07); } }
 body {
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 24px 24px; background-position: -1px -1px; background-attachment: fixed;
@@ -962,7 +962,7 @@ mark.hl {
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
   mix-blend-mode: multiply;
 }
-@media (prefers-color-scheme: dark) { mark.hl { mix-blend-mode: normal; opacity: .38; color: inherit; } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { mark.hl { mix-blend-mode: normal; opacity: .38; color: inherit; } }
 /* no washi tape anywhere */
 .project figure::before, .project figure::after, .custom-section figure::before, .custom-section figure::after, .poster::before { display: none !important; }
 /* "← All work": plain, no section colour */
@@ -973,16 +973,16 @@ mark.hl {
 #making, #research, #writing, #code, #education, #hobbies, #contact, #about-intro, .custom-section, #work > section {
   --h2c: #7fa9d4; --sec: #dbe8f5; --from: #dbe8f5; --b1: #c7dcf1; --b2: #dbe8f5;
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
   #making, #research, #writing, #code, #education, #hobbies, #contact, #about-intro, .custom-section, #work > section { --h2c: #5f8dbd; --sec: rgba(107, 151, 197, .18); }
 }
 .pill-wip { background: #dbe8f5; color: #1d3550; }
 .pill-done { background: #bcd6ef; color: #1d3550; }
-@media (prefers-color-scheme: dark) { .pill-wip { background: rgba(107, 151, 197, .22); color: var(--ink); } .pill-done { background: rgba(107, 151, 197, .38); color: var(--ink); } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { .pill-wip { background: rgba(107, 151, 197, .22); color: var(--ink); } .pill-done { background: rgba(107, 151, 197, .38); color: var(--ink); } }
 /* status tags, clearly different: "Finished" is solid blue, "In progress" is pale with a dashed edge */
 .pill-done { background: #4f86b5; color: #ffffff; border: 1px solid #4f86b5; }
 .pill-wip { background: #f1f6fc; color: #2f5f93; border: 1px dashed #7fa9d4; }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
   .pill-done { background: #5f8dbd; color: #0f1620; border-color: #5f8dbd; }
   .pill-wip { background: transparent; color: #a9cdeb; border: 1px dashed #5f8dbd; }
 }
@@ -995,7 +995,7 @@ footer::before {
   background: url("../images/real/sky-halftone.webp") center 70% / 100vw auto;
   -webkit-mask-image: linear-gradient(transparent, #000 40%, transparent); mask-image: linear-gradient(transparent, #000 40%, transparent); opacity: .5;
 }
-@media (prefers-color-scheme: dark) { footer::before { opacity: .22; } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { footer::before { opacity: .22; } }
 
 /* ---------- home: name in Instrument Serif over the dot sky ----------
    The sky is the halftone picture redrawn from small dots that twinkle (js/main.js);
@@ -1013,15 +1013,15 @@ html:not(.story-on) .frame-name::after {   /* a soft lighter patch behind the wo
 .hero-name em { font-style: italic; }
 .hero-cn { margin: 14px 0 0; font-family: var(--font-body); font-size: clamp(20px, 2.4vw, 30px); letter-spacing: .4em; margin-right: -.4em; color: #14283f; }
 .hero-line { margin: 26px auto 0; max-width: 30ch; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.25; color: #14283f; }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
   html:not(.story-on) .frame-name::after { background: radial-gradient(ellipse 50% 46% at 50% 50%, rgb(17 24 33 / .7), rgb(17 24 33 / 0) 100%); }
   .hero-name, .hero-cn, .hero-line { color: #eef3f9; }
 }
 .story-frame .hero .hero-line { font-size: clamp(22px, 2.6vw, 32px); color: #14283f; max-width: 30ch; margin: 26px auto 0; }
 .story-frame .hero .hero-cn { font-size: clamp(20px, 2.4vw, 30px); color: #14283f; margin: 14px 0 0; padding-left: .4em; }
-@media (prefers-color-scheme: dark) { .story-frame .hero .hero-line, .story-frame .hero .hero-cn { color: #eef3f9; } }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { .story-frame .hero .hero-line, .story-frame .hero .hero-cn { color: #eef3f9; } }
 /* the dot sky is a light picture in both themes, so the words stay navy on it */
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
   .hero-name, .hero-cn, .hero-line, .story-frame .hero .hero-line, .story-frame .hero .hero-cn { color: #14283f; }
   html:not(.story-on) .frame-name::after { background: radial-gradient(ellipse 50% 46% at 50% 50%, rgb(246 250 255 / .72) 0%, rgb(246 250 255 / .6) 45%, rgb(246 250 255 / .25) 75%, rgb(246 250 255 / 0) 100%); }
 }
