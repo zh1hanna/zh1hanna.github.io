@@ -1124,3 +1124,6 @@ body.project-page section:has(> .is-page) {
   .project.is-page .findings, .project.is-page .chart, .project.is-page .quotes, .project.is-page figcaption { max-width: 54rem; }
   .project.is-page h3 { max-width: 34ch; }
 }
+
+/* About: no dotted rules */
+#about .about-part { border-top: 0; }
