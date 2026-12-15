@@ -1,5 +1,5 @@
 /* Zhihanna Liu — site scripts (plain JavaScript, no build step).
-   1. hand-crank automaton   2. scroll story (parting clouds)
+   1. home dot sky   2. scroll story (parting clouds)
    3. top bar (sticky tabs)  4. home <-> scrapbook views   5. pop-ups
    6. page editor loader */
 (function () {
@@ -7,120 +7,6 @@
 
   // The part of the address after "#", decoded ("" when there is none)
   function hashId() { try { return decodeURIComponent(location.hash.replace(/^#/, '')); } catch (e) { return ''; } }
-
-  (function () {
-    // One master angle (the hand crank) drives every motion in the scene.
-    var CRANK_X = 352, CRANK_Y = 300, CRANK_REACH = 30;
-    var SHOULDER = [209, 174], SPOUT = [158.5, 171];
-    var speed = 1.5;                       // radians per second
-
-    var $ = function (id) { return document.getElementById(id); };
-    var wheel = $('wheel'), crankArm = $('crankArm'), flag = $('flag');
-    var butterfly = $('butterfly'), butterflyWings = $('butterflyWings');
-    var camF = $('camF'), camFHub = $('camFHub'), followF = $('followF'), footF = $('footF');
-    var camC = $('camC'), camHub = $('camHub'), followC = $('followC'), plateC = $('plateC');
-    var crankPin = $('crankPin'), crankWeb = $('crankWeb'), conRod = $('conRod'), slider = $('slider'), sliderPin = $('sliderPin');
-    var fric1 = $('fric1'), fric2 = $('fric2');
-    var arm = $('arm'), rabbit = $('rabbit'), bee = $('bee'), wings = $('wings');
-    var pink = $('pinkFlower'), blue = $('blueFlower');
-    var funnelL = $('funnelL'), funnelR = $('funnelR'), worms = $('worms');
-    var roots = Array.prototype.slice.call(document.querySelectorAll('.root'));
-    var drops = Array.prototype.slice.call($('drops').children);
-
-    var angle = 1.0, lastTime = null, ticking = false;
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var playing = !reducedMotion;            // with reduced motion it starts still; the button plays it
-
-    function rotateAbout(deg, x, y) { return 'rotate(' + deg.toFixed(2) + ' ' + x + ' ' + y + ')'; }
-
-    function pose(a) {
-      // crank: wheel turns, handle orbits, flag hangs from the handle
-      var tipX = CRANK_X + CRANK_REACH * Math.cos(a), tipY = CRANK_Y + CRANK_REACH * Math.sin(a);
-      wheel.setAttribute('transform', 'translate(' + CRANK_X + ' ' + CRANK_Y + ') rotate(' + (a * 180 / Math.PI).toFixed(1) + ')');
-      crankArm.setAttribute('x2', tipX); crankArm.setAttribute('y2', tipY);
-      flag.setAttribute('transform', 'translate(' + tipX.toFixed(1) + ' ' + tipY.toFixed(1) + ')');
-
-      // girl: arm swings the watering can up and down; drops fall while it tips
-      var armAngle = -7 + 13 * Math.sin(a);
-      arm.setAttribute('transform', rotateAbout(armAngle, SHOULDER[0], SHOULDER[1]));
-      var r = armAngle * Math.PI / 180, dx = SPOUT[0] - SHOULDER[0], dy = SPOUT[1] - SHOULDER[1];
-      var sx = SHOULDER[0] + dx * Math.cos(r) - dy * Math.sin(r);
-      var sy = SHOULDER[1] + dx * Math.sin(r) + dy * Math.cos(r);
-      var pouring = Math.max(0, Math.min(1, (-armAngle + 1) / 8));
-      drops.forEach(function (d, i) {
-        var p = ((a / (2 * Math.PI)) * 1.6 + i / drops.length) % 1;
-        d.setAttribute('cx', (sx - 30 * p).toFixed(1));
-        d.setAttribute('cy', (sy + 44 * p * p - 4 * p).toFixed(1));
-        d.setAttribute('opacity', ((1 - p) * pouring).toFixed(2));
-      });
-
-      // flowers sway, rabbit pops up, bee bobs and buzzes
-      pink.setAttribute('transform', rotateAbout(5 * Math.sin(a + 0.6), 42, 196));
-      blue.setAttribute('transform', rotateAbout(-5 * Math.sin(a + 1.4), 70, 202));
-      bee.setAttribute('transform', 'translate(0 ' + (4 * Math.sin(2 * a)).toFixed(1) + ')');
-      wings.setAttribute('transform', 'translate(305 137) scale(1 ' + (0.75 + 0.25 * Math.sin(a * 9)).toFixed(2) + ') translate(-305 -137)');
-
-      // butterfly flaps its wings and drifts; the cam disc turns off-center on the rod
-      butterflyWings.setAttribute('transform', 'translate(123 148) scale(' + (0.45 + 0.55 * Math.abs(Math.cos(a * 3))).toFixed(2) + ' 1) translate(-123 -148)');
-      butterfly.setAttribute('transform', 'translate(0 ' + (2 * Math.sin(2 * a + 1)).toFixed(1) + ')');
-      // cam and follower: an off-center disc lifts a rod under the flowers
-      var c1x = 64 + 4 * Math.cos(a + 0.6), c1y = 300 + 4 * Math.sin(a + 0.6), foot1 = c1y - 12;
-      camF.setAttribute('cx', c1x.toFixed(1)); camF.setAttribute('cy', c1y.toFixed(1));
-      camFHub.setAttribute('cx', c1x.toFixed(1)); camFHub.setAttribute('cy', c1y.toFixed(1));
-      footF.setAttribute('y', (foot1 - 3.5).toFixed(1));
-      followF.setAttribute('height', Math.max(foot1 - 3.5 - 250, 4).toFixed(1));
-
-      // cam and shaker plate: a second cam jiggles a plate beneath the roots
-      var c2x = 128 + 4 * Math.cos(a), c2y = 300 + 4 * Math.sin(a), top2 = c2y - 13;
-      camC.setAttribute('cx', c2x.toFixed(1)); camC.setAttribute('cy', c2y.toFixed(1));
-      camHub.setAttribute('cx', c2x.toFixed(1)); camHub.setAttribute('cy', c2y.toFixed(1));
-      plateC.setAttribute('y', (top2 - 34).toFixed(1));
-      followC.setAttribute('y', (top2 - 30).toFixed(1));
-
-      // crankshaft: the crank pin drives a connecting rod and slider, which lifts the rabbit
-      var phi = a + 1.2, px = 268 + 14 * Math.cos(phi), py = 300 + 14 * Math.sin(phi);
-      var dxp = px - 268, ys = py - Math.sqrt(36 * 36 - dxp * dxp);
-      crankPin.setAttribute('cx', px.toFixed(1)); crankPin.setAttribute('cy', py.toFixed(1));
-      crankWeb.setAttribute('x2', px.toFixed(1)); crankWeb.setAttribute('y2', py.toFixed(1));
-      conRod.setAttribute('x1', px.toFixed(1)); conRod.setAttribute('y1', py.toFixed(1)); conRod.setAttribute('y2', ys.toFixed(1));
-      slider.setAttribute('height', Math.max(ys - 246, 4).toFixed(1));
-      sliderPin.setAttribute('cy', ys.toFixed(1));
-      var lift = Math.max(0, Math.min(1, (300 + 14 - 36 - ys) / 28));
-      rabbit.setAttribute('transform', 'translate(0 ' + (-14 * lift).toFixed(1) + ')');
-
-      // friction wheels: the small wheel turns the opposite way, faster
-      fric1.setAttribute('transform', 'translate(298 300) rotate(' + (a * 180 / Math.PI).toFixed(1) + ')');
-      fric2.setAttribute('transform', 'translate(298 280) rotate(' + (-a * 1.5 * 180 / Math.PI).toFixed(1) + ')');
-
-      // underground: roots sway, funnels rock, worms wiggle
-      roots.forEach(function (g, i) {
-        var x = +g.getAttribute('data-x');
-        g.setAttribute('transform', rotateAbout(3 * Math.sin(a + i * 0.9), x, 244));
-      });
-      funnelL.setAttribute('transform', rotateAbout(11 * Math.sin(a), 160, 298));
-      funnelR.setAttribute('transform', rotateAbout(-11 * Math.sin(a), 198, 298));
-      worms.setAttribute('transform', 'translate(0 ' + (1.6 * Math.sin(a * 2)).toFixed(1) + ')');
-    }
-
-    function tick(now) {
-      if (!playing) { ticking = false; lastTime = null; return; }
-      if (lastTime === null) lastTime = now;
-      var dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-      angle += dt * speed; pose(angle);
-      requestAnimationFrame(tick);
-    }
-    var toggle = $('anim-toggle');
-    function setPlaying(on) {
-      playing = on;
-      if (toggle) { toggle.textContent = on ? 'Pause animation' : 'Play animation'; toggle.setAttribute('aria-pressed', String(!on)); }
-      if (on && !ticking) { ticking = true; requestAnimationFrame(tick); }
-    }
-    if (toggle) toggle.addEventListener('click', function () { setPlaying(!playing); });
-
-    pose(angle);
-    setPlaying(playing);   // it turns on its own all the time, until paused
-  })();
 
   /* ---------- home: the dot sky ----------
      The halftone sky picture redrawn on the graphics card from small round dots, each
@@ -639,18 +525,6 @@
       });
       dlg.addEventListener('close', function () { if (onClose) onClose(); });
     }
-    // "Show the mechanisms": a still copy of the drawing, as it is right now, with the
-    // numbered callouts, next to the list of what each mechanism does
-    var holder = document.getElementById('mech-diagram'), scene = document.getElementById('scene');
-    wire('mechpop', 'mech-toggle', function () {
-      if (!holder || !scene) return;
-      var copy = scene.cloneNode(true);
-      copy.removeAttribute('id');
-      Array.prototype.forEach.call(copy.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
-      copy.classList.add('show-mech');
-      copy.setAttribute('aria-label', 'The automaton with its five mechanisms numbered 1 to 5, matching the list.');
-      holder.innerHTML = ''; holder.appendChild(copy);
-    }, function () { if (holder) holder.innerHTML = ''; });
     var v = document.getElementById('automaton-video');
     wire('filmpop', 'film-open');   // the camera on About opens the film photo stack
     wire('cutouts', 'cutouts-open');
