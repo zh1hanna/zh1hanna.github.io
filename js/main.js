@@ -49,7 +49,7 @@
       '  float wa=F;',
       '  vec2 m=mod(cell,5.);float node=step(m.x,.5)*step(m.y,.5);',
       '  float g=node*.5*smoothstep(.84,.92,y)*(1.-smoothstep(.96,1.,y));',
-      '  vec3 col=A>=g?dk:vec3(.36,.59,.82);float k=max(A,g);',
+      '  vec3 col=A>=g?dk:vec3(.18,.416,.62);float k=max(A,g);',
       '  float r=cs*.42*sqrt(k);float d=length(v-cv);',
       '  float a=clamp((r-d)*dpr+.5,0.,1.);',
       '  gl_FragColor=vec4(col*a+vec3(.957,.973,.988)*wa*(1.-a),a+wa*(1.-a));',
