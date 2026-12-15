@@ -933,3 +933,5 @@ section::before, section::after, #work > section::before { display: none !import
 @media (max-width: 639px) { .cloud { width: 50.2%; } .cloud-l { left: 0; } .cloud-r { right: 0; } }
 @media (prefers-color-scheme: dark) { .cloud { filter: brightness(0.62) saturate(0.85); } }
 html:not(.story-on) .frame-name::before { background: url("../images/real/sky-halftone.webp") center 40% / cover no-repeat; }
+/* the halftone sky stays whole: no splitting; it simply fades as the work slides up */
+.cloud-l, .cloud-r { transform: none !important; --fe: 100%; }
