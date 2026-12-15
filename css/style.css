@@ -1087,3 +1087,4 @@ html:not(.story-on) .scroll-cue { bottom: auto; top: calc(var(--screen) - 2rem);
   .about-more { grid-column: 1; grid-row: 2; }
   .about-keeps { grid-column: 2; grid-row: 2; align-self: center; flex-direction: column; align-items: center; justify-content: center; gap: 2.25rem; margin: 2.5rem 0 0; }
 }
+.about-page p { text-wrap: pretty; }   /* no single word left alone on the last line */
