@@ -1077,3 +1077,13 @@ html:not(.story-on) .scroll-cue { bottom: auto; top: calc(var(--screen) - 2rem);
   .about-photo { grid-column: 2; grid-row: 1; width: 100%; justify-self: end; margin-top: 0.4rem; position: static; }
   .about-text { grid-column: 1; grid-row: 1; }
 }
+
+/* About layout: intro + photo on top; below, the Stanford and outside-of-class sections on
+   the left with the scrapbook and camera standing in the right column beside them */
+.about-page { row-gap: 0; }
+.about-more { max-width: 46rem; }
+.about-keeps { margin-top: 2rem; }
+@media (min-width: 960px) {
+  .about-more { grid-column: 1; grid-row: 2; }
+  .about-keeps { grid-column: 2; grid-row: 2; align-self: center; flex-direction: column; align-items: center; justify-content: center; gap: 2.25rem; margin: 2.5rem 0 0; }
+}
