@@ -1113,7 +1113,11 @@ html:not(.story-on) .scroll-cue { bottom: auto; top: calc(var(--screen) - 2rem);
 #contact > .section-head, #contact > ul { grid-column: auto; grid-row: auto; align-self: auto; }
 
 /* an open project uses more of the screen (the rest of the site keeps its width) */
-body.project-page .wrap { max-width: 1320px; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+/* the top bar keeps its place; only the project breaks out of the column */
+body.project-page section:has(> .is-page) {
+  --pw: min(calc(100vw - 2 * clamp(1.25rem, 4vw, 3rem)), 1224px);
+  width: var(--pw); margin-inline: calc((100% - var(--pw)) / 2);
+}
 @media (min-width: 900px) {
   section.projects > .project.is-page { max-width: none; grid-template-columns: 10rem minmax(0, 1fr); column-gap: 3rem; }
   .project.is-page > div > p, .project.is-page > div > ul, .project.is-page > div > ol,
