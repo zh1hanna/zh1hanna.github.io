@@ -963,3 +963,5 @@ mark.hl {
   mix-blend-mode: multiply;
 }
 @media (prefers-color-scheme: dark) { mark.hl { mix-blend-mode: normal; opacity: .38; color: inherit; } }
+/* no washi tape anywhere */
+.project figure::before, .project figure::after, .custom-section figure::before, .custom-section figure::after, .poster::before { display: none !important; }
