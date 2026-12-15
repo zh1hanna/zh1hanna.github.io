@@ -1018,7 +1018,7 @@ html:not(.story-on) .frame-name::after {   /* a soft lighter patch behind the wo
   .hero-name, .hero-cn, .hero-line { color: #eef3f9; }
 }
 .story-frame .hero .hero-line { font-size: clamp(22px, 2.6vw, 32px); color: #14283f; max-width: 30ch; margin: 26px auto 0; }
-.story-frame .hero .hero-cn { font-size: clamp(20px, 2.4vw, 30px); color: #14283f; margin: 14px 0 0; padding-left: .4em; }
+.story-frame .hero .hero-cn { font-size: clamp(20px, 2.4vw, 30px); color: #14283f; margin: 14px auto 0; padding-left: .4em; max-width: none; }
 @media (prefers-color-scheme: dark) and (max-width: 0px) { .story-frame .hero .hero-line, .story-frame .hero .hero-cn { color: #eef3f9; } }
 /* the dot sky is a light picture in both themes, so the words stay navy on it */
 @media (prefers-color-scheme: dark) and (max-width: 0px) {
