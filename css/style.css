@@ -1036,3 +1036,6 @@ html:not(.story-on) .frame-name::after {   /* a soft lighter patch behind the wo
 .about-text .about-h, .about-text > p, .about-part { margin-left: auto; margin-right: auto; }
 .about-chips { justify-content: center; }
 .keepsakes { justify-content: center; }
+
+/* pronunciation under the name, in place of the Chinese name */
+.story-frame .hero .hero-say, .hero-say { font-family: var(--font-mono); font-size: clamp(14px, 1.4vw, 18px); letter-spacing: .18em; padding-left: .18em; margin-top: 16px; text-transform: none; color: #34506e; }
