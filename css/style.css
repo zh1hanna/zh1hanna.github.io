@@ -1039,3 +1039,12 @@ html:not(.story-on) .frame-name::after {   /* a soft lighter patch behind the wo
 
 /* pronunciation under the name, in place of the Chinese name */
 .story-frame .hero .hero-say, .hero-say { font-family: var(--font-mono); font-size: clamp(14px, 1.4vw, 18px); letter-spacing: .18em; padding-left: .18em; margin-top: 16px; text-transform: none; color: #34506e; }
+
+/* the sky runs a little past the first screen, so its bottom edge (where it turns into the
+   grid) only comes into view once you scroll past the name */
+html:not(.story-on) .story-stage { --screen: calc(100svh - var(--bar-h, 0px)); }
+html:not(.story-on) .frame-name {
+  min-height: calc(var(--screen) * 1.24);
+  padding-bottom: calc(var(--screen) * .24 + 5rem);
+}
+html:not(.story-on) .scroll-cue { bottom: auto; top: calc(var(--screen) - 2rem); translate: -50% -100%; }
