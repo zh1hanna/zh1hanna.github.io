@@ -1025,3 +1025,8 @@ html:not(.story-on) .frame-name::after {   /* a soft lighter patch behind the wo
   .hero-name, .hero-cn, .hero-line, .story-frame .hero .hero-line, .story-frame .hero .hero-cn { color: #14283f; }
   html:not(.story-on) .frame-name::after { background: radial-gradient(ellipse 50% 46% at 50% 50%, rgb(246 250 255 / .72) 0%, rgb(246 250 255 / .6) 45%, rgb(246 250 255 / .25) 75%, rgb(246 250 255 / 0) 100%); }
 }
+
+/* section headings: a small ✦, the word, then a thin blue rule out to the edge (replaces the pixel-dash underline) */
+.section-head h2 { display: flex; align-items: center; gap: 0.6em; padding-bottom: 0; }
+.section-head h2::before { content: "✦"; flex: none; font-size: 0.55em; color: #4f86b5; }
+.section-head h2::after { content: ""; position: static; flex: 1 1 auto; min-width: 2rem; height: 1.5px; background: var(--h2c, #7fa9d4); margin-left: 0.15em; }
