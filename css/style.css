@@ -899,3 +899,20 @@ body.editing .edit-bar .structure { display: inline-flex; }
   .masthead { position: static; }
   .poster::after, .real-layer, .frame-name::before { display: none; }
 }
+
+/* ---------- plain graph paper behind everything ----------
+   Replaces the coloured section bands and blobs (the Work sunrise and the
+   pastel sky on About and Contact). The home page's clouds stay. */
+:root { --grid-minor: rgba(79, 134, 181, 0.10); --grid-major: rgba(79, 134, 181, 0.20); }
+@media (prefers-color-scheme: dark) { :root { --grid-minor: rgba(156, 200, 236, 0.06); --grid-major: rgba(156, 200, 236, 0.12); } }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+section::before, section::after, #work > section::before { display: none !important; }
