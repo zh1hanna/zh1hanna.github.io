@@ -1136,3 +1136,12 @@ body.project-page section:has(> .is-page) {
 #contact .contact-list dd { justify-content: flex-end; }
 .contact-list dt { font: 400 0.8rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-right: 1.75rem; }
 .contact-list dd { text-align: right; font-size: 1rem; overflow-wrap: anywhere; }
+
+/* phones: the three tabs share the full width evenly; the About photo sits centred */
+@media (max-width: 639px) {
+  .masthead nav { flex: 1 0 calc(100% + 0.6rem); width: calc(100% + 0.6rem); max-width: none; padding-right: 0.3rem; mask-image: none; -webkit-mask-image: none; }
+  .masthead nav a { flex: 1 1 0; text-align: center; padding-inline: 0.4rem; }
+}
+@media (max-width: 959px) {
+  .about-photo { justify-self: center; margin-inline: auto; margin-bottom: 1.5rem; }
+}
