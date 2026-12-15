@@ -1058,3 +1058,4 @@ html:not(.story-on) .scroll-cue { bottom: auto; top: calc(var(--screen) - 2rem);
 .story-frame .hero .hero-line, .hero-line { max-width: 42ch; }
 .hero-line .nowrap { white-space: nowrap; }
 .hero-line .hero-where { display: block; margin-bottom: .5em; }   /* a small gap between the Stanford line and the tagline */
+.about-text .about-h { max-width: none; font-size: clamp(1.45rem, 2.5vw, 2.05rem); }   /* the longer headline uses the whole text column, a touch smaller */
