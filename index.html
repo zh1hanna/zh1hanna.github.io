@@ -18,8 +18,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
-<link rel="preload" as="image" fetchpriority="high" href="images/name-gems-1000.webp" imagesrcset="images/name-gems-1000.webp 1000w, images/name-gems.webp 2000w" imagesizes="(min-width: 780px) 680px, 88vw">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
+<link rel="preload" as="image" fetchpriority="high" href="images/real/sky-halftone.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -41,23 +41,12 @@
           <div class="cloud cloud-r"></div>
         </div>
         <div class="story-frame frame-name" data-side="center">
-          <!-- the name card, laid out like a horizontal ID card -->
-          <div class="id-card">
-            <div class="id-band"><span aria-hidden="true">[ portfolio ]</span><span class="id-cn" lang="zh-Hans">何志可</span></div>
-            <div class="id-body">
-              <div class="id-photo"><img src="images/id-photo.webp" width="480" height="576" alt="Black-and-white photo-booth portrait of Zhihanna smiling, with long dark hair."></div>
-              <div class="id-main">
-                <p class="label">welcome! my name is</p>
-                <p class="story-gem"><img src="images/name-gems-1000.webp" srcset="images/name-gems-1000.webp 1000w, images/name-gems.webp 2000w" sizes="(min-width: 780px) 680px, 88vw" width="2000" height="553" alt="Zhihanna Liu"></p>
-                <div class="spec">
-                  <dl>
-                    <dt>Who</dt><dd>Stanford student</dd>
-                    <dt>Studying</dt><dd>Design + Philosophy</dd>
-                    <dt>Learning</dt><dd>Product design &amp; LLM evaluation</dd>
-                  </dl>
-                </div>
-              </div>
-            </div>
+          <!-- the halftone sky, redrawn from small dots that twinkle (js/main.js) -->
+          <canvas class="hero-sky" id="hero-sky" aria-hidden="true"></canvas>
+          <div class="hero">
+            <h1 class="hero-name">Zhihanna <em>Liu</em></h1>
+            <p class="hero-cn" lang="zh-Hans">何志可</p>
+            <p class="hero-line">Design + Philosophy at Stanford. Making physical and digital things that are fair to the people who use them.</p>
           </div>
         </div>
         <a class="scroll-cue" href="#work">scroll to see my work <span aria-hidden="true">↓</span></a>
@@ -384,7 +373,7 @@
     <!-- About: the intro, Stanford and life outside class, beside the automaton (which runs on its own; the button pauses it). -->
     <section class="about-page" id="about-intro">
       <div class="about-text">
-        <h1>I care about <mark class="hl">fairness and policy</mark>, and I’m learning to build things that put them first.</h1>
+        <h2 class="about-h">I care about <mark class="hl">fairness and policy</mark>, and I’m learning to build things that put them first.</h2>
         <p>Hi, I'm Zhihanna! I'm a Stanford student studying design and philosophy, and I researched how AI systems moderate content.</p>
         <p>I want to design physical and digital products that are built around fairness from the start. Rules usually arrive after a product is already made, policy decides who a product has to serve, and design and engineering decide whether it does.</p>
         <p>So I want to work in between: making devices that are accessible, honest about what they do, and enjoyable for everyone. To get there, I'm learning product design and LLM evaluation!</p>

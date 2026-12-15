@@ -122,6 +122,64 @@
     setPlaying(playing);   // it turns on its own all the time, until paused
   })();
 
+  /* ---------- home: the dot sky ----------
+     The halftone sky picture redrawn on the graphics card from small round dots, each
+     taking the colour of the ink under it and sized to match it, so it looks like the
+     picture. It pans slowly right and back (staying inside the picture), and the light
+     dots in the clouds twinkle. Still for reduced motion; paused when hidden. */
+  (function () {
+    var cv = document.getElementById('hero-sky'); if (!cv) return;
+    var stage = cv.parentElement, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gl = cv.getContext('webgl', { antialias: false }); if (!gl) return;
+    var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    var fs = ['precision highp float;',
+      'uniform sampler2D tex;uniform vec2 res,img;uniform float t,dpr;',
+      'float h(vec2 c){c=mod(c,4096.);return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}',
+      'void main(){',
+      '  vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/dpr;vec2 sz=res/dpr;',
+      '  float s=max(sz.x/img.x,sz.y/img.y)*1.3;',
+      '  vec2 off=vec2((sz.x-img.x*s)*.5,(sz.y-img.y*s)*.4);',
+      '  float pan=sz.x*.05*sin(t*.04);',
+      '  vec2 q=px-off-vec2(pan,0.);float cs=4.5;',
+      '  vec2 cell=floor(q/cs);vec2 ctr=(cell+.5)*cs;',
+      '  vec3 avg=vec3(0.);vec3 dk=vec3(1.);',
+      '  for(int i=0;i<3;i++)for(int j=0;j<3;j++){',
+      '    vec2 o=(vec2(float(i),float(j))-1.)*cs/3.;',
+      '    vec3 c=texture2D(tex,clamp((ctr+o)/s/img,0.,1.)).rgb;avg+=c;',
+      '    if(dot(c,vec3(.3,.59,.11))<dot(dk,vec3(.3,.59,.11)))dk=c;}',
+      '  avg/=9.;vec3 paper=vec3(.957,.973,.988);',
+      '  float la=dot(vec3(1.)-avg,vec3(.3,.59,.11)),ld=max(dot(vec3(1.)-dk,vec3(.3,.59,.11)),.001);',
+      '  float A=clamp(la/ld,0.,1.);',
+      '  float ph=h(cell)*6.2832;float lum=dot(avg,vec3(.3,.59,.11));',
+      '  float edge=smoothstep(.68,.88,lum)*smoothstep(.005,.03,A);',
+      '  float tw=sin(t*1.8+ph);tw=sign(tw)*pow(abs(tw),2.);',
+      '  A=clamp(A+edge*.45*tw,0.,1.);',
+      '  float r=cs*.42*sqrt(A);float d=length(q-ctr);',
+      '  float a=clamp((r-d)*dpr+.5,0.,1.);',
+      '  gl_FragColor=vec4(mix(paper,dk,a),1.);',
+      '}'].join('\n');
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;   // fall back to the still picture
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    function U(n) { return gl.getUniformLocation(pr, n); }
+    var raf = 0, ready = false;
+    function size() { var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = stage.clientWidth * dpr; cv.height = stage.clientHeight * dpr; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('res'), cv.width, cv.height); gl.uniform1f(U('dpr'), dpr); }
+    function frame(now) { gl.uniform1f(U('t'), still ? 0 : now / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); raf = still || document.hidden ? 0 : requestAnimationFrame(frame); }
+    var pic = new Image(); pic.src = 'images/real/sky-halftone.webp';
+    pic.onload = function () {
+      var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); });
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pic);
+      gl.uniform2f(U('img'), pic.naturalWidth / 2, pic.naturalHeight / 2);
+      size(); ready = true; stage.classList.add('sky-live'); raf = requestAnimationFrame(frame);
+    };
+    if (window.ResizeObserver) new ResizeObserver(function () { if (ready) { size(); if (!raf) frame(performance.now()); } }).observe(stage);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && ready && !still && !raf) raf = requestAnimationFrame(frame); });
+  })();
+
   /* ---------- scroll story ----------
      A tall block with a pinned stage. Home (#story): the ID card over real clouds. Scrolling parts the clouds,
        the card floats away, and the work below scrolls into view.
