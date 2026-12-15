@@ -1102,3 +1102,12 @@ html:not(.story-on) .scroll-cue { bottom: auto; top: calc(var(--screen) - 2rem);
 .section-head h2::after { background: var(--blue-light); height: 2px; }
 .also li::marker { color: var(--blue-dark); }
 .pill-wip { background: transparent; color: var(--blue-dark); border: 1px dashed var(--blue-dark); }
+
+/* contact: no card, everything centred */
+#contact { display: block; text-align: center; }
+#contact .section-head { display: flex; flex-direction: column; align-items: center; }
+#contact .section-head h2 { justify-content: center; }
+#contact .section-head h2::after { display: none; }
+#contact ul { display: flex; flex-direction: column; align-items: center; margin-inline: auto; padding: 0; list-style: none; }
+#contact { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; justify-items: center; }
+#contact > .section-head, #contact > ul { grid-column: auto; grid-row: auto; align-self: auto; }
