@@ -196,7 +196,8 @@
         s.frames.concat([s.visual, s.el]).forEach(function (el) { if (el) { el.removeAttribute('style'); el.classList.remove('is-off'); } });
       });
     }
-    function sync() { if (reduce.matches) { if (on) disable(); } else if (!on) enable(); }
+    var SCROLL_STORY = false;   // the scroll animation is switched off for now: the home page is a plain, still layout
+    function sync() { if (reduce.matches || !SCROLL_STORY) { if (on) disable(); } else if (!on) enable(); }
     if (reduce.addEventListener) reduce.addEventListener('change', sync);
     sync();
 

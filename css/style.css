@@ -935,3 +935,12 @@ section::before, section::after, #work > section::before { display: none !import
 html:not(.story-on) .frame-name::before { background: url("../images/real/sky-halftone.webp") center 40% / cover no-repeat; }
 /* the halftone sky stays whole: no splitting; it simply fades as the work slides up */
 .cloud-l, .cloud-r { transform: none !important; --fe: 100%; }
+/* still home page (no scroll animation): the halftone sky runs edge to edge behind the card,
+   fills the first screen, and the "scroll" hint sits at its bottom */
+html:not(.story-on) .story-stage { position: relative; padding: 0; gap: 0; }
+html:not(.story-on) .frame-name {
+  width: 100vw; max-width: none; margin-left: calc(50% - 50vw); align-self: flex-start;
+  min-height: calc(100svh - var(--bar-h, 0px)); display: grid; place-items: center; padding: 3rem max(5vw, 16px) 5rem;
+}
+html:not(.story-on) .frame-name::before { -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent); mask-image: linear-gradient(to bottom, #000 85%, transparent); }
+html:not(.story-on) .scroll-cue { position: absolute; left: 50%; bottom: 2rem; translate: -50% 0; margin: 0; z-index: 2; }
