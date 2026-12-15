@@ -911,3 +911,25 @@ html::before {
 }
 @media (prefers-color-scheme: dark) { html::before { opacity: 0.12; } }
 section::before, section::after, #work > section::before { display: none !important; }
+
+/* ---------- home: the halftone sky ----------
+   The sky is one halftone picture, split down the middle into two halves that
+   part as you scroll (--part), revealing the graph paper underneath. */
+.real-sky { background: none; }
+.cloud {
+  --iw: max(100vw, calc(100svh * 1.502));          /* the picture's width when it covers the screen */
+  top: 0; bottom: 0; width: 50.2%;
+  background: url("../images/real/sky-halftone.webp") no-repeat;
+  background-size: var(--iw) auto; background-position-y: 40%;
+  /* the inner edge feathers in only once the halves start to part, so the closed sky has no seam */
+  --fe: calc(100% - var(--part, 0) * 22%);
+  -webkit-mask-image: linear-gradient(var(--feather), #000 var(--fe), transparent 100%), linear-gradient(to bottom, #000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(var(--feather), #000 var(--fe), transparent 100%), linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-composite: intersect;
+}
+.cloud-l { left: 0; background-position-x: calc((100vw - var(--iw)) / 2); }
+.cloud-r { right: 0; background-position-x: calc((100vw - var(--iw)) / 2 - 49.8vw); }
+@media (max-width: 639px) { .cloud { width: 50.2%; } .cloud-l { left: 0; } .cloud-r { right: 0; } }
+@media (prefers-color-scheme: dark) { .cloud { filter: brightness(0.62) saturate(0.85); } }
+html:not(.story-on) .frame-name::before { background: url("../images/real/sky-halftone.webp") center 40% / cover no-repeat; }
