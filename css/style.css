@@ -1030,3 +1030,9 @@ html:not(.story-on) .frame-name::after {   /* a soft lighter patch behind the wo
 .section-head h2 { display: flex; align-items: center; gap: 0.6em; padding-bottom: 0; }
 .section-head h2::before { content: "✦"; flex: none; font-size: 0.55em; color: #4f86b5; }
 .section-head h2::after { content: ""; position: static; flex: 1 1 auto; min-width: 2rem; height: 1.5px; background: var(--h2c, #7fa9d4); margin-left: 0.15em; }
+
+/* About: all the text is centred in its column */
+.about-text { text-align: center; }
+.about-text .about-h, .about-text > p, .about-part { margin-left: auto; margin-right: auto; }
+.about-chips { justify-content: center; }
+.keepsakes { justify-content: center; }
