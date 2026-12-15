@@ -1048,3 +1048,15 @@ html:not(.story-on) .frame-name {
   padding-bottom: calc(var(--screen) * .24 + 5rem);
 }
 html:not(.story-on) .scroll-cue { bottom: auto; top: calc(var(--screen) - 2rem); translate: -50% -100%; }
+
+/* Work: the same gap above and below the work samples. The gap from a heading to its cards
+   (the heading's bottom margin plus the grid gap) is also the gap from the cards to the next
+   heading, and to "Also in progress", which has no dotted line above it any more. */
+#work { --pace: clamp(2.5rem, 6vw, 4rem); }
+#work > section.projects { padding-bottom: calc(var(--pace) + 1rem); }
+#work > section.projects + section.projects { padding-top: 0; }
+@media (min-width: 760px) { #work > section.projects { padding-bottom: calc(var(--pace) + 1.25rem); } }
+#work .also { padding-top: var(--pace); }
+#work .also::before { display: none; }
+/* Contact: just the ✦ and the word, no rule after it */
+#contact .section-head h2::after { display: none; }

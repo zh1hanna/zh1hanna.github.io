@@ -128,7 +128,7 @@
      picture. The dots sit on the page's graph paper: five to a square, one on every grid
      crossing, fixed to the grid as the picture scrolls through them. The sky itself is
      solid; only along its bottom edge does it thin out to the crossing dots and then
-     the plain grid. The picture pans slowly, and the light dots in the clouds twinkle. Still
+     the plain grid. Once you start scrolling the picture pans slowly and the light dots in the clouds twinkle; before that it is still. Still
      for reduced motion; paused when hidden. */
   (function () {
     var cv = document.getElementById('hero-sky'); if (!cv) return;
@@ -175,9 +175,10 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     function U(n) { return gl.getUniformLocation(pr, n); }
-    var raf = 0, ready = false;
+    var raf = 0, ready = false, t0 = -1;   /* the clouds stay still until the first scroll */
+    window.addEventListener('scroll', function go() { if (window.scrollY < 2) return; t0 = performance.now(); window.removeEventListener('scroll', go); }, { passive: true });
     function size() { var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = stage.clientWidth * dpr; cv.height = stage.clientHeight * dpr; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('res'), cv.width, cv.height); gl.uniform1f(U('dpr'), dpr); }
-    function frame(now) { var b = cv.getBoundingClientRect(); gl.uniform2f(U('vo'), b.left, b.top); gl.uniform1f(U('t'), still ? 0 : now / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); raf = still || document.hidden ? 0 : requestAnimationFrame(frame); }
+    function frame(now) { var b = cv.getBoundingClientRect(); gl.uniform2f(U('vo'), b.left, b.top); gl.uniform1f(U('t'), still || t0 < 0 ? 0 : (now - t0) / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); raf = still || document.hidden ? 0 : requestAnimationFrame(frame); }
     var pic = new Image(); pic.src = 'images/real/sky-halftone.webp';
     pic.onload = function () {
       var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
