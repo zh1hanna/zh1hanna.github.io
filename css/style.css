@@ -986,3 +986,4 @@ mark.hl {
   .pill-done { background: #5f8dbd; color: #0f1620; border-color: #5f8dbd; }
   .pill-wip { background: transparent; color: #a9cdeb; border: 1px dashed #5f8dbd; }
 }
+.also li::marker { content: "✦  "; color: var(--matcha); }   /* the same ✦ used on About */
