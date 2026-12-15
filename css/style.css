@@ -987,3 +987,64 @@ mark.hl {
   .pill-wip { background: transparent; color: #a9cdeb; border: 1px dashed #5f8dbd; }
 }
 .also li::marker { content: "✦  "; color: var(--matcha); }   /* the same ✦ used on About */
+
+/* ======================================================================
+   Digital meets analogue: one cohesive system
+   - analogue = paper, film prints, highlighter ink, sticky notes
+   - digital  = halftone dots, a crisp grid, monospace "readout" labels
+   - one blue scale from the halftone clouds + one highlighter-yellow accent
+   ====================================================================== */
+:root {
+  --blue-50: #eef5fc; --blue-100: #dbe8f5; --blue-300: #a9cdeb; --blue-500: #6b97c5; --blue-700: #3f6f9f; --navy: #1d3550;
+  --ink-yellow: #ffe27a;   /* highlighter + sticky note: the only accent */
+}
+/* --- type roles: Figtree for reading, DM Mono only for machine-like labels --- */
+.site-title { font-family: var(--font-body); font-size: 1.02rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.site-tag { font-family: var(--font-body); margin-left: .5rem; letter-spacing: .12em; }
+.section-head .label, dt, .pill, figcaption, .proj-kicker, .proj-back, .masthead nav a, .scroll-cue, footer, .keepsake-label, .stack-count { font-family: var(--font-mono); }
+.section-head .label { color: var(--blue-700); letter-spacing: .2em; }
+.section-head .label::before { content: "— "; color: var(--blue-300); }
+/* no brackets or prefixes anywhere */
+.pill::before, .pill::after, .sub::before, figcaption::before { content: none !important; }
+/* --- tabs: clean outlined pills in blue, filled when you are on that page (no hard black offset shadows) --- */
+.masthead nav a, .masthead nav a:hover, .masthead nav a.is-active, .masthead nav a[aria-current="page"] {
+  transform: none !important; box-shadow: none !important; border-radius: 999px; border: 1px solid var(--blue-300); background: var(--surface); color: var(--navy);
+}
+.masthead nav a:hover { border-color: var(--blue-500); background: var(--blue-50); }
+.masthead nav a.is-active, .masthead nav a[aria-current="page"] { background: var(--blue-100); border-color: var(--blue-500); color: var(--navy); }
+/* --- one underline style: a solid blue bar --- */
+.section-head h2::after { height: 3px; border-radius: 2px; background: var(--blue-500) !important; }
+.about-part h2::before { color: var(--blue-500); }
+/* --- one accent: highlighter yellow for ink moments --- */
+.annot { background: var(--ink-yellow); color: #2b2a22; }
+/* --- cards share one radius and one soft shadow --- */
+section.projects > .project, .id-card, .chart, .quotes blockquote, .keepsake img, .about-visual .poster { border-radius: 10px; }
+section.projects > .project { box-shadow: 0 1px 2px rgba(29, 53, 80, .06), 0 10px 24px -16px rgba(29, 53, 80, .35); border-color: var(--blue-100); }
+/* --- analogue: project photos are prints with a white border --- */
+section.projects .project figure:not(.chart):not(.logo-fig):not(.label-screens) > img { border: 6px solid #fff; border-radius: 4px; box-shadow: 0 1px 2px rgba(29, 53, 80, .12), 0 12px 24px -16px rgba(29, 53, 80, .45); background: #fff; }
+/* --- digital meets analogue: hover a print and it turns into halftone dots --- */
+section.projects .project figure:not(.chart):not(.logo-fig):not(.label-screens) { position: relative; }
+section.projects .project figure:not(.chart):not(.logo-fig):not(.label-screens)::after {
+  content: "" !important; display: block !important; position: absolute; inset: 6px 6px auto 6px; aspect-ratio: auto; height: calc(100% - 12px - 2rem);
+  background: radial-gradient(circle, var(--blue-500) 1.1px, transparent 1.4px) 0 0 / 5px 5px; mix-blend-mode: screen; opacity: 0;
+  transition: opacity .35s ease; pointer-events: none; transform: none !important; clip-path: none !important; box-shadow: none !important; width: auto !important; top: 6px; left: 6px; right: 6px;
+}
+section.projects .project figure:not(.chart):not(.logo-fig):not(.label-screens):hover::after { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { section.projects .project figure::after { transition: none; } }
+/* --- digital: tiles without a picture use a patch of the halftone sky --- */
+section.projects > .project.is-collapsed.is-tall:not(:has(.proj-thumb))::before { background: url("../images/real/sky-halftone.webp") center 30% / cover !important; }
+.logo-fig { background: url("../images/real/sky-halftone.webp") center 40% / cover; }
+/* --- digital: a strip of halftone sky fades into the paper above the footer --- */
+footer { margin-top: clamp(4rem, 8vw, 6rem); padding-top: 3.5rem; }
+footer::before {
+  content: ""; position: absolute; left: 50%; width: 100vw; translate: -50% 0; top: -3rem; height: 5rem; pointer-events: none; z-index: -1;
+  background: url("../images/real/sky-halftone.webp") center 70% / 100vw auto;
+  -webkit-mask-image: linear-gradient(transparent, #000 40%, transparent); mask-image: linear-gradient(transparent, #000 40%, transparent); opacity: .5;
+}
+footer::after { color: var(--blue-500); }
+/* --- dark mode: the same idea at night --- */
+@media (prefers-color-scheme: dark) {
+  :root { --blue-50: #17243a; --blue-100: #1f3550; --blue-300: #3c5f86; --blue-500: #7fa9d4; --blue-700: #a9cdeb; --navy: #e7edf4; }
+  .masthead nav a, .masthead nav a:hover { background: transparent; }
+  footer::before { opacity: .22; }
+}
