@@ -1003,7 +1003,7 @@ footer::before {
 .about-text .about-h { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.2; margin: 0 0 1.5rem; max-width: 22ch; text-transform: none; letter-spacing: 0; }
 .hero-sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
 html:not(.story-on) .frame-name::before { z-index: -2; }
-html:not(.story-on) .frame-name.sky-live::before { background: #f4f8fc; }
+html:not(.story-on) .frame-name.sky-live::before { background: none; }   /* the graph paper shows between the dots */
 html:not(.story-on) .frame-name::after {   /* a soft lighter patch behind the words */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse 50% 46% at 50% 50%, rgb(246 250 255 / .72) 0%, rgb(246 250 255 / .6) 45%, rgb(246 250 255 / .25) 75%, rgb(246 250 255 / 0) 100%);
