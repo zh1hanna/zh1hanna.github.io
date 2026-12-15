@@ -126,9 +126,9 @@
      The halftone sky picture redrawn on the graphics card from small round dots, each
      taking the colour of the ink under it and sized to match it, so it looks like the
      picture. The dots sit on the page's graph paper: five to a square, one on every grid
-     crossing, fixed to the grid as the picture scrolls through them. Towards the bottom
-     the sky thins out until only the crossing dots are left, then those fade into the
-     plain grid. The picture pans slowly, and the light dots in the clouds twinkle. Still
+     crossing, fixed to the grid as the picture scrolls through them. The sky itself is
+     solid; only along its bottom edge does it thin out to the crossing dots and then
+     the plain grid. The picture pans slowly, and the light dots in the clouds twinkle. Still
      for reduced motion; paused when hidden. */
   (function () {
     var cv = document.getElementById('hero-sky'); if (!cv) return;
@@ -159,14 +159,14 @@
       '  float tw=sin(t*1.8+ph);tw=sign(tw)*pow(abs(tw),2.);',
       '  A=clamp(A+edge*.45*tw,0.,1.);',
       '  float y=(cv.y-vo.y)/sz.y;',
-      '  float F=1.-smoothstep(.58,.96,y);A*=F;',
-      '  float wa=smoothstep(.62,.9,lum)*.85*F;',
+      '  float F=1.-smoothstep(.86,.98,y);A*=F;',
+      '  float wa=F;',
       '  vec2 m=mod(cell,5.);float node=step(m.x,.5)*step(m.y,.5);',
-      '  float g=node*.5*smoothstep(.5,.78,y)*(1.-smoothstep(.9,1.,y));',
+      '  float g=node*.5*smoothstep(.84,.92,y)*(1.-smoothstep(.96,1.,y));',
       '  vec3 col=A>=g?dk:vec3(.36,.59,.82);float k=max(A,g);',
       '  float r=cs*.42*sqrt(k);float d=length(v-cv);',
       '  float a=clamp((r-d)*dpr+.5,0.,1.);',
-      '  gl_FragColor=vec4(col*a+vec3(.965,.975,.99)*wa*(1.-a),a+wa*(1.-a));',
+      '  gl_FragColor=vec4(col*a+vec3(.957,.973,.988)*wa*(1.-a),a+wa*(1.-a));',
       '}'].join('\n');
     function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
     var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
