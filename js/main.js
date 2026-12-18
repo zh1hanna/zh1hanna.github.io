@@ -259,7 +259,7 @@
       var fig = body.querySelector(':scope > figure:not(.shot):not(.shot-pair):not(.chart):not(.site-embed)'); if (fig) fig.classList.add('proj-thumb');
       var pill = card.querySelector('dd .pill'); if (pill) pill.parentNode.classList.add('proj-status');
       var btn = document.createElement('a');
-      btn.className = 'proj-toggle'; btn.href = '#' + card.id; btn.textContent = 'View project';
+      btn.className = 'proj-toggle'; btn.href = '#' + card.id; btn.textContent = 'View project: ' + txt(card.querySelector('h3'));
       card.appendChild(btn);
       card.classList.add('is-collapsed');
     }
@@ -629,7 +629,7 @@
     function load() {
       if (!wantsEdit() || document.querySelector('script[data-editor]')) return;
       var s = document.createElement('script');
-      s.src = 'js/editor.js?v=20261218f'; s.setAttribute('data-editor', '');
+      s.src = 'js/editor.js?v=20261218g'; s.setAttribute('data-editor', '');
       document.body.appendChild(s);
     }
     window.addEventListener('hashchange', load);
