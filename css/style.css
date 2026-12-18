@@ -1166,3 +1166,8 @@ body.project-page section:has(> .is-page) {
 .shot-pair img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 10px 30px rgba(20, 40, 63, .12); }
 .shot-pair figcaption { grid-column: 1 / -1; }
 .project.is-page .shot, .project.is-page .shot figcaption { max-width: none; }
+
+/* side list on a project page: the part you are reading is dark, with a small star */
+.proj-toc a { position: relative; transition: color .2s; }
+.proj-toc a.is-on { color: var(--ink); font-weight: 500; }
+.proj-toc a.is-on::before { content: "✦"; position: absolute; left: -1.1rem; color: var(--blue-dark); font-size: 0.7em; top: 0.62rem; }

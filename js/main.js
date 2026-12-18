@@ -249,7 +249,7 @@
         if (page !== card) {
           clearPage();
           page = card; card.classList.remove('is-collapsed'); card.classList.add('is-page');
-          document.body.classList.add('project-page'); buildPage(card);
+          document.body.classList.add('project-page'); buildPage(card); requestAnimationFrame(spy);
           document.title = txt(card.querySelector('h3')).split(':')[0] + ' | Zhihanna Liu';
         }
         window.scrollTo(0, 0);
@@ -274,7 +274,27 @@
       var card = e.target.closest('.project.is-collapsed');   // a click anywhere on a card opens its page
       if (card && !e.target.closest('a, button, video, summary')) card.querySelector('.proj-toggle').click();
     }, true);
+    // the part you are reading darkens in the side list
+    var spyQueued = false;
+    function spy() {
+      spyQueued = false;
+      if (!page) return;
+      var links = page.querySelectorAll('.proj-toc a'); if (!links.length) return;
+      var hs = page.querySelectorAll('h4'), line = window.innerHeight * 0.35, on = 'top';
+      Array.prototype.forEach.call(hs, function (h, i) { if (h.getBoundingClientRect().top <= line) on = String(i); });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && hs.length) on = String(hs.length - 1);
+      Array.prototype.forEach.call(links, function (a) {
+        var is = a.getAttribute('data-part') === on;
+        a.classList.toggle('is-on', is);
+        if (is) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+    }
+    function queueSpy() { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }
+    window.addEventListener('scroll', queueSpy, { passive: true });
+    window.addEventListener('resize', queueSpy);
+    window.addEventListener('hashchange', function () { setTimeout(queueSpy, 60); });
     init();
+    queueSpy();
     // projects added in the editor become cards once editing ends; editing shows the home page
     new MutationObserver(function () {
       if (document.body.classList.contains('editing')) clearPage(); else init();
@@ -541,7 +561,7 @@
     function load() {
       if (!wantsEdit() || document.querySelector('script[data-editor]')) return;
       var s = document.createElement('script');
-      s.src = 'js/editor.js?v=20261218b'; s.setAttribute('data-editor', '');
+      s.src = 'js/editor.js?v=20261218c'; s.setAttribute('data-editor', '');
       document.body.appendChild(s);
     }
     window.addEventListener('hashchange', load);
