@@ -300,10 +300,11 @@
     function init() {
       Array.prototype.forEach.call(document.querySelectorAll('section.projects > .project'), setup);
       Array.prototype.forEach.call(document.querySelectorAll('section.projects'), layout);
-      // on the home page, each verb (make, research, write, code) shows how many projects it opens
-      Array.prototype.forEach.call(document.querySelectorAll('.hero-verbs a[href^="#"]'), function (a) {
+      // on the home page, each verb (make, research, write, code) shows the number of the section it opens: 1 to 4
+      Array.prototype.forEach.call(document.querySelectorAll('.hero-verbs a[href^="#"]'), function (a, i) {
         if (a.querySelector('.hero-count')) return;
-        var n = document.querySelectorAll(a.getAttribute('href') + ' > .project.is-collapsed').length; if (!n) return;
+        var lab = document.querySelector(a.getAttribute('href') + ' .section-head .label');
+        var n = lab ? parseInt(lab.textContent.replace(/\D/g, ''), 10) || i + 1 : i + 1;
         var c = document.createElement('sup'); c.className = 'hero-count'; c.setAttribute('aria-hidden', 'true'); c.textContent = n;
         a.appendChild(c);
       });
@@ -657,7 +658,7 @@
     function load() {
       if (!wantsEdit() || document.querySelector('script[data-editor]')) return;
       var s = document.createElement('script');
-      s.src = 'js/editor.js?v=20261218k'; s.setAttribute('data-editor', '');
+      s.src = 'js/editor.js?v=20261218l'; s.setAttribute('data-editor', '');
       document.body.appendChild(s);
     }
     window.addEventListener('hashchange', load);
