@@ -1158,3 +1158,11 @@ body.project-page section:has(> .is-page) {
 @media (max-width: 639px) { .site-url { display: none; } .site-embed iframe { height: 70vh; } }
 .project.is-page .site-embed, .project.is-page .site-embed figcaption { max-width: none; }
 #track-record .links { margin-bottom: 1.5rem; }
+
+/* screenshots of a finished site (Track Record) */
+.shot { margin: 1.5rem 0 2rem; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 10px 30px rgba(20, 40, 63, .12); background: #fff; }
+.shot-pair { margin: 1.5rem 0 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 3vw, 1.5rem); max-width: 34rem; }
+.shot-pair img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 10px 30px rgba(20, 40, 63, .12); }
+.shot-pair figcaption { grid-column: 1 / -1; }
+.project.is-page .shot, .project.is-page .shot figcaption { max-width: none; }
