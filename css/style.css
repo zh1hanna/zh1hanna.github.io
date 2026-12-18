@@ -1145,3 +1145,16 @@ body.project-page section:has(> .is-page) {
 @media (max-width: 959px) {
   .about-photo { justify-self: center; margin-inline: auto; margin-bottom: 1.5rem; }
 }
+
+/* a live site shown inside a small browser window (Track Record) */
+.site-embed { margin: 1rem 0 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; box-shadow: var(--shadow, 0 10px 30px rgba(20, 40, 63, .12)); }
+.site-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.8rem; background: #eef4fa; border-bottom: 1px solid var(--rule); font: 400 0.75rem var(--font-mono); }
+.site-dots { display: flex; gap: 5px; flex: none; }
+.site-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--blue-light); }
+.site-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.site-bar a { flex: none; color: var(--ink); }
+.site-embed iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; background: #fff; }
+.site-embed figcaption { margin: 0; padding: 0.6rem 0.8rem; border-top: 1px solid var(--rule); background: var(--surface); max-width: none; }
+@media (max-width: 639px) { .site-url { display: none; } .site-embed iframe { height: 70vh; } }
+.project.is-page .site-embed, .project.is-page .site-embed figcaption { max-width: none; }
+#track-record .links { margin-bottom: 1.5rem; }
