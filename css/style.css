@@ -1206,6 +1206,11 @@ html:not(.story-on) .frame-name::after { background: radial-gradient(ellipse 62%
 /* the pronunciation as a bracketed label, like the section numbers, with the stressed syllable darker */
 .story-frame .hero-split .hero-say { font: 500 clamp(13px, 1.25vw, 16px) var(--font-mono); letter-spacing: .14em; color: var(--blue-dark); text-transform: none; }
 .hero-split .hero-say b { font-weight: 500; color: #14283f; }
+/* the pronunciation sits on the same line as "Liu", in the space to its right */
+@media (min-width: 1100px) {   /* below this there isn't room beside "Liu", so it stays under the name */
+  .hero-split .hero-id { position: relative; justify-self: start; }
+  .story-frame .hero-split .hero-id .hero-say { position: absolute; right: 0; bottom: .55em; margin: 0; white-space: nowrap; letter-spacing: .1em; }
+}
 
 /* the mouse pointer: a small blue pixel arrow everywhere (mouse and trackpad only; touch screens are unchanged).
    Text fields and the editor keep the text cursor. Over a project card a small "VIEW →" label fades in beside the arrow (js/main.js). */
