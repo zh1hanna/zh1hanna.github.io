@@ -1201,3 +1201,6 @@ html:not(.story-on) .frame-name::after { background: radial-gradient(ellipse 62%
   .hero-split .hero-name { font-size: clamp(64px, 20vw, 96px); }
   html:not(.story-on) .frame-name::after { background: radial-gradient(ellipse 80% 50% at 50% 50%, rgb(246 250 255 / .8) 0%, rgb(246 250 255 / .6) 55%, rgb(246 250 255 / 0) 100%); }
 }
+/* the pronunciation as a bracketed label, like the section numbers, with the stressed syllable darker */
+.story-frame .hero-split .hero-say { font: 500 clamp(13px, 1.25vw, 16px) var(--font-mono); letter-spacing: .14em; color: var(--blue-dark); text-transform: none; }
+.hero-split .hero-say b { font-weight: 500; color: #14283f; }
