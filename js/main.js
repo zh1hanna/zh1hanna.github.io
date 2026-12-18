@@ -657,7 +657,7 @@
     function load() {
       if (!wantsEdit() || document.querySelector('script[data-editor]')) return;
       var s = document.createElement('script');
-      s.src = 'js/editor.js?v=20261218j'; s.setAttribute('data-editor', '');
+      s.src = 'js/editor.js?v=20261218k'; s.setAttribute('data-editor', '');
       document.body.appendChild(s);
     }
     window.addEventListener('hashchange', load);

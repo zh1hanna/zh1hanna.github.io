@@ -1189,7 +1189,7 @@ body:not(.editing) .project.is-collapsed:has(> .proj-toggle:focus-visible) { out
 .hero-split .hero-name { font-size: clamp(72px, 10.5vw, 168px); line-height: .88; }
 .hero-split .hero-name em { display: block; }
 .story-frame .hero-split .hero-say, .hero-split .hero-say { margin: 18px 0 0; padding-left: 0; }
-.story-frame .hero-split .hero-where { margin: 6px 0 0; font: 500 clamp(13px, 1.2vw, 15px) var(--font-mono); letter-spacing: .08em; color: #34506e; }
+.story-frame .hero-split .hero-where { margin: 0 0 1rem; font: 500 clamp(13px, 1.2vw, 15px) var(--font-mono); letter-spacing: .08em; color: #34506e; }
 .story-frame .hero-split .hero-verbs { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.1; color: #14283f; }
 .hero-verbs a { color: inherit; font-style: italic; text-decoration: underline; text-decoration-color: var(--blue-dark); text-decoration-thickness: 2px; text-underline-offset: .12em; }
 .hero-verbs a:hover, .hero-verbs a:focus-visible { color: var(--blue-dark); }
