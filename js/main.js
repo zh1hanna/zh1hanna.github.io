@@ -11,71 +11,87 @@
   /* ---------- home: the dot sky ----------
      The halftone sky picture redrawn on the graphics card from small round dots, each
      taking the colour of the ink under it and sized to match it, so it looks like the
-     picture. Moving the pointer through them pushes them aside like sand; they drift slowly back. The dots sit on the page's graph paper: five to a square, one on every grid
-     crossing, fixed to the grid as the picture scrolls through them. The sky itself is
-     solid; only along its bottom edge does it thin out to the crossing dots and then
-     the plain grid. Once you start scrolling the picture pans slowly and the light dots in the clouds twinkle; before that it is still. Still
-     for reduced motion; paused when hidden. */
+     picture. Where the pointer passes, the dots turn into little characters of the same
+     tone for a moment, then fade back into dots. The dots sit on the page's graph paper:
+     five to a square, one on every grid crossing, fixed to the grid as the picture scrolls
+     through them. The sky itself is solid; only along its bottom edge does it thin out to
+     the crossing dots and then the plain grid. Once you start scrolling the picture pans
+     slowly and the light dots in the clouds twinkle; before that it is still. Still for
+     reduced motion; paused when hidden. */
   (function () {
     var cv = document.getElementById('hero-sky'); if (!cv) return;
     var stage = cv.parentElement, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }); if (!gl) return;
-    var CS = 4.8, K = 6;   /* dot spacing in px; padding cells left of / above the screen */
+    var CS = 4.8, K = 3;   /* dot spacing in px; padding cells left of / above the screen */
+    /* the characters, lightest to darkest, one row per style:
+       0 binary, 1 code, 2 classic type; style 3 (blocks) is drawn as grey squares */
+    var SETS = ['.:-01010', '.-=<>/{}', '.:-=+*#%'];
     var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    /* how far each dot has been pushed, kept in a small picture with one pixel per dot;
-       16 bits per axis, in dots, between -3 and 3 */
-    var codec = ['vec2 dec(vec4 c){return (c.xy+c.zw/255.)*6.-3.;}',
-      'vec4 enc(vec2 d){vec2 u=clamp((d+3.)/6.,0.,.9999);vec2 hi=floor(u*255.)/255.;return vec4(hi,fract(u*255.));}'].join('\n');
-    /* sand: dots inside the pointer's path are shoved to its edge, then drift slowly home */
-    var simFs = ['precision highp float;', codec,
+    /* how recently the pointer passed each pair of dots, kept in a small picture with one
+       pixel per 2x2 dots: full where it is, fading quickly behind it */
+    var simFs = ['precision highp float;',
       'uniform sampler2D st;uniform vec2 n;uniform vec4 seg;uniform float on,rel;',
       'void main(){',
-      '  vec2 ij=gl_FragCoord.xy-.5;vec2 d=dec(texture2D(st,(ij+.5)/n));vec2 p=ij+d;',
+      '  vec2 ij=gl_FragCoord.xy-.5;float h=texture2D(st,(ij+.5)/n).r*rel;',
       '  if(on>.5){',
-      '    vec2 ab=seg.zw-seg.xy;float l=dot(ab,ab);float h=l>0.?clamp(dot(p-seg.xy,ab)/l,0.,1.):0.;',
-      '    vec2 w=p-(seg.xy+ab*h);float r=length(w);float R=3.2;',
-      '    if(r<R){vec2 dir=r>.001?w/r:vec2(0.,1.);p=seg.xy+ab*h+dir*R;}',
+      '    vec2 ab=seg.zw-seg.xy;float l=dot(ab,ab);float k=l>0.?clamp(dot(ij-seg.xy,ab)/l,0.,1.):0.;',
+      '    float r=length(ij-(seg.xy+ab*k));h=max(h,1.-smoothstep(2.,4.6,r));',
       '  }',
-      '  d=(p-ij)*rel;float L=length(d);if(L>3.)d*=3./L;',
-      '  gl_FragColor=enc(d);',
+      '  gl_FragColor=vec4(h,0.,0.,1.);',
       '}'].join('\n');
-    var fs = ['precision highp float;', codec,
-      'uniform sampler2D tex,st;uniform vec2 res,img,vo,n;uniform float t,dpr;',
+    var fs = ['precision highp float;',
+      'uniform sampler2D tex,st,gly;uniform vec2 res,img,vo,n;uniform float t,dpr,mode,ft;',
       'float h(vec2 c){c=mod(c,4096.);return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}',
-      'void main(){',
-      '  vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/dpr;vec2 sz=res/dpr;',
-      '  float s=max(sz.x/img.x,sz.y/img.y)*1.3;',
-      '  vec2 off=vec2((sz.x-img.x*s)*.5,(sz.y-img.y*s)*.4);',
-      '  float pan=sz.x*.05*sin(t*.04);',
-      '  float cs=' + CS.toFixed(1) + ';vec2 v=px+vo;',
-      '  vec2 base=floor((v-23.5)/cs+.5);vec2 cell=base;float d=1e9;',
-      '  for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++){',
-      '    vec2 c=base+vec2(float(i),float(j));',
-      '    vec2 dd=dec(texture2D(st,(c+' + K.toFixed(1) + '+.5)/n));',
-      '    float e=length(v-(c*cs+23.5+dd*cs));if(e<d){d=e;cell=c;}',
-      '  }',
-      '  vec2 cv=cell*cs+23.5;',
-      '  vec2 ctr=cv-vo-off-vec2(pan,0.);',
-      '  vec3 avg=vec3(0.);vec3 dk=vec3(1.);',
+      'vec2 off;float s,pan;vec2 sz;',
+      /* the ink under a point: its average colour, darkest colour and tone 0-1 */
+      'vec3 ink(vec2 ctr,float w,out vec3 dk,out float A){',
+      '  vec3 avg=vec3(0.);dk=vec3(1.);',
       '  for(int i=0;i<3;i++)for(int j=0;j<3;j++){',
-      '    vec2 o=(vec2(float(i),float(j))-1.)*cs/3.;',
+      '    vec2 o=(vec2(float(i),float(j))-1.)*w/3.;',
       '    vec3 c=texture2D(tex,clamp((ctr+o)/s/img,0.,1.)).rgb;avg+=c;',
       '    if(dot(c,vec3(.3,.59,.11))<dot(dk,vec3(.3,.59,.11)))dk=c;}',
       '  avg/=9.;',
       '  float la=dot(vec3(1.)-avg,vec3(.3,.59,.11)),ld=max(dot(vec3(1.)-dk,vec3(.3,.59,.11)),.001);',
-      '  float A=clamp(la/ld,0.,1.);',
-      '  float ph=h(cell)*6.2832;float lum=dot(avg,vec3(.3,.59,.11));',
-      '  float edge=smoothstep(.68,.88,lum)*smoothstep(.005,.03,A);',
-      '  float tw=sin(t*1.8+ph);tw=sign(tw)*pow(abs(tw),2.);',
-      '  A=clamp(A+edge*.45*tw,0.,1.);',
-      '  float y=(cv.y-vo.y)/sz.y;',
-      '  float F=1.-smoothstep(.86,.98,y);A*=F;',
+      '  A=clamp(la/ld,0.,1.);return avg;}',
+      'void main(){',
+      '  vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/dpr;sz=res/dpr;',
+      '  s=max(sz.x/img.x,sz.y/img.y)*1.3;',
+      '  off=vec2((sz.x-img.x*s)*.5,(sz.y-img.y*s)*.4);',
+      '  pan=sz.x*.05*sin(t*.04);',
+      '  float cs=' + CS.toFixed(1) + ';vec2 v=px+vo;',
+      '  vec2 cell=floor((v-23.5)/cs+.5);vec2 cv=cell*cs+23.5;',
+      '  float y=(cv.y-vo.y)/sz.y;float F=1.-smoothstep(.86,.98,y);',
       '  float wa=1.-smoothstep(.86,.98,(v.y-vo.y)/sz.y);',
-      '  vec2 m=mod(cell,5.);float node=step(m.x,.5)*step(m.y,.5);',
-      '  float g=node*.5*smoothstep(.84,.92,y)*(1.-smoothstep(.96,1.,y));',
-      '  vec3 col=A>=g?dk:vec3(.18,.416,.62);float k=max(A,g);',
-      '  float r=cs*.42*sqrt(k);',
-      '  float a=clamp((r-d)*dpr+.5,0.,1.);',
+      /* a pair of dots each way makes one character cell */
+      '  vec2 blk=floor((cell+' + (2 * K).toFixed(1) + ')/2.);',
+      '  float heat=texture2D(st,(blk+.5)/n).r;',
+      '  float hb=h(blk+floor(ft));',
+      '  vec3 col;float a;',
+      '  if(heat*F>.25+.5*h(blk)){',
+      '    vec2 bc=(blk*2.-' + (2 * K).toFixed(1) + '+.5)*cs+23.5;',
+      '    vec3 dk;float A;ink(bc-vo-off-vec2(pan,0.),cs*2.,dk,A);A=pow(A,.75);',
+      '    vec2 q=(v-(bc-cs))/(cs*2.);',
+      '    col=dk;',
+      '    if(mode>2.5){',
+      '      float lv=floor(clamp(A+(hb-.5)*.3,0.,1.)*4.+.5)/4.;',
+      '      col=mix(vec3(.957,.973,.988),dk,lv);a=lv>0.?1.:0.;',
+      '    }else{',
+      '      float gi=floor(clamp(A+(hb-.5)*.35,0.,.999)*8.);',
+      '      a=A<.04?0.:texture2D(gly,vec2((gi+q.x)/8.,(mode+q.y)/3.)).a;',
+      '    }',
+      '  }else{',
+      '    vec3 dk;float A;ink(cv-vo-off-vec2(pan,0.),cs,dk,A);',
+      '    float ph=h(cell)*6.2832;',
+      '    float lum=dot(texture2D(tex,clamp((cv-vo-off-vec2(pan,0.))/s/img,0.,1.)).rgb,vec3(.3,.59,.11));',
+      '    float edge=smoothstep(.68,.88,lum)*smoothstep(.005,.03,A);',
+      '    float tw=sin(t*1.8+ph);tw=sign(tw)*pow(abs(tw),2.);',
+      '    A=clamp(A+edge*.45*tw,0.,1.)*F;',
+      '    vec2 m=mod(cell,5.);float node=step(m.x,.5)*step(m.y,.5);',
+      '    float g=node*.5*smoothstep(.84,.92,y)*(1.-smoothstep(.96,1.,y));',
+      '    col=A>=g?dk:vec3(.18,.416,.62);float k=max(A,g);',
+      '    float r=cs*.42*sqrt(k);float d=length(v-cv);',
+      '    a=clamp((r-d)*dpr+.5,0.,1.);',
+      '  }',
       '  gl_FragColor=vec4(col*a+vec3(.957,.973,.988)*wa*(1.-a),a+wa*(1.-a));',
       '}'].join('\n');
     function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
@@ -85,20 +101,30 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     [pr, sim].forEach(function (p) { var l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); });
     function U(p, n) { return gl.getUniformLocation(p, n); }
-    /* two copies of the push picture, drawn back and forth each frame */
+    function texOpts(filter) { [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); }); }
+    /* the characters, drawn once into a small picture: 8 across, one row per style */
+    function glyphs() {
+      var G = 48, c = document.createElement('canvas'); c.width = G * 8; c.height = G * 3;
+      var x = c.getContext('2d'); x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = '500 ' + Math.round(G * 0.9) + 'px "DM Mono", ui-monospace, Menlo, monospace';
+      SETS.forEach(function (row, j) { row.split('').forEach(function (ch, i) { x.fillText(ch, (i + 0.5) * G, (j + 0.54) * G); }); });
+      var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); texOpts(gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.useProgram(pr); gl.uniform1i(U(pr, 'gly'), 2);
+    }
+    /* two copies of the trail picture, drawn back and forth each frame */
     var cols = 0, rows = 0, bufs = [], cur = 0;
     function grid() {
-      cols = Math.ceil(window.innerWidth / CS) + K + 4; rows = Math.ceil(window.innerHeight / CS) + K + 4;
+      cols = Math.ceil(window.innerWidth / CS / 2) + K + 3; rows = Math.ceil(window.innerHeight / CS / 2) + K + 3;
       bufs.forEach(function (b) { gl.deleteTexture(b.t); gl.deleteFramebuffer(b.f); });
       bufs = [0, 1].map(function () {
         var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cols, rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-        [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); });
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cols, rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); texOpts(gl.NEAREST);
         var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
-        gl.clearColor(127 / 255, 127 / 255, 128 / 255, 128 / 255); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.clear(gl.COLOR_BUFFER_BIT);
         return { t: t, f: f };
       });
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clearColor(0, 0, 0, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
     var ptr = null, prev = null, last = 0;
     if (!still) {
@@ -106,15 +132,15 @@
       document.addEventListener('pointerleave', function () { ptr = null; });
       window.addEventListener('scroll', function () { prev = null; }, { passive: true });
     }
-    function cellOf(p) { return [(p[0] - 23.5) / CS + K, (p[1] - 23.5) / CS + K]; }
+    function blkOf(p) { return [((p[0] - 23.5) / CS + 2 * K - 0.5) / 2, ((p[1] - 23.5) / CS + 2 * K - 0.5) / 2]; }
     function step(now) {
       var dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now;
       var a = bufs[cur], b = bufs[1 - cur];
       gl.useProgram(sim); gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, cols, rows);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform1i(U(sim, 'st'), 1);
-      gl.uniform2f(U(sim, 'n'), cols, rows); gl.uniform1f(U(sim, 'rel'), Math.pow(0.5, dt / 2.5));
-      var on = ptr && prev; gl.uniform1f(U(sim, 'on'), on ? 1 : 0);
-      if (on) { var p0 = cellOf(prev), p1 = cellOf(ptr); gl.uniform4f(U(sim, 'seg'), p0[0], p0[1], p1[0], p1[1]); }
+      gl.uniform2f(U(sim, 'n'), cols, rows); gl.uniform1f(U(sim, 'rel'), Math.pow(0.5, dt / 0.4));
+      gl.uniform1f(U(sim, 'on'), ptr ? 1 : 0);
+      if (ptr) { var p1 = blkOf(ptr), p0 = prev ? blkOf(prev) : p1; gl.uniform4f(U(sim, 'seg'), p0[0], p0[1], p1[0], p1[1]); }
       prev = ptr;
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); cur = 1 - cur;
@@ -129,16 +155,18 @@
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, bufs[cur].t);
       gl.uniform2f(U(pr, 'vo'), b.left, b.top); gl.uniform2f(U(pr, 'n'), cols, rows);
       gl.uniform1f(U(pr, 't'), still || t0 < 0 ? 0 : (now - t0) / 1000);
+      gl.uniform1f(U(pr, 'ft'), now / 110);   /* the characters flicker about nine times a second */
+      gl.uniform1f(U(pr, 'mode'), window.skyMode === undefined ? 0 : +window.skyMode);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       raf = still || document.hidden ? 0 : requestAnimationFrame(frame);
     }
     var pic = new Image(); pic.src = 'images/real/sky-halftone.webp';
     pic.onload = function () {
-      var tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx);
-      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); });
+      var tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx); texOpts(gl.LINEAR);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pic);
       gl.useProgram(pr); gl.uniform1i(U(pr, 'tex'), 0); gl.uniform1i(U(pr, 'st'), 1);
       gl.uniform2f(U(pr, 'img'), pic.naturalWidth / 2, pic.naturalHeight / 2);
+      glyphs(); if (document.fonts) document.fonts.ready.then(glyphs);
       size(); ready = true; stage.classList.add('sky-live'); raf = requestAnimationFrame(frame);
     };
     if (window.ResizeObserver) new ResizeObserver(function () { if (ready) { size(); if (!raf) frame(performance.now()); } }).observe(stage);
@@ -629,7 +657,7 @@
     function load() {
       if (!wantsEdit() || document.querySelector('script[data-editor]')) return;
       var s = document.createElement('script');
-      s.src = 'js/editor.js?v=20261218g'; s.setAttribute('data-editor', '');
+      s.src = 'js/editor.js?v=20261218h'; s.setAttribute('data-editor', '');
       document.body.appendChild(s);
     }
     window.addEventListener('hashchange', load);
