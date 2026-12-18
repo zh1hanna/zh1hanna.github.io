@@ -11,7 +11,7 @@
   /* ---------- home: the dot sky ----------
      The halftone sky picture redrawn on the graphics card from small round dots, each
      taking the colour of the ink under it and sized to match it, so it looks like the
-     picture. Moving the pointer through them stirs them like liquid. The dots sit on the page's graph paper: five to a square, one on every grid
+     picture. Moving the pointer through them pushes them aside like sand; they drift slowly back. The dots sit on the page's graph paper: five to a square, one on every grid
      crossing, fixed to the grid as the picture scrolls through them. The sky itself is
      solid; only along its bottom edge does it thin out to the crossing dots and then
      the plain grid. Once you start scrolling the picture pans slowly and the light dots in the clouds twinkle; before that it is still. Still
@@ -20,25 +20,41 @@
     var cv = document.getElementById('hero-sky'); if (!cv) return;
     var stage = cv.parentElement, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }); if (!gl) return;
+    var CS = 4.8, K = 6;   /* dot spacing in px; padding cells left of / above the screen */
     var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    var fs = ['precision highp float;',
-      'uniform sampler2D tex;uniform vec2 res,img,vo;uniform float t,dpr;uniform vec4 tr[12];uniform float ta[12];',
+    /* how far each dot has been pushed, kept in a small picture with one pixel per dot;
+       16 bits per axis, in dots, between -3 and 3 */
+    var codec = ['vec2 dec(vec4 c){return (c.xy+c.zw/255.)*6.-3.;}',
+      'vec4 enc(vec2 d){vec2 u=clamp((d+3.)/6.,0.,.9999);vec2 hi=floor(u*255.)/255.;return vec4(hi,fract(u*255.));}'].join('\n');
+    /* sand: dots inside the pointer's path are shoved to its edge, then drift slowly home */
+    var simFs = ['precision highp float;', codec,
+      'uniform sampler2D st;uniform vec2 n;uniform vec4 seg;uniform float on,rel;',
+      'void main(){',
+      '  vec2 ij=gl_FragCoord.xy-.5;vec2 d=dec(texture2D(st,(ij+.5)/n));vec2 p=ij+d;',
+      '  if(on>.5){',
+      '    vec2 ab=seg.zw-seg.xy;float l=dot(ab,ab);float h=l>0.?clamp(dot(p-seg.xy,ab)/l,0.,1.):0.;',
+      '    vec2 w=p-(seg.xy+ab*h);float r=length(w);float R=3.2;',
+      '    if(r<R){vec2 dir=r>.001?w/r:vec2(0.,1.);p=seg.xy+ab*h+dir*R;}',
+      '  }',
+      '  d=(p-ij)*rel;float L=length(d);if(L>3.)d*=3./L;',
+      '  gl_FragColor=enc(d);',
+      '}'].join('\n');
+    var fs = ['precision highp float;', codec,
+      'uniform sampler2D tex,st;uniform vec2 res,img,vo,n;uniform float t,dpr;',
       'float h(vec2 c){c=mod(c,4096.);return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}',
       'void main(){',
       '  vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/dpr;vec2 sz=res/dpr;',
       '  float s=max(sz.x/img.x,sz.y/img.y)*1.3;',
       '  vec2 off=vec2((sz.x-img.x*s)*.5,(sz.y-img.y*s)*.4);',
       '  float pan=sz.x*.05*sin(t*.04);',
-      '  float cs=4.8;vec2 v0=px+vo;vec2 D=vec2(0.);',
-      '  for(int i=0;i<12;i++){',
-      '    float ag=ta[i];if(ag>2.)continue;',
-      '    vec2 dv=v0-tr[i].xy;float r2=dot(dv,dv);float r=sqrt(r2)+.001;',
-      '    float life=exp(-ag*1.7);float sp=min(length(tr[i].zw),24.)/24.;',
-      '    D+=tr[i].zw*exp(-r2/10000.)*life*2.4;',
-      '    D+=dv/r*sin(r*.07-ag*7.)*exp(-r2/40000.)*life*sp*9.;',
+      '  float cs=' + CS.toFixed(1) + ';vec2 v=px+vo;',
+      '  vec2 base=floor((v-23.5)/cs+.5);vec2 cell=base;float d=1e9;',
+      '  for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++){',
+      '    vec2 c=base+vec2(float(i),float(j));',
+      '    vec2 dd=dec(texture2D(st,(c+' + K.toFixed(1) + '+.5)/n));',
+      '    float e=length(v-(c*cs+23.5+dd*cs));if(e<d){d=e;cell=c;}',
       '  }',
-      '  vec2 v=v0-D;',
-      '  vec2 cell=floor((v-23.5)/cs+.5);vec2 cv=cell*cs+23.5;',
+      '  vec2 cv=cell*cs+23.5;',
       '  vec2 ctr=cv-vo-off-vec2(pan,0.);',
       '  vec3 avg=vec3(0.);vec3 dk=vec3(1.);',
       '  for(int i=0;i<3;i++)for(int j=0;j<3;j++){',
@@ -54,48 +70,79 @@
       '  A=clamp(A+edge*.45*tw,0.,1.);',
       '  float y=(cv.y-vo.y)/sz.y;',
       '  float F=1.-smoothstep(.86,.98,y);A*=F;',
-      '  float wa=F;',
+      '  float wa=1.-smoothstep(.86,.98,(v.y-vo.y)/sz.y);',
       '  vec2 m=mod(cell,5.);float node=step(m.x,.5)*step(m.y,.5);',
       '  float g=node*.5*smoothstep(.84,.92,y)*(1.-smoothstep(.96,1.,y));',
       '  vec3 col=A>=g?dk:vec3(.18,.416,.62);float k=max(A,g);',
-      '  float r=cs*.42*sqrt(k);float d=length(v-cv);',
+      '  float r=cs*.42*sqrt(k);',
       '  float a=clamp((r-d)*dpr+.5,0.,1.);',
       '  gl_FragColor=vec4(col*a+vec3(.957,.973,.988)*wa*(1.-a),a+wa*(1.-a));',
       '}'].join('\n');
     function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
-    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;   // fall back to the still picture
-    gl.useProgram(pr);
+    function prog(f) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; }
+    var pr = prog(fs), sim = prog(simFs);
+    if (!pr || !sim) return;   // fall back to the still picture
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    function U(n) { return gl.getUniformLocation(pr, n); }
-    /* the liquid wake: the last 12 places the pointer passed, with how fast it was going;
-       the dots near each one are dragged along and ripple outward, then settle back */
-    var trail = new Float32Array(48), ages = new Float32Array(12).fill(9), when = new Float64Array(12).fill(-1e9), head = 0, lastX = null, lastY = null;
-    if (!still) window.addEventListener('pointermove', function (e) {
-      var b = cv.getBoundingClientRect();
-      if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) { lastX = null; return; }
-      if (lastX === null) { lastX = e.clientX; lastY = e.clientY; return; }
-      var dx = e.clientX - lastX, dy = e.clientY - lastY, len = Math.hypot(dx, dy);
-      if (len < 5) return;
-      var k = Math.min(1, 30 / len);
-      trail.set([e.clientX, e.clientY, dx * k, dy * k], head * 4); when[head] = performance.now(); head = (head + 1) % 12;
-      lastX = e.clientX; lastY = e.clientY;
-    }, { passive: true });
+    [pr, sim].forEach(function (p) { var l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); });
+    function U(p, n) { return gl.getUniformLocation(p, n); }
+    /* two copies of the push picture, drawn back and forth each frame */
+    var cols = 0, rows = 0, bufs = [], cur = 0;
+    function grid() {
+      cols = Math.ceil(window.innerWidth / CS) + K + 4; rows = Math.ceil(window.innerHeight / CS) + K + 4;
+      bufs.forEach(function (b) { gl.deleteTexture(b.t); gl.deleteFramebuffer(b.f); });
+      bufs = [0, 1].map(function () {
+        var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cols, rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); });
+        var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+        gl.clearColor(127 / 255, 127 / 255, 128 / 255, 128 / 255); gl.clear(gl.COLOR_BUFFER_BIT);
+        return { t: t, f: f };
+      });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clearColor(0, 0, 0, 0);
+    }
+    var ptr = null, prev = null, last = 0;
+    if (!still) {
+      window.addEventListener('pointermove', function (e) { var b = cv.getBoundingClientRect(); ptr = e.clientY >= b.top && e.clientY <= b.bottom ? [e.clientX, e.clientY] : null; }, { passive: true });
+      document.addEventListener('pointerleave', function () { ptr = null; });
+      window.addEventListener('scroll', function () { prev = null; }, { passive: true });
+    }
+    function cellOf(p) { return [(p[0] - 23.5) / CS + K, (p[1] - 23.5) / CS + K]; }
+    function step(now) {
+      var dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now;
+      var a = bufs[cur], b = bufs[1 - cur];
+      gl.useProgram(sim); gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, cols, rows);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform1i(U(sim, 'st'), 1);
+      gl.uniform2f(U(sim, 'n'), cols, rows); gl.uniform1f(U(sim, 'rel'), Math.pow(0.5, dt / 2.5));
+      var on = ptr && prev; gl.uniform1f(U(sim, 'on'), on ? 1 : 0);
+      if (on) { var p0 = cellOf(prev), p1 = cellOf(ptr); gl.uniform4f(U(sim, 'seg'), p0[0], p0[1], p1[0], p1[1]); }
+      prev = ptr;
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); cur = 1 - cur;
+    }
     var raf = 0, ready = false, t0 = -1;   /* the clouds stay still until the first scroll */
     window.addEventListener('scroll', function go() { if (window.scrollY < 2) return; t0 = performance.now(); window.removeEventListener('scroll', go); }, { passive: true });
-    function size() { var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = stage.clientWidth * dpr; cv.height = stage.clientHeight * dpr; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('res'), cv.width, cv.height); gl.uniform1f(U('dpr'), dpr); }
-    function frame(now) { var b = cv.getBoundingClientRect(); gl.uniform2f(U('vo'), b.left, b.top); for (var i = 0; i < 12; i++) ages[i] = Math.min(9, (now - when[i]) / 1000); gl.uniform4fv(U('tr'), trail); gl.uniform1fv(U('ta'), ages); gl.uniform1f(U('t'), still || t0 < 0 ? 0 : (now - t0) / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); raf = still || document.hidden ? 0 : requestAnimationFrame(frame); }
+    function size() { var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = stage.clientWidth * dpr; cv.height = stage.clientHeight * dpr; gl.useProgram(pr); gl.uniform2f(U(pr, 'res'), cv.width, cv.height); gl.uniform1f(U(pr, 'dpr'), dpr); grid(); }
+    function frame(now) {
+      step(now);
+      var b = cv.getBoundingClientRect();
+      gl.useProgram(pr); gl.viewport(0, 0, cv.width, cv.height);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, bufs[cur].t);
+      gl.uniform2f(U(pr, 'vo'), b.left, b.top); gl.uniform2f(U(pr, 'n'), cols, rows);
+      gl.uniform1f(U(pr, 't'), still || t0 < 0 ? 0 : (now - t0) / 1000);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      raf = still || document.hidden ? 0 : requestAnimationFrame(frame);
+    }
     var pic = new Image(); pic.src = 'images/real/sky-halftone.webp';
     pic.onload = function () {
-      var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+      var tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx);
       [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); });
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pic);
-      gl.uniform2f(U('img'), pic.naturalWidth / 2, pic.naturalHeight / 2);
+      gl.useProgram(pr); gl.uniform1i(U(pr, 'tex'), 0); gl.uniform1i(U(pr, 'st'), 1);
+      gl.uniform2f(U(pr, 'img'), pic.naturalWidth / 2, pic.naturalHeight / 2);
       size(); ready = true; stage.classList.add('sky-live'); raf = requestAnimationFrame(frame);
     };
     if (window.ResizeObserver) new ResizeObserver(function () { if (ready) { size(); if (!raf) frame(performance.now()); } }).observe(stage);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && ready && !still && !raf) raf = requestAnimationFrame(frame); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && ready && !still && !raf) { last = 0; raf = requestAnimationFrame(frame); } });
     if (still) window.addEventListener('scroll', function () { if (ready) frame(performance.now()); }, { passive: true });
   })();
 
@@ -582,7 +629,7 @@
     function load() {
       if (!wantsEdit() || document.querySelector('script[data-editor]')) return;
       var s = document.createElement('script');
-      s.src = 'js/editor.js?v=20261218d'; s.setAttribute('data-editor', '');
+      s.src = 'js/editor.js?v=20261218f'; s.setAttribute('data-editor', '');
       document.body.appendChild(s);
     }
     window.addEventListener('hashchange', load);

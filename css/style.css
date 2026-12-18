@@ -1171,3 +1171,8 @@ body.project-page section:has(> .is-page) {
 .proj-toc a { position: relative; transition: color .2s; }
 .proj-toc a.is-on { color: var(--ink); font-weight: 500; }
 .proj-toc a.is-on::before { content: "✦"; position: absolute; left: -1.1rem; color: var(--blue-dark); font-size: 0.7em; top: 0.62rem; }
+
+/* project cards: on hover the box turns light blue as it lifts */
+body:not(.editing) .project.is-collapsed { transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease; }
+body:not(.editing) .project.is-collapsed:hover,
+body:not(.editing) .project.is-collapsed:focus-within { background-color: color-mix(in srgb, var(--blue-light) 30%, #fff); }
