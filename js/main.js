@@ -12,7 +12,7 @@
      The halftone sky picture redrawn on the graphics card from small round dots, each
      taking the colour of the ink under it and sized to match it, so it looks like the
      picture. Where the pointer passes, the dots turn into little characters of the same
-     tone for a moment, then fade back into dots. The dots sit on the page's graph paper:
+     tone (0s and 1s) for a moment, then fade back into dots. The dots sit on the page's graph paper:
      five to a square, one on every grid crossing, fixed to the grid as the picture scrolls
      through them. The sky itself is solid; only along its bottom edge does it thin out to
      the crossing dots and then the plain grid. Once you start scrolling the picture pans
@@ -23,9 +23,8 @@
     var stage = cv.parentElement, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }); if (!gl) return;
     var CS = 4.8, K = 3;   /* dot spacing in px; padding cells left of / above the screen */
-    /* the characters, lightest to darkest, one row per style:
-       0 binary, 1 code, 2 classic type; style 3 (blocks) is drawn as grey squares */
-    var SETS = ['.:-01010', '.-=<>/{}', '.:-=+*#%'];
+    /* the characters, lightest to darkest */
+    var CHARS = '.:-01010';
     var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
     /* how recently the pointer passed each pair of dots, kept in a small picture with one
        pixel per 2x2 dots: full where it is, fading quickly behind it */
@@ -40,7 +39,7 @@
       '  gl_FragColor=vec4(h,0.,0.,1.);',
       '}'].join('\n');
     var fs = ['precision highp float;',
-      'uniform sampler2D tex,st,gly;uniform vec2 res,img,vo,n;uniform float t,dpr,mode,ft;',
+      'uniform sampler2D tex,st,gly;uniform vec2 res,img,vo,n;uniform float t,dpr,ft;',
       'float h(vec2 c){c=mod(c,4096.);return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}',
       'vec2 off;float s,pan;vec2 sz;',
       /* the ink under a point: its average colour, darkest colour and tone 0-1 */
@@ -72,13 +71,8 @@
       '    vec3 dk;float A;ink(bc-vo-off-vec2(pan,0.),cs*2.,dk,A);A=pow(A,.75);',
       '    vec2 q=(v-(bc-cs))/(cs*2.);',
       '    col=dk;',
-      '    if(mode>2.5){',
-      '      float lv=floor(clamp(A+(hb-.5)*.3,0.,1.)*4.+.5)/4.;',
-      '      col=mix(vec3(.957,.973,.988),dk,lv);a=lv>0.?1.:0.;',
-      '    }else{',
-      '      float gi=floor(clamp(A+(hb-.5)*.35,0.,.999)*8.);',
-      '      a=A<.04?0.:texture2D(gly,vec2((gi+q.x)/8.,(mode+q.y)/3.)).a;',
-      '    }',
+      '    float gi=floor(clamp(A+(hb-.5)*.35,0.,.999)*8.);',
+      '    a=A<.04?0.:texture2D(gly,vec2((gi+q.x)/8.,q.y)).a;',
       '  }else{',
       '    vec3 dk;float A;ink(cv-vo-off-vec2(pan,0.),cs,dk,A);',
       '    float ph=h(cell)*6.2832;',
@@ -102,12 +96,12 @@
     [pr, sim].forEach(function (p) { var l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); });
     function U(p, n) { return gl.getUniformLocation(p, n); }
     function texOpts(filter) { [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); }); }
-    /* the characters, drawn once into a small picture: 8 across, one row per style */
+    /* the characters, drawn once into a small picture, 8 across */
     function glyphs() {
-      var G = 48, c = document.createElement('canvas'); c.width = G * 8; c.height = G * 3;
+      var G = 48, c = document.createElement('canvas'); c.width = G * 8; c.height = G;
       var x = c.getContext('2d'); x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'middle';
       x.font = '500 ' + Math.round(G * 0.9) + 'px "DM Mono", ui-monospace, Menlo, monospace';
-      SETS.forEach(function (row, j) { row.split('').forEach(function (ch, i) { x.fillText(ch, (i + 0.5) * G, (j + 0.54) * G); }); });
+      CHARS.split('').forEach(function (ch, i) { x.fillText(ch, (i + 0.5) * G, 0.54 * G); });
       var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); texOpts(gl.LINEAR);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
       gl.useProgram(pr); gl.uniform1i(U(pr, 'gly'), 2);
@@ -156,7 +150,6 @@
       gl.uniform2f(U(pr, 'vo'), b.left, b.top); gl.uniform2f(U(pr, 'n'), cols, rows);
       gl.uniform1f(U(pr, 't'), still || t0 < 0 ? 0 : (now - t0) / 1000);
       gl.uniform1f(U(pr, 'ft'), now / 110);   /* the characters flicker about nine times a second */
-      gl.uniform1f(U(pr, 'mode'), window.skyMode === undefined ? 0 : +window.skyMode);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       raf = still || document.hidden ? 0 : requestAnimationFrame(frame);
     }
@@ -657,7 +650,7 @@
     function load() {
       if (!wantsEdit() || document.querySelector('script[data-editor]')) return;
       var s = document.createElement('script');
-      s.src = 'js/editor.js?v=20261218h'; s.setAttribute('data-editor', '');
+      s.src = 'js/editor.js?v=20261218i'; s.setAttribute('data-editor', '');
       document.body.appendChild(s);
     }
     window.addEventListener('hashchange', load);
