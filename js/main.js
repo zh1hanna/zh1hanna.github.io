@@ -371,6 +371,21 @@
       var card = e.target.closest('.project.is-collapsed');   // a click anywhere on a card opens its page
       if (card && !e.target.closest('a, button, video, summary')) card.querySelector('.proj-toggle').click();
     }, true);
+    // over a project card, the pointer becomes a "VIEW →" label (mouse and trackpad only; decorative, so hidden from screen readers)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      var lab = document.createElement('div'); lab.className = 'cursor-view'; lab.setAttribute('aria-hidden', 'true'); lab.textContent = 'VIEW →';
+      document.body.appendChild(lab); document.documentElement.classList.add('view-cursor');
+      var lx = -1, ly = -1;
+      var place = function () {
+        var el = lx < 0 ? null : document.elementFromPoint(lx, ly);
+        var over = el && !document.body.classList.contains('editing') && el.closest('.project.is-collapsed');
+        lab.classList.toggle('on', !!over);
+        if (over) lab.style.transform = 'translate(' + lx + 'px,' + ly + 'px)';
+      };
+      document.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return; lx = e.clientX; ly = e.clientY; place(); }, { passive: true });
+      window.addEventListener('scroll', place, { passive: true });
+      document.documentElement.addEventListener('mouseleave', function () { lx = -1; place(); });
+    }
     // the part you are reading darkens in the side list
     var spyQueued = false;
     function spy() {
@@ -658,7 +673,7 @@
     function load() {
       if (!wantsEdit() || document.querySelector('script[data-editor]')) return;
       var s = document.createElement('script');
-      s.src = 'js/editor.js?v=20261218m'; s.setAttribute('data-editor', '');
+      s.src = 'js/editor.js?v=20261218o'; s.setAttribute('data-editor', '');
       document.body.appendChild(s);
     }
     window.addEventListener('hashchange', load);
