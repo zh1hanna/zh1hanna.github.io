@@ -300,6 +300,13 @@
     function init() {
       Array.prototype.forEach.call(document.querySelectorAll('section.projects > .project'), setup);
       Array.prototype.forEach.call(document.querySelectorAll('section.projects'), layout);
+      // on the home page, each verb (make, research, write, code) shows how many projects it opens
+      Array.prototype.forEach.call(document.querySelectorAll('.hero-verbs a[href^="#"]'), function (a) {
+        if (a.querySelector('.hero-count')) return;
+        var n = document.querySelectorAll(a.getAttribute('href') + ' > .project.is-collapsed').length; if (!n) return;
+        var c = document.createElement('sup'); c.className = 'hero-count'; c.setAttribute('aria-hidden', 'true'); c.textContent = n;
+        a.appendChild(c);
+      });
     }
 
     // the side column of a project page: back link, the page's parts, and (below) the next project
@@ -650,7 +657,7 @@
     function load() {
       if (!wantsEdit() || document.querySelector('script[data-editor]')) return;
       var s = document.createElement('script');
-      s.src = 'js/editor.js?v=20261218i'; s.setAttribute('data-editor', '');
+      s.src = 'js/editor.js?v=20261218j'; s.setAttribute('data-editor', '');
       document.body.appendChild(s);
     }
     window.addEventListener('hashchange', load);

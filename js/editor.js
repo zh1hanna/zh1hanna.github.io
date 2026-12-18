@@ -22,7 +22,7 @@
 
   function downloadPage() {
     var copy = document.documentElement.cloneNode(true);
-    Array.prototype.forEach.call(copy.querySelectorAll('.edit-bar, .edit-ui, .proj-toggle, .proj-side, .proj-kicker, .proj-next'), function (n) { n.remove(); });
+    Array.prototype.forEach.call(copy.querySelectorAll('.edit-bar, .edit-ui, .proj-toggle, .proj-side, .proj-kicker, .proj-next, .hero-count'), function (n) { n.remove(); });
     ['is-collapsed', 'is-page', 'project-page', 'view-about', 'view-contact', 'is-tall', 'show-thumb', 'sky-live', 'proj-summary', 'proj-thumb', 'proj-status'].forEach(function (c) {   // project-card state from main.js
       Array.prototype.forEach.call(copy.querySelectorAll('.' + c), function (n) { n.classList.remove(c); if (!n.getAttribute('class')) n.removeAttribute('class'); });
     });
