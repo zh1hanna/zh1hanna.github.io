@@ -66,14 +66,19 @@
           <dl>
             <dt>Audience</dt><dd>Listeners and musicians</dd>
             <dt>Research</dt><dd>User interviews with five people</dd>
-            <dt>Tools</dt><dd>Lovable, GitHub</dd>
+            <dt>Tools</dt><dd>Figma, Lovable, GitHub</dd>
           </dl>
         </div>
         <div>
           <p class="card-summary">A live guide to how 27 music platforms handle AI-generated tracks, and three designs for an AI label, tested in interviews with listeners and musicians.</p>
-          <p>A plain-language guide to how music streaming platforms handle AI-generated tracks, with a side-by-side comparison of their policies and mockups of how an AI label could look in a music app.</p>
+          <p>Track Record helps listeners and musicians understand AI-generated music: a plain-language guide, a side-by-side comparison of how music platforms handle AI tracks, and a label that shows who made each song.</p>
           <div class="links"><a href="https://track-record-sable.vercel.app/" target="_blank" rel="noopener">Visit the live site</a></div>
-          <p>I designed three labels for the same track: a single “Human + AI” badge, a breakdown of which parts were made by AI or by a person, and a four-step scale from Human to Fully AI.</p>
+          <h4>The problem</h4>
+          <p>The project grew out of my work with Shane Culloty at the McCoy Family Center for Ethics in Society, where I researched how streaming platforms respond to AI “slop”. <a href="#ai-slop-review">Read about that project</a>.</p>
+          <p>Listeners usually can’t tell whether a song was made by a person or by AI, and platforms don’t agree on what to do about it. Of the 27 music platforms Track Record follows, 5 ban fully AI-generated music, 3 restrict it, 11 label it, 7 have no clear policy, and 1 is built around AI.</p>
+          <h4>Research</h4>
+          <p>I compared how more than 20 streaming platforms handle AI-generated content and talked with musicians about what AI tracks mean for them.</p>
+          <p>Then I designed three labels in Figma for the same track: a single “Human + AI” badge, a breakdown of which parts were made by AI or by a person, and a four-step scale from Human to Fully AI.</p>
           <figure class="label-screens">
             <div class="screens">
               <div class="screen"><img src="images/projects/track-record-label-1.webp" width="570" height="873" alt="Screen 1: a music player showing the song Paper Lanterns by Wren Halloway with one orange badge reading Human + AI." loading="lazy" decoding="async"><span class="screen-label">Screen 1</span></div>
@@ -82,7 +87,7 @@
             </div>
             <figcaption>The three labels I tested: a badge, a breakdown, and a scale.</figcaption>
           </figure>
-          <p>I then conducted user interviews with five people, three listeners and two musicians. Each person rated how well every label described how the track was made, said whether it changed how they felt about the artist, and ranked the three from clearest to least clear.</p>
+          <p>I tested them in user interviews with five people, three listeners and two musicians. Each person rated how well every label described how the track was made, said whether it changed how they felt about the artist, and ranked the three from clearest to least clear.</p>
           <h4>What I found</h4>
           <ul class="findings">
             <li><strong>A vague label reads as “mostly AI”.</strong> 4 of 5 people guessed the track was mostly AI from the “Human + AI” badge alone, and all 5 said it made them trust the artist less.</li>
@@ -121,7 +126,14 @@
             <blockquote><p>“I would likely want one of these bars for each of vocals, instruments, etc.”</p><cite>Musician, on the scale</cite></blockquote>
             <blockquote><p>“It takes the aspect that matters to me and presents it in an easily digestible format.”</p><cite>Listener, on the scale</cite></blockquote>
           </div>
-          <h4>Try the site</h4>
+          <h4>Design decisions</h4>
+          <ul class="findings">
+            <li><strong>Replace the badge.</strong> 4 of 5 people read “Human + AI” as mostly AI, and all 5 said it lowered their trust in the artist, so the final label is a spectrum summary with a one-line caption.</li>
+            <li><strong>Keep the breakdown one tap away.</strong> It was the clearest of the three, so it opens from the summary for anyone who wants to see which parts were made by AI.</li>
+            <li><strong>Write for listeners, not policy experts.</strong> The guide explains each term in plain language and says where the evidence is unclear.</li>
+            <li><strong>Keep it current.</strong> A dated updates page and a sources page show what changed, and where each fact comes from.</li>
+          </ul>
+          <h4>The finished product</h4>
           <figure class="site-embed">
             <div class="site-bar"><span class="site-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="site-url">track-record-sable.vercel.app</span><a href="https://track-record-sable.vercel.app/" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
             <iframe src="https://track-record-sable.vercel.app/" title="Track Record, the live site" loading="lazy" referrerpolicy="no-referrer"></iframe>
