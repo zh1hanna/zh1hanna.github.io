@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
 <link rel="preload" as="image" fetchpriority="high" href="images/real/sky-halftone.webp">
 <!-- bump ?v= whenever css/style.css or js/*.js change, so browsers fetch the new files instead of a saved copy -->
-<link rel="stylesheet" href="css/style.css?v=20261218u">
+<link rel="stylesheet" href="css/style.css?v=20261218v">
 </head>
 <body>
 <div class="wrap">
@@ -178,19 +178,56 @@
           <h3>Common Ground: a game about climate and land management</h3>
           <dl>
             <dt>Status</dt><dd><span class="pill pill-wip">In progress</span></dd>
-            <dt>Made for</dt><dd>Hack for Social Impact (UNCCD challenge), with teammates from across the US territories</dd>
-            <dt>Built from</dt><dd>Satellite imagery (Sentinel-2) and regional science</dd>
+            <dt>Made for</dt><dd>Hack for Social Impact SF 2026, UNCCD challenge</dd>
+            <dt>Team</dt><dd>Cheyoung Ahn, Canon Grace Pham, Alicia Gu, Alexander Sjullie, and me</dd>
+            <dt>Built with</dt><dd>React, Sentinel-2 satellite imagery, Claude, Cursor</dd>
           </dl>
         </div>
         <div>
-          <p class="card-summary">A pixel-art game that turns where you’re from into a satellite map, then teaches land management through people’s stories.</p>
-          <p>A pixel-art game that teaches climate and land management through people instead of statistics. The player enters where they’re from, and that place becomes a map built from satellite data. Each biome has five stories, and in each one the player helps someone make a more sustainable choice, like a farmer whose topsoil keeps washing into the stream, or a family deciding how to rebuild after a typhoon.</p>
-          <p>Our team comes from across the US territories, and “land management” meant something a little different to each of us. The game is our attempt to find the common threads without flattening those differences. We built the Guam tropical island biome and wrote the full script for an arid biome based on the US Southwest.</p>
-          <figure>
-            <img src="images/projects/common-ground-guam.webp" width="1200" height="696" alt="The Common Ground map of Guam, drawn from satellite imagery, with five numbered markers and a list of five stories beside it." loading="lazy" decoding="async">
+          <p class="card-summary">A cozy pixel game where you help neighbors on Guam make real land-use decisions, then watch what happens.</p>
+          <p>Common Ground is a cozy pixel game where young people help their neighbors make real land-use decisions and watch the consequences unfold. The name means three things: the land itself, the resources we share, and the agreements communities have to reach about both. In the game, players practice looking after all three.</p>
+          <div class="links"><a href="https://common-ground-flax.vercel.app/" target="_blank" rel="noopener">Play the game</a><a href="https://devpost.com/software/common-ground-s12odv" target="_blank" rel="noopener">Devpost write-up</a><a href="https://www.youtube.com/watch?v=eVpv1dPX2W0" target="_blank" rel="noopener">Watch the demo</a></div>
+          <h4>Where it started</h4>
+          <p>When we asked each other what “climate and land management” meant, every answer was different. Our team comes from the East Coast, the West Coast, and Guam, and each place has its own problems. We wanted a game that keeps those differences and still leaves teens and young adults ready to make a difference where they live.</p>
+          <h4>How it plays</h4>
+          <p>You make a blocky character, say where you’re from, and get a postcard from your biome. The first biome is the Tropical Island, modeled on Guam, where one of our teammates grew up.</p>
+          <figure class="shot shot-narrow">
+            <img src="images/projects/common-ground-postcard.webp" width="1320" height="1400" alt="A tilted postcard reading Greetings from Guam, Tropical Island biome, with facts about the island: 154,000 people on 212 square miles, one aquifer serving most taps, a dry season and typhoons, and a reef that feeds and shields the island." loading="lazy" decoding="async">
+            <figcaption>Mail call: each biome opens with a postcard of real facts about the place.</figcaption>
+          </figure>
+          <p>The island map is drawn from Sentinel-2 satellite imagery. Five neighbors each face a problem taken from Guam’s real land challenges: Rosa’s topsoil washes into the stream, Nina’s village is planning its rebuild after a typhoon flooded her home, Tom’s bay turns brown whenever it rains, Ana’s water depends on one shared aquifer, and Marco’s town gets no answers about its grey tap water.</p>
+          <figure class="shot">
+            <img src="images/projects/common-ground-map.webp" width="1600" height="1000" alt="The Common Ground map of Guam from satellite imagery, with five numbered markers and a list of five people who need help: Rosa in the countryside, Nina by the river, Tom on the coast, Ana at the water tower, and Marco near industry and the military base." loading="lazy" decoding="async">
             <figcaption>The Guam map. Each numbered marker is a person who needs help.</figcaption>
           </figure>
-          <p class="quiet">Next: build the arid biome from the finished script, then add tundra, wetland, grassland, rainforest, and mountain biomes.</p>
+          <p>Each story is a scene with stops to click. At every stop you make a decision: how Rosa covers her field between plantings, how deep she tills and which way she drives, when to spread fertilizer around a seven-day forecast, which houses flood in the next storm, what goes in a go-bag, and what to write in a public comment.</p>
+          <figure class="shot">
+            <img src="images/projects/common-ground-farm.webp" width="1600" height="656" alt="A pixel-art scene of Rosa’s farm: a house, a red tractor, a tilled field, a stream running to the sea, and a rain cloud over a burned ridge. Labels mark four stops: the field, the tractor, the clouds, and the ridge." loading="lazy" decoding="async">
+            <figcaption>Rosa’s farm. Each label is a stop with a decision.</figcaption>
+          </figure>
+          <figure class="shot shot-narrow">
+            <img src="images/projects/common-ground-tractor.webp" width="1600" height="1321" alt="The tractor stop: a slider sets the tiller depth from no-till to deep, and a drawn path drives the tractor across the slope along the contour lines, above a stream at the bottom of the field." loading="lazy" decoding="async">
+            <figcaption>Some decisions are hands-on: set the tiller’s depth, then draw the tractor’s path across the field.</figcaption>
+          </figure>
+          <p>Every choice changes the scene and moves four meters the UNCCD challenge names: soil, water, vegetation, and community well-being. Afterward, the game explains the real version of what you just did, cites its source, and shows what the other choice would have done. Each story ends with a Knowledge Card and a real action you can take, like a watershed planting day or a public comment window.</p>
+          <figure class="shot shot-narrow">
+            <img src="images/projects/common-ground-result.webp" width="1440" height="1514" alt="The result of choosing cover crops: Rosa says she can get them down before the rains, the game explains why cover crops hold soil, cites USDA NRCS with a link to the source, awards plus five soil and plus three vegetation, and compares leaving the field bare, which costs three soil." loading="lazy" decoding="async">
+            <figcaption>After a choice: what happened, the source behind it, and the choice you didn’t make.</figcaption>
+          </figure>
+          <h4>Grounded in real science</h4>
+          <p>Every rule is simplified but based on evidence, and cited in the game: USDA NRCS for soil practices, the UN’s Sendai Framework for disasters, USGS for the aquifer, and NOAA for the reef. The Guam numbers are real projections for a real place, not game balance. A question before and after each story checks what players actually learned, instead of assuming the game taught it.</p>
+          <h4>The hardest call</h4>
+          <p>We first built a Civilization-style management sim, with budgets, turns, and a city health score. Rereading the brief, we saw it asked for something else: make a choice, see its consequence, and understand why. Cutting a prototype we liked was hard, and it was the right call.</p>
+          <p>We also kept the art honest. We love games like Stardew Valley, but their characters aren’t ours to use, so we made our own blocky style and original scene art.</p>
+          <h4>Built to grow</h4>
+          <p>Stories are plain content files that sit on a small set of reusable interactions: choice cards, sliders with live meters, drag-to-sort, timed grabs, forecast scheduling, map tagging, and writing a statement. Teammates who don’t code could write dialogue and choices while the code was still being built, and a new biome is mostly writing, not engineering.</p>
+          <figure class="shot">
+            <img src="images/projects/common-ground-biomes.webp" width="1600" height="1076" alt="The biome picker: Tropical Island is marked as yours, and Arid Drylands, Coastal Delta, Mountain Valley, Grassland Plains, and Urban Megacity are marked coming soon." loading="lazy" decoding="async">
+            <figcaption>Six biomes are planned. The Tropical Island is the first one you can play.</figcaption>
+          </figure>
+          <h4>What we learned</h4>
+          <p>Mixing education with fun is genuinely hard. Make it too game-like and the lesson disappears; make it too exact and it stops being fun. And the game taught us first: researching Guam’s real climate problems for the stories, we learned things we didn’t know when we started.</p>
+          <p class="quiet">Next: build the Arid Drylands biome from our finished script based on the US Southwest (desertification is the UNCCD’s founding mandate), then the Urban Megacity. We also want teachers and local youth groups to write biomes for their own places, and to add stories where friends negotiate over one shared resource.</p>
         </div>
       </article>
 
@@ -520,6 +557,6 @@
 </div>
 <script type="application/json" id="scrapbook-data">{"front": "images/scrapbook/front.webp", "back": "images/scrapbook/back.webp", "pages": [{"src": "images/scrapbook/page-01.webp", "alt": "Spread 1. Left page: a Stanford Theatre collage with ticket stubs, dried flowers, small framed pictures, and a photo from The Sound of Music."}, {"src": "images/scrapbook/page-02.webp", "alt": "Spread 1. Right page: a Chicago pennant, a framed photo of two friends, and a collage of peaches and cherry tomatoes under crinkled paper that reads summer."}, {"src": "images/scrapbook/page-03.webp", "alt": "Spread 2. Left page: a collage titled Today at the Aquarium, with photos of Monterey buildings, a bookstore receipt, and lace trim."}, {"src": "images/scrapbook/page-04.webp", "alt": "Spread 2. Right page: tissue paper and lace frames around black-and-white photobooth photos, with a gold ladybug and a small cat stamp."}, {"src": "images/scrapbook/page-05.webp", "alt": "Spread 3. Left page: Photomatica lettering, a fawn sticker, and a Caltrain ticket."}, {"src": "images/scrapbook/page-06.webp", "alt": "Spread 3. Right page: three photobooth strips on green gingham tape above a handwritten journal entry in pink ink."}, {"src": "images/scrapbook/page-07.webp", "alt": "Spread 4. Left page: a receipt, Chinese text labels, and a sticker of a character holding a glowing torch."}, {"src": "images/scrapbook/page-08.webp", "alt": "Spread 4. Right page: 13 de Marzo cafe lettering above pixel-art bears in a city skyline."}, {"src": "images/scrapbook/page-09.webp", "alt": "Spread 5. Left page: a Shanghai metro ticket, a hand-drawn alphabet card, a leopard-print star, a red chair sticker, and a sketched floor plan."}, {"src": "images/scrapbook/page-10.webp", "alt": "Spread 5. Right page: the words La Bonne Fee in green blocks, a bunny drawing, and a purple Oxygen Shop label."}, {"src": "images/scrapbook/page-11.webp", "alt": "Spread 6. Left page: receipts from a coffee shop and a bagel shop, a film label, and small pixel stickers."}, {"src": "images/scrapbook/page-12.webp", "alt": "Spread 6. Right page: a lace-trimmed panel with a sheep sticker and polka dots, a tea label with a fox, and a cloud-shaped sticker with a quote."}, {"src": "images/scrapbook/page-13.webp", "alt": "Spread 7. Left page: a New York collage with a comic panel, bookshop and bagel stickers, and a short handwritten note."}, {"src": "images/scrapbook/page-14.webp", "alt": "Spread 7. Right page: a restaurant receipt with a photobooth strip of three friends in a blue heart-shaped frame, a gold heart sticker, and shop labels."}]}</script>
 <script src="js/vendor/page-flip.min.js" defer></script>
-<script src="js/main.js?v=20261218u" defer></script>
+<script src="js/main.js?v=20261218v" defer></script>
 </body>
 </html>
