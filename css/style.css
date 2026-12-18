@@ -966,8 +966,10 @@ mark.hl {
 /* no washi tape anywhere */
 .project figure::before, .project figure::after, .custom-section figure::before, .custom-section figure::after, .poster::before { display: none !important; }
 /* "← All work": plain, no section colour */
-.proj-back, .proj-back:hover { background: var(--surface); border: 1px solid var(--rule); color: var(--ink); }
-.proj-back:hover { border-color: var(--ink); }
+.proj-back { background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .2s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s, background-color .2s; }   /* drawn like the top-bar tabs */
+.proj-back:hover, .proj-back:focus-visible { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); background: color-mix(in srgb, var(--blue-light) 25%, var(--surface)); }   /* and hovers like them */
+@media (prefers-reduced-motion: reduce) { .proj-back { transition: none; } }
 
 /* one blue theme for every section, matching the halftone clouds */
 #making, #research, #writing, #code, #education, #hobbies, #contact, #about-intro, .custom-section, #work > section {
@@ -1145,3 +1147,85 @@ body.project-page section:has(> .is-page) {
 @media (max-width: 959px) {
   .about-photo { justify-self: center; margin-inline: auto; margin-bottom: 1.5rem; }
 }
+
+/* a live site shown inside a small browser window (Track Record) */
+.site-embed { margin: 1rem 0 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; box-shadow: var(--shadow, 0 10px 30px rgba(20, 40, 63, .12)); }
+.site-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.8rem; background: #eef4fa; border-bottom: 1px solid var(--rule); font: 400 0.75rem var(--font-mono); }
+.site-dots { display: flex; gap: 5px; flex: none; }
+.site-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--blue-light); }
+.site-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.site-bar a { flex: none; color: var(--ink); }
+.site-embed iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; background: #fff; }
+.site-embed figcaption { margin: 0; padding: 0.6rem 0.8rem; border-top: 1px solid var(--rule); background: var(--surface); max-width: none; }
+@media (max-width: 639px) { .site-url { display: none; } .site-embed iframe { height: 70vh; } }
+.project.is-page .site-embed, .project.is-page .site-embed figcaption { max-width: none; }
+#track-record .links { margin-bottom: 1.5rem; }
+
+/* screenshots of a finished site (Track Record) */
+.shot { margin: 1.5rem 0 2rem; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 10px 30px rgba(20, 40, 63, .12); background: #fff; }
+.shot-pair { margin: 1.5rem 0 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 3vw, 1.5rem); max-width: 34rem; }
+.shot-pair img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 10px 30px rgba(20, 40, 63, .12); }
+.shot-pair figcaption { grid-column: 1 / -1; }
+.project.is-page .shot, .project.is-page .shot figcaption { max-width: none; }
+
+/* side list on a project page: the part you are reading is dark, with a small star */
+.proj-toc a { position: relative; transition: color .2s; }
+.proj-toc a.is-on { color: var(--ink); font-weight: 500; }
+.proj-toc a.is-on::before { content: "✦"; position: absolute; left: -1.1rem; color: var(--blue-dark); font-size: 0.7em; top: 0.62rem; }
+
+/* project cards: on hover the box turns light blue as it lifts */
+body:not(.editing) .project.is-collapsed { transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease; }
+body:not(.editing) .project.is-collapsed:hover,
+body:not(.editing) .project.is-collapsed:focus-within { background-color: color-mix(in srgb, var(--blue-light) 30%, #fff); }
+
+/* no visible "View project" button: the whole card opens the project. The link stays for
+   keyboard and screen-reader users, hidden from sight, with a focus ring on the card instead */
+body:not(.editing) .project.is-collapsed > .proj-toggle {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+body:not(.editing) .project.is-collapsed:has(> .proj-toggle:focus-visible) { outline: 2px solid var(--blue-dark); outline-offset: 3px; }
+
+/* home: the name large on one side; on the other, what I do, with each verb opening that part of my work */
+.hero.hero-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; max-width: 1180px; padding: 0 clamp(1.25rem, 4vw, 3rem); text-align: left; }
+.hero-split .hero-name { font-size: clamp(72px, 10.5vw, 168px); line-height: .88; }
+.hero-split .hero-name em { display: block; }
+.story-frame .hero-split .hero-say, .hero-split .hero-say { margin: 18px 0 0; padding-left: 0; }
+.story-frame .hero-split .hero-where { margin: 0 0 1rem; font: 500 clamp(13px, 1.2vw, 15px) var(--font-mono); letter-spacing: .08em; color: #34506e; }
+.story-frame .hero-split .hero-verbs { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.1; color: #14283f; }
+.hero-verbs a { color: inherit; font-style: italic; text-decoration: underline; text-decoration-color: var(--blue-dark); text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.hero-verbs a:hover, .hero-verbs a:focus-visible { color: var(--blue-dark); }
+.hero-verbs sup { font: 500 .3em var(--font-mono); font-style: normal; color: var(--blue-dark); margin-left: .15em; vertical-align: .9em; }
+.story-frame .hero-split .hero-now { margin: 1.2rem 0 0; max-width: 34rem; font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.5; color: #14283f; }
+html:not(.story-on) .frame-name::after { background: radial-gradient(ellipse 62% 48% at 50% 50%, rgb(246 250 255 / .78) 0%, rgb(246 250 255 / .64) 50%, rgb(246 250 255 / .25) 78%, rgb(246 250 255 / 0) 100%); }
+@media (max-width: 759px) {
+  .hero.hero-split { grid-template-columns: 1fr; gap: 1.6rem; }
+  .hero-split .hero-name { font-size: clamp(64px, 20vw, 96px); }
+  html:not(.story-on) .frame-name::after { background: radial-gradient(ellipse 80% 50% at 50% 50%, rgb(246 250 255 / .8) 0%, rgb(246 250 255 / .6) 55%, rgb(246 250 255 / 0) 100%); }
+}
+/* the pronunciation as a bracketed label, like the section numbers, with the stressed syllable darker */
+.story-frame .hero-split .hero-say { font: 500 clamp(13px, 1.25vw, 16px) var(--font-mono); letter-spacing: .14em; color: var(--blue-dark); text-transform: none; }
+.hero-split .hero-say b { font-weight: 500; color: #14283f; }
+/* the pronunciation reads as a note on the name: tucked right under it, left-aligned with it; the two columns share a bottom line */
+.story-frame .hero-split .hero-id .hero-say { margin: .9em 0 0; }
+@media (min-width: 760px) { .hero.hero-split { align-items: end; } }
+
+
+/* the mouse pointer: a small blue pixel arrow everywhere (mouse and trackpad only; touch screens are unchanged).
+   Text fields and the editor keep the text cursor. Over a project card a small "VIEW →" label fades in beside the arrow (js/main.js). */
+@media (pointer: fine) {
+  html { --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='29' viewBox='0 0 11 18' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM10 10h1v1h-1zM0 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM0 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1z'/%3E%3Cpath fill='%232E6A9E' d='M1 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM1 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1z'/%3E%3C/svg%3E") 1 1; }
+  html, html *, html *::before, html *::after { cursor: var(--cur), auto !important; }
+  html a, html button, html summary, html label, html [role="button"] { cursor: var(--cur), pointer !important; }
+  html input, html textarea, html select, html [contenteditable="true"], html [contenteditable="true"] * { cursor: text !important; }
+}
+.cursor-view {
+  position: fixed; left: 0; top: 0; z-index: 10000; pointer-events: none; translate: -50% -50%;   /* centred on the pointer, which hides while it shows */
+  background: #fff; color: #14283f; border: 1.5px solid #14283f; border-radius: 999px; padding: 0.3rem 0.7rem; box-shadow: 2px 2px 0 #14283f;
+  font: 500 11px var(--font-mono); letter-spacing: 0.08em; white-space: nowrap;
+  opacity: 0; transition: opacity 0.12s ease;
+}
+.cursor-view.on { opacity: 1; transition: opacity 0.2s ease; }   /* a soft fade in, right where the pointer is */
+@media (pointer: fine) { html.view-on, html.view-on *, html.view-on ::before, html.view-on ::after { cursor: none !important; } }   /* the label stands in for the arrow */
+@media (prefers-reduced-motion: reduce) { .cursor-view { transition: none; } }
+@media print { .cursor-view { display: none; } }

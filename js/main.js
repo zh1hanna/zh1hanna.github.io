@@ -11,70 +11,159 @@
   /* ---------- home: the dot sky ----------
      The halftone sky picture redrawn on the graphics card from small round dots, each
      taking the colour of the ink under it and sized to match it, so it looks like the
-     picture. The dots sit on the page's graph paper: five to a square, one on every grid
-     crossing, fixed to the grid as the picture scrolls through them. The sky itself is
-     solid; only along its bottom edge does it thin out to the crossing dots and then
-     the plain grid. Once you start scrolling the picture pans slowly and the light dots in the clouds twinkle; before that it is still. Still
-     for reduced motion; paused when hidden. */
+     picture. Where the pointer passes, the dots turn into little characters of the same
+     tone (0s and 1s) for a moment, then fade back into dots. The dots sit on the page's graph paper:
+     five to a square, one on every grid crossing, fixed to the grid as the picture scrolls
+     through them. The sky itself is solid; only along its bottom edge does it thin out to
+     the crossing dots and then the plain grid. Once you start scrolling the picture pans
+     slowly and the light dots in the clouds twinkle; before that it is still. Still for
+     reduced motion; paused when hidden. */
   (function () {
     var cv = document.getElementById('hero-sky'); if (!cv) return;
     var stage = cv.parentElement, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true }); if (!gl) return;
+    var CS = 4.8, K = 3;   /* dot spacing in px; padding cells left of / above the screen */
+    /* the characters, lightest to darkest */
+    var CHARS = '.:-01010';
     var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    var fs = ['precision highp float;',
-      'uniform sampler2D tex;uniform vec2 res,img,vo;uniform float t,dpr;',
-      'float h(vec2 c){c=mod(c,4096.);return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}',
+    /* how recently the pointer passed each pair of dots, kept in a small picture with one
+       pixel per 2x2 dots: full where it is, fading quickly behind it */
+    var simFs = ['precision highp float;',
+      'uniform sampler2D st;uniform vec2 n;uniform vec4 seg;uniform float on,rel;',
       'void main(){',
-      '  vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/dpr;vec2 sz=res/dpr;',
-      '  float s=max(sz.x/img.x,sz.y/img.y)*1.3;',
-      '  vec2 off=vec2((sz.x-img.x*s)*.5,(sz.y-img.y*s)*.4);',
-      '  float pan=sz.x*.05*sin(t*.04);',
-      '  float cs=4.8;vec2 v=px+vo;',
-      '  vec2 cell=floor((v-23.5)/cs+.5);vec2 cv=cell*cs+23.5;',
-      '  vec2 ctr=cv-vo-off-vec2(pan,0.);',
-      '  vec3 avg=vec3(0.);vec3 dk=vec3(1.);',
+      '  vec2 ij=gl_FragCoord.xy-.5;float h=texture2D(st,(ij+.5)/n).r*rel;',
+      '  if(on>.5){',
+      '    vec2 ab=seg.zw-seg.xy;float l=dot(ab,ab);float k=l>0.?clamp(dot(ij-seg.xy,ab)/l,0.,1.):0.;',
+      '    float r=length(ij-(seg.xy+ab*k));h=max(h,1.-smoothstep(2.,4.6,r));',
+      '  }',
+      '  gl_FragColor=vec4(h,0.,0.,1.);',
+      '}'].join('\n');
+    var fs = ['precision highp float;',
+      'uniform sampler2D tex,st,gly;uniform vec2 res,img,vo,n;uniform float t,dpr,ft;',
+      'float h(vec2 c){c=mod(c,4096.);return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}',
+      'vec2 off;float s,pan;vec2 sz;',
+      /* the ink under a point: its average colour, darkest colour and tone 0-1 */
+      'vec3 ink(vec2 ctr,float w,out vec3 dk,out float A){',
+      '  vec3 avg=vec3(0.);dk=vec3(1.);',
       '  for(int i=0;i<3;i++)for(int j=0;j<3;j++){',
-      '    vec2 o=(vec2(float(i),float(j))-1.)*cs/3.;',
+      '    vec2 o=(vec2(float(i),float(j))-1.)*w/3.;',
       '    vec3 c=texture2D(tex,clamp((ctr+o)/s/img,0.,1.)).rgb;avg+=c;',
       '    if(dot(c,vec3(.3,.59,.11))<dot(dk,vec3(.3,.59,.11)))dk=c;}',
       '  avg/=9.;',
       '  float la=dot(vec3(1.)-avg,vec3(.3,.59,.11)),ld=max(dot(vec3(1.)-dk,vec3(.3,.59,.11)),.001);',
-      '  float A=clamp(la/ld,0.,1.);',
-      '  float ph=h(cell)*6.2832;float lum=dot(avg,vec3(.3,.59,.11));',
-      '  float edge=smoothstep(.68,.88,lum)*smoothstep(.005,.03,A);',
-      '  float tw=sin(t*1.8+ph);tw=sign(tw)*pow(abs(tw),2.);',
-      '  A=clamp(A+edge*.45*tw,0.,1.);',
-      '  float y=(cv.y-vo.y)/sz.y;',
-      '  float F=1.-smoothstep(.86,.98,y);A*=F;',
-      '  float wa=F;',
-      '  vec2 m=mod(cell,5.);float node=step(m.x,.5)*step(m.y,.5);',
-      '  float g=node*.5*smoothstep(.84,.92,y)*(1.-smoothstep(.96,1.,y));',
-      '  vec3 col=A>=g?dk:vec3(.18,.416,.62);float k=max(A,g);',
-      '  float r=cs*.42*sqrt(k);float d=length(v-cv);',
-      '  float a=clamp((r-d)*dpr+.5,0.,1.);',
+      '  A=clamp(la/ld,0.,1.);return avg;}',
+      'void main(){',
+      '  vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/dpr;sz=res/dpr;',
+      '  s=max(sz.x/img.x,sz.y/img.y)*1.3;',
+      '  off=vec2((sz.x-img.x*s)*.5,(sz.y-img.y*s)*.4);',
+      '  pan=sz.x*.05*sin(t*.04);',
+      '  float cs=' + CS.toFixed(1) + ';vec2 v=px+vo;',
+      '  vec2 cell=floor((v-23.5)/cs+.5);vec2 cv=cell*cs+23.5;',
+      '  float y=(cv.y-vo.y)/sz.y;float F=1.-smoothstep(.86,.98,y);',
+      '  float wa=1.-smoothstep(.86,.98,(v.y-vo.y)/sz.y);',
+      /* a pair of dots each way makes one character cell */
+      '  vec2 blk=floor((cell+' + (2 * K).toFixed(1) + ')/2.);',
+      '  float heat=texture2D(st,(blk+.5)/n).r;',
+      '  float hb=h(blk+floor(ft));',
+      '  vec3 col;float a;',
+      '  if(heat*F>.25+.5*h(blk)){',
+      '    vec2 bc=(blk*2.-' + (2 * K).toFixed(1) + '+.5)*cs+23.5;',
+      '    vec3 dk;float A;ink(bc-vo-off-vec2(pan,0.),cs*2.,dk,A);A=pow(A,.75);',
+      '    vec2 q=(v-(bc-cs))/(cs*2.);',
+      '    col=dk;',
+      '    float gi=floor(clamp(A+(hb-.5)*.35,0.,.999)*8.);',
+      '    a=A<.04?0.:texture2D(gly,vec2((gi+q.x)/8.,q.y)).a;',
+      '  }else{',
+      '    vec3 dk;float A;ink(cv-vo-off-vec2(pan,0.),cs,dk,A);',
+      '    float ph=h(cell)*6.2832;',
+      '    float lum=dot(texture2D(tex,clamp((cv-vo-off-vec2(pan,0.))/s/img,0.,1.)).rgb,vec3(.3,.59,.11));',
+      '    float edge=smoothstep(.68,.88,lum)*smoothstep(.005,.03,A);',
+      '    float tw=sin(t*1.8+ph);tw=sign(tw)*pow(abs(tw),2.);',
+      '    A=clamp(A+edge*.45*tw,0.,1.)*F;',
+      '    vec2 m=mod(cell,5.);float node=step(m.x,.5)*step(m.y,.5);',
+      '    float g=node*.5*smoothstep(.84,.92,y)*(1.-smoothstep(.96,1.,y));',
+      '    col=A>=g?dk:vec3(.18,.416,.62);float k=max(A,g);',
+      '    float r=cs*.42*sqrt(k);float d=length(v-cv);',
+      '    a=clamp((r-d)*dpr+.5,0.,1.);',
+      '  }',
       '  gl_FragColor=vec4(col*a+vec3(.957,.973,.988)*wa*(1.-a),a+wa*(1.-a));',
       '}'].join('\n');
     function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
-    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;   // fall back to the still picture
-    gl.useProgram(pr);
+    function prog(f) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; }
+    var pr = prog(fs), sim = prog(simFs);
+    if (!pr || !sim) return;   // fall back to the still picture
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    function U(n) { return gl.getUniformLocation(pr, n); }
+    [pr, sim].forEach(function (p) { var l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); });
+    function U(p, n) { return gl.getUniformLocation(p, n); }
+    function texOpts(filter) { [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); }); }
+    /* the characters, drawn once into a small picture, 8 across */
+    function glyphs() {
+      var G = 48, c = document.createElement('canvas'); c.width = G * 8; c.height = G;
+      var x = c.getContext('2d'); x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = '500 ' + Math.round(G * 0.9) + 'px "DM Mono", ui-monospace, Menlo, monospace';
+      CHARS.split('').forEach(function (ch, i) { x.fillText(ch, (i + 0.5) * G, 0.54 * G); });
+      var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); texOpts(gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.useProgram(pr); gl.uniform1i(U(pr, 'gly'), 2);
+    }
+    /* two copies of the trail picture, drawn back and forth each frame */
+    var cols = 0, rows = 0, bufs = [], cur = 0;
+    function grid() {
+      cols = Math.ceil(window.innerWidth / CS / 2) + K + 3; rows = Math.ceil(window.innerHeight / CS / 2) + K + 3;
+      bufs.forEach(function (b) { gl.deleteTexture(b.t); gl.deleteFramebuffer(b.f); });
+      bufs = [0, 1].map(function () {
+        var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cols, rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); texOpts(gl.NEAREST);
+        var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        return { t: t, f: f };
+      });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    var ptr = null, prev = null, last = 0;
+    if (!still) {
+      window.addEventListener('pointermove', function (e) { var b = cv.getBoundingClientRect(); ptr = e.clientY >= b.top && e.clientY <= b.bottom ? [e.clientX, e.clientY] : null; }, { passive: true });
+      document.addEventListener('pointerleave', function () { ptr = null; });
+      window.addEventListener('scroll', function () { prev = null; }, { passive: true });
+    }
+    function blkOf(p) { return [((p[0] - 23.5) / CS + 2 * K - 0.5) / 2, ((p[1] - 23.5) / CS + 2 * K - 0.5) / 2]; }
+    function step(now) {
+      var dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now;
+      var a = bufs[cur], b = bufs[1 - cur];
+      gl.useProgram(sim); gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, cols, rows);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform1i(U(sim, 'st'), 1);
+      gl.uniform2f(U(sim, 'n'), cols, rows); gl.uniform1f(U(sim, 'rel'), Math.pow(0.5, dt / 0.4));
+      gl.uniform1f(U(sim, 'on'), ptr ? 1 : 0);
+      if (ptr) { var p1 = blkOf(ptr), p0 = prev ? blkOf(prev) : p1; gl.uniform4f(U(sim, 'seg'), p0[0], p0[1], p1[0], p1[1]); }
+      prev = ptr;
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); cur = 1 - cur;
+    }
     var raf = 0, ready = false, t0 = -1;   /* the clouds stay still until the first scroll */
     window.addEventListener('scroll', function go() { if (window.scrollY < 2) return; t0 = performance.now(); window.removeEventListener('scroll', go); }, { passive: true });
-    function size() { var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = stage.clientWidth * dpr; cv.height = stage.clientHeight * dpr; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('res'), cv.width, cv.height); gl.uniform1f(U('dpr'), dpr); }
-    function frame(now) { var b = cv.getBoundingClientRect(); gl.uniform2f(U('vo'), b.left, b.top); gl.uniform1f(U('t'), still || t0 < 0 ? 0 : (now - t0) / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); raf = still || document.hidden ? 0 : requestAnimationFrame(frame); }
+    function size() { var dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = stage.clientWidth * dpr; cv.height = stage.clientHeight * dpr; gl.useProgram(pr); gl.uniform2f(U(pr, 'res'), cv.width, cv.height); gl.uniform1f(U(pr, 'dpr'), dpr); grid(); }
+    function frame(now) {
+      step(now);
+      var b = cv.getBoundingClientRect();
+      gl.useProgram(pr); gl.viewport(0, 0, cv.width, cv.height);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, bufs[cur].t);
+      gl.uniform2f(U(pr, 'vo'), b.left, b.top); gl.uniform2f(U(pr, 'n'), cols, rows);
+      gl.uniform1f(U(pr, 't'), still || t0 < 0 ? 0 : (now - t0) / 1000);
+      gl.uniform1f(U(pr, 'ft'), now / 110);   /* the characters flicker about nine times a second */
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      raf = still || document.hidden ? 0 : requestAnimationFrame(frame);
+    }
     var pic = new Image(); pic.src = 'images/real/sky-halftone.webp';
     pic.onload = function () {
-      var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
-      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); });
+      var tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx); texOpts(gl.LINEAR);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pic);
-      gl.uniform2f(U('img'), pic.naturalWidth / 2, pic.naturalHeight / 2);
+      gl.useProgram(pr); gl.uniform1i(U(pr, 'tex'), 0); gl.uniform1i(U(pr, 'st'), 1);
+      gl.uniform2f(U(pr, 'img'), pic.naturalWidth / 2, pic.naturalHeight / 2);
+      glyphs(); if (document.fonts) document.fonts.ready.then(glyphs);
       size(); ready = true; stage.classList.add('sky-live'); raf = requestAnimationFrame(frame);
     };
     if (window.ResizeObserver) new ResizeObserver(function () { if (ready) { size(); if (!raf) frame(performance.now()); } }).observe(stage);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && ready && !still && !raf) raf = requestAnimationFrame(frame); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && ready && !still && !raf) { last = 0; raf = requestAnimationFrame(frame); } });
     if (still) window.addEventListener('scroll', function () { if (ready) frame(performance.now()); }, { passive: true });
   })();
 
@@ -188,10 +277,10 @@
       });
       if (!summary) return;
       summary.classList.add('proj-summary');
-      var fig = body.querySelector(':scope > figure'); if (fig) fig.classList.add('proj-thumb');
+      var fig = body.querySelector(':scope > figure:not(.shot):not(.shot-pair):not(.chart):not(.site-embed)'); if (fig) fig.classList.add('proj-thumb');
       var pill = card.querySelector('dd .pill'); if (pill) pill.parentNode.classList.add('proj-status');
       var btn = document.createElement('a');
-      btn.className = 'proj-toggle'; btn.href = '#' + card.id; btn.textContent = 'View project';
+      btn.className = 'proj-toggle'; btn.href = '#' + card.id; btn.textContent = 'View project: ' + txt(card.querySelector('h3'));
       card.appendChild(btn);
       card.classList.add('is-collapsed');
     }
@@ -211,6 +300,14 @@
     function init() {
       Array.prototype.forEach.call(document.querySelectorAll('section.projects > .project'), setup);
       Array.prototype.forEach.call(document.querySelectorAll('section.projects'), layout);
+      // on the home page, each verb (make, research, write, code) shows the number of the section it opens: 1 to 4
+      Array.prototype.forEach.call(document.querySelectorAll('.hero-verbs a[href^="#"]'), function (a, i) {
+        if (a.querySelector('.hero-count')) return;
+        var lab = document.querySelector(a.getAttribute('href') + ' .section-head .label');
+        var n = lab ? parseInt(lab.textContent.replace(/\D/g, ''), 10) || i + 1 : i + 1;
+        var c = document.createElement('sup'); c.className = 'hero-count'; c.setAttribute('aria-hidden', 'true'); c.textContent = n;
+        a.appendChild(c);
+      });
     }
 
     // the side column of a project page: back link, the page's parts, and (below) the next project
@@ -249,7 +346,7 @@
         if (page !== card) {
           clearPage();
           page = card; card.classList.remove('is-collapsed'); card.classList.add('is-page');
-          document.body.classList.add('project-page'); buildPage(card);
+          document.body.classList.add('project-page'); buildPage(card); requestAnimationFrame(spy);
           document.title = txt(card.querySelector('h3')).split(':')[0] + ' | Zhihanna Liu';
         }
         window.scrollTo(0, 0);
@@ -274,7 +371,42 @@
       var card = e.target.closest('.project.is-collapsed');   // a click anywhere on a card opens its page
       if (card && !e.target.closest('a, button, video, summary')) card.querySelector('.proj-toggle').click();
     }, true);
+    // over a project card, a small "VIEW →" label fades in beside the pointer (mouse and trackpad only; decorative, so hidden from screen readers)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      var lab = document.createElement('div'); lab.className = 'cursor-view'; lab.setAttribute('aria-hidden', 'true'); lab.textContent = 'VIEW →';
+      document.body.appendChild(lab); document.documentElement.classList.add('view-cursor');
+      var lx = -1, ly = -1;
+      var place = function () {
+        var el = lx < 0 ? null : document.elementFromPoint(lx, ly);
+        var over = el && !document.body.classList.contains('editing') && el.closest('.project.is-collapsed');
+        if (over) lab.style.transform = 'translate(' + lx + 'px,' + ly + 'px)';   // placed before it shows, so it appears on the spot
+        lab.classList.toggle('on', !!over); document.documentElement.classList.toggle('view-on', !!over);
+      };
+      document.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return; lx = e.clientX; ly = e.clientY; place(); }, { passive: true });
+      window.addEventListener('scroll', place, { passive: true });
+      document.documentElement.addEventListener('mouseleave', function () { lx = -1; place(); });
+    }
+    // the part you are reading darkens in the side list
+    var spyQueued = false;
+    function spy() {
+      spyQueued = false;
+      if (!page) return;
+      var links = page.querySelectorAll('.proj-toc a'); if (!links.length) return;
+      var hs = page.querySelectorAll('h4'), line = window.innerHeight * 0.35, on = 'top';
+      Array.prototype.forEach.call(hs, function (h, i) { if (h.getBoundingClientRect().top <= line) on = String(i); });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && hs.length) on = String(hs.length - 1);
+      Array.prototype.forEach.call(links, function (a) {
+        var is = a.getAttribute('data-part') === on;
+        a.classList.toggle('is-on', is);
+        if (is) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+    }
+    function queueSpy() { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }
+    window.addEventListener('scroll', queueSpy, { passive: true });
+    window.addEventListener('resize', queueSpy);
+    window.addEventListener('hashchange', function () { setTimeout(queueSpy, 60); });
     init();
+    queueSpy();
     // projects added in the editor become cards once editing ends; editing shows the home page
     new MutationObserver(function () {
       if (document.body.classList.contains('editing')) clearPage(); else init();
@@ -541,7 +673,7 @@
     function load() {
       if (!wantsEdit() || document.querySelector('script[data-editor]')) return;
       var s = document.createElement('script');
-      s.src = 'js/editor.js?v=20261215b'; s.setAttribute('data-editor', '');
+      s.src = 'js/editor.js?v=20261218u'; s.setAttribute('data-editor', '');
       document.body.appendChild(s);
     }
     window.addEventListener('hashchange', load);
