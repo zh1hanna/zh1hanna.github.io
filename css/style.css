@@ -966,8 +966,10 @@ mark.hl {
 /* no washi tape anywhere */
 .project figure::before, .project figure::after, .custom-section figure::before, .custom-section figure::after, .poster::before { display: none !important; }
 /* "← All work": plain, no section colour */
-.proj-back, .proj-back:hover { background: var(--surface); border: 1px solid var(--rule); color: var(--ink); }
-.proj-back:hover { border-color: var(--ink); }
+.proj-back { background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .2s cubic-bezier(.3, 1.5, .5, 1), box-shadow .2s, background-color .2s; }   /* drawn like the top-bar tabs */
+.proj-back:hover, .proj-back:focus-visible { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); background: color-mix(in srgb, var(--blue-light) 25%, var(--surface)); }   /* and hovers like them */
+@media (prefers-reduced-motion: reduce) { .proj-back { transition: none; } }
 
 /* one blue theme for every section, matching the halftone clouds */
 #making, #research, #writing, #code, #education, #hobbies, #contact, #about-intro, .custom-section, #work > section {
@@ -1214,11 +1216,12 @@ html:not(.story-on) .frame-name::after { background: radial-gradient(ellipse 62%
   html input, html textarea, html select, html [contenteditable="true"], html [contenteditable="true"] * { cursor: text !important; }
 }
 .cursor-view {
-  position: fixed; left: 0; top: 0; z-index: 10000; pointer-events: none; translate: 14px 20px;   /* just below and right of the arrow's tip */
+  position: fixed; left: 0; top: 0; z-index: 10000; pointer-events: none; translate: -50% -50%;   /* centred on the pointer, which hides while it shows */
   background: #fff; color: #14283f; border: 1.5px solid #14283f; border-radius: 999px; padding: 0.3rem 0.7rem; box-shadow: 2px 2px 0 #14283f;
   font: 500 11px var(--font-mono); letter-spacing: 0.08em; white-space: nowrap;
   opacity: 0; transition: opacity 0.12s ease;
 }
-.cursor-view.on { opacity: 1; transition: opacity 0.3s ease 0.15s; }   /* a soft fade in, after a short pause, right where the pointer is */
+.cursor-view.on { opacity: 1; transition: opacity 0.2s ease; }   /* a soft fade in, right where the pointer is */
+@media (pointer: fine) { html.view-on, html.view-on *, html.view-on ::before, html.view-on ::after { cursor: none !important; } }   /* the label stands in for the arrow */
 @media (prefers-reduced-motion: reduce) { .cursor-view { transition: none; } }
 @media print { .cursor-view { display: none; } }
